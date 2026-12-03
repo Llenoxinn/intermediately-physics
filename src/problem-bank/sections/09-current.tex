@@ -1,0 +1,57 @@
+% =====================================================================
+\section{Electric Current and Drift Velocity}\label{pb:current}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 9. Formulas: $I=\dd Q/\dd t$; $I=nq\vd A$; $J=I/A$; $n=\rho N_A/M$.}
+
+\begin{problem}[Charge through a lamp]\label{pb:9.1}
+A lamp draws $\SI{0.75}{\ampere}$ for $\SI{2.0}{\minute}$. How much charge flows through it and how many electrons is that?
+\end{problem}
+\begin{solution}
+$Q=It=(0.75)(120)=\SI{90}{\coulomb}$; $N=\dfrac{Q}{e}=\dfrac{90}{\SI{1.60e-19}{}}=\SI{5.6e20}{}$ electrons.
+\end{solution}
+
+\begin{problem}[Lightning]\label{pb:9.2}
+A lightning stroke carries an average current of $\SI{20}{\kilo\ampere}$ for $\SI{100}{\micro\second}$. How much charge is transferred?
+\end{problem}
+\begin{solution}
+$Q=I\Delta t=(\SI{2.0e4}{})(\SI{1.0e-4}{})=\SI{2.0}{\coulomb}$.
+\end{solution}
+
+\begin{problem}[Drift speed in silver]\label{pb:9.3}
+A silver wire of diameter $\SI{1.0}{\milli\meter}$ carries $\SI{5.0}{\ampere}$. Silver has $n=\SI{5.86e28}{\per\meter\cubed}$ free electrons. Find the drift speed.
+\end{problem}
+\begin{solution}
+$A=\pi r^2=\pi(\SI{0.50e-3}{})^2=\SI{7.85e-7}{\meter\squared}$.
+\[
+\vd=\frac{I}{nqA}=\frac{5.0}{(\SI{5.86e28}{})(\SI{1.60e-19}{})(\SI{7.85e-7}{})}=\SI{6.8e-4}{\meter\per\second}=\SI{0.68}{\milli\meter\per\second}.
+\]
+\end{solution}
+
+\begin{problem}[Thicker wire]\label{pb:9.4}
+In Example~9.4 of the Lecture Notes a $\SI{2.053}{\milli\meter}$ copper wire carrying $\SI{20}{\ampere}$ had $\vd=\SI{0.453}{\milli\meter\per\second}$. What is $\vd$ in a $\SI{3.0}{\milli\meter}$ copper wire carrying the same current?
+\end{problem}
+\begin{solution}
+$\vd\propto1/A\propto1/d^2$ at fixed $I$ and $n$: $\vd=0.453\left(\dfrac{2.053}{3.0}\right)^2=\SI{0.21}{\milli\meter\per\second}$.
+\end{solution}
+
+\begin{problem}[Number density of aluminium]\label{pb:9.5}
+Aluminium has density $\SI{2.70e3}{\kilo\gram\per\meter\cubed}$ and molar mass $\SI{26.98}{\gram\per\mole}$, and contributes $3$ free electrons per atom. Find $n$.
+\end{problem}
+\begin{solution}
+Atoms per volume: $\dfrac{\rho N_A}{M}=\dfrac{(\SI{2.70e3}{})(\SI{6.02e23}{})}{\SI{26.98e-3}{}}=\SI{6.02e28}{\per\meter\cubed}$. Electrons: $n=3(6.02\times10^{28})=\SI{1.8e29}{\per\meter\cubed}$.
+\end{solution}
+
+\begin{problem}[Current density and field]\label{pb:9.6}
+A copper wire of diameter $\SI{1.6}{\milli\meter}$ carries $\SI{10}{\ampere}$. Find the current density and the field in the wire ($\rho=\SI{1.72e-8}{\ohm\meter}$).
+\end{problem}
+\begin{solution}
+$A=\pi(\SI{0.80e-3}{})^2=\SI{2.01e-6}{\meter\squared}$; $J=\dfrac IA=\SI{4.97e6}{\ampere\per\meter\squared}$; $E=\rho J=(\SI{1.72e-8}{})(\SI{4.97e6}{})=\SI{8.6e-2}{\volt\per\meter}$.
+\end{solution}
+
+\begin{problem}[Decaying current]\label{pb:9.7}
+The current in a circuit is $I(t)=(\SI{2.0}{\ampere})e^{-t/\tau}$ with $\tau=\SI{0.50}{\second}$. Find (a) the total charge that ever flows and (b) the charge in the first second.
+\end{problem}
+\begin{solution}
+(a) $Q=\int_0^\infty I_0e^{-t/\tau}\dd t=I_0\tau=(2.0)(0.50)=\SI{1.0}{\coulomb}$.
+(b) $Q=I_0\tau(1-e^{-1/\tau})=1.0(1-e^{-2})=\SI{0.865}{\coulomb}$.
+\end{solution}
