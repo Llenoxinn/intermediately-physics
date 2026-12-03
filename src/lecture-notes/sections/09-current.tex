@@ -1,0 +1,136 @@
+% =====================================================================
+\section{Electric Current and Drift Velocity}\label{ch:current}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (``Currents, Resistance, Circuits'', Current, Drift velocity, Examples 1--2).}
+
+Up to now the charges have been at rest. In circuits they move. Electric currents flow through light bulbs; electric circuits
+contain charges in motion; and circuits are at the heart of modern devices such as computers, televisions and industrial power systems.
+
+\subsection{Definition of current}
+
+\begin{definition}[Current; Slides]
+A \emph{current} is any motion of charge from one region to another. If a charge $\dd Q$ passes through a cross-section of a
+conductor in a time $\dd t$, the current is
+\[
+\boxed{\;I=\frac{\dd Q}{\dd t}\;}\qquad\text{(SI unit: ampere, }\SI{1}{\ampere}=\SI{1}{\coulomb\per\second}).
+\]
+When the current is steady, $I=\Delta Q/\Delta t$.
+\end{definition}
+
+\begin{keybox}{Conventional current (Slides)}
+\textbf{Conventional current} is treated as a flow of \textbf{positive} charges, even when the carriers are
+actually negative electrons. Its direction is the direction of $\vE$ inside the conductor: from the higher
+potential to the lower potential. In a metal the electrons drift in the \emph{opposite} direction.
+\end{keybox}
+
+In the slide's figure, a battery drives a current $I$ through a headlight: the current leaves the $+$ terminal, passes through the
+bulb and returns to the $-$ terminal. Inside the battery the chemistry carries charge ``uphill''.
+
+\subsection{Microscopic picture: drift velocity}
+
+In a metal there are huge numbers of free electrons. Without an electric field they move randomly at very high speeds
+(of order $10^6$ m/s) with frequent collisions, and the path of an electron (the slide's zig-zag) has no net displacement. When an
+electric field $\vE$ is applied (by the battery), each electron feels a force $\vF=q\vE$ (opposite to $\vE$ because $q<0$) between
+collisions. The motion is still mostly random, but the field results in a slow \emph{net displacement} along the wire at the
+\textbf{drift speed} $\vd$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[rounded corners=6pt,fill=yellow!25,draw=black] (0,0) rectangle (6.5,2);
+  \foreach \x/\y in {0.5/1.5,1.3/0.6,2.2/1.4,3.1/0.5,3.8/1.5,4.7/0.7,5.5/1.4,2.7/0.9}{
+    \fill[red!70!black] (\x,\y) circle (2.6pt);
+    \node[font=\tiny,white] at (\x,\y) {$+$};
+    \draw[->,green!50!black,thick] (\x+0.1,\y) -- (\x+0.6,\y) node[above,font=\tiny] {$\vv_d$};}
+  \draw[dashed] (3.4,-0.15) -- (3.4,2.15);
+  \node[font=\small] at (3.4,-0.45) {cross-section $A$};
+  \draw[->,orange!80!black,very thick] (0.1,2.5) -- (6.4,2.5) node[midway,above,font=\small] {$\vE$ and $I$};
+  \draw[<->] (3.4,-0.9) -- (4.7,-0.9) node[midway,below,font=\small] {$\vd\,\Delta t$};
+\end{tikzpicture}
+\caption{Positive carriers drift with speed $\vd$ along $\vE$. In a time $\Delta t$ all carriers within a distance $\vd\Delta t$ of the cross-section pass through it.}
+\end{figure}
+
+\textbf{Derivation (Slides).} Let $n$ be the number of charge carriers per unit volume and $q$ the charge of each. In a time $\Delta t$ the carriers that
+cross the section $A$ are those in the volume $A\,\vd\Delta t$. Equivalently, the charge in a length $\Delta x=\vd\Delta t$ is
+\[
+\Delta Q=\text{(number of carriers)}\times\text{(charge per carrier)}=(nA\,\Delta x)\,q=(nA\,\vd\,\Delta t)\,q .
+\]
+Dividing by $\Delta t$:
+\begin{keybox}{Current and drift speed (Slides)}
+\[
+\boxed{\;I=nq\vd A\;}\qquad\Longleftrightarrow\qquad
+\vd=\frac{I}{nqA}.
+\]
+Current density: $J=\dfrac{I}{A}=nq\vd$ (A/m$^2$), a vector pointing along $\vE$ for positive $q$.
+For electrons in a metal, use $q=-e=-\SI{1.60e-19}{\coulomb}$ ($\vd$ is then opposite to the current).
+\end{keybox}
+
+\begin{remark}[Drift is slow, signals are fast]
+The drift speed in a copper wire is a fraction of a millimetre per second, yet a light comes on instantly when you flip the switch. The
+electromagnetic signal that establishes the field in the whole wire travels at nearly the speed of light, and every electron in the wire
+starts to drift at once; it is not a single electron travelling from the switch to the bulb.
+\end{remark}
+
+\begin{keybox}{Conduction of electricity and heat (Slides)}
+Good electrical conductors are often good heat conductors, too. This is because large numbers of \textbf{free electrons} can carry
+electrical current \emph{and} can transport thermal energy.
+\end{keybox}
+
+\subsection{Worked examples}
+
+\begin{example}[Slides, Example 1: current and charge]\label{ex:cur1}
+(a) What is the current involved when a truck battery sets in motion $\SI{720}{\coulomb}$ of charge in $\SI{4.00}{\second}$ while starting an
+engine? (b) How long does it take $\SI{1.00}{\coulomb}$ of charge to flow through a handheld calculator if a $\SI{0.300}{\milli\ampere}$ current is flowing?
+\end{example}
+\begin{solution}
+Both parts use $I=\Delta Q/\Delta t$.
+
+\stepx{(a)} $I=\dfrac{\SI{720}{\coulomb}}{\SI{4.00}{\second}}=\SI{180}{\ampere}$.
+
+\stepx{(b)} Solve for the time: $\Delta t=\dfrac{\Delta Q}{I}=\dfrac{\SI{1.00}{\coulomb}}{\SI{0.300e-3}{\ampere}}=\SI{3.33e3}{\second}\approx\SI{55.6}{\minute}$.
+\end{solution}
+
+\begin{example}[Slides, Example 2: drift velocity in household wiring]\label{ex:drift}
+Calculate the drift velocity of electrons in a 12-gauge copper wire (which has a diameter of $\SI{2.053}{\milli\meter}$) carrying a
+$\SI{20.0}{\ampere}$ current, given that there is one free electron per copper atom. (Household wiring often contains 12-gauge copper wire, and the maximum current
+allowed in such wire is usually $\SI{20}{\ampere}$.) The molar mass of copper is $\SI{63.54}{\gram\per\mole}$ and its density is
+$\SI{8.80e3}{\kilo\gram\per\meter\cubed}$.
+\end{example}
+\begin{solution}
+Use $I=nq\vd A$ with $A=\pi r^2$, $q=-\SI{1.6e-19}{\coulomb}$ and Avogadro's number $N_A=\SI{6.02e23}{\per\mole}$ (atoms per mole).
+
+\step{1}{Carrier density $n$.} One free electron per atom, so $n$ equals the number of atoms per unit volume:
+\[
+n=\frac{\rho N_A}{M}=\frac{(\SI{8.80e3}{\kilo\gram\per\meter\cubed})(\SI{6.02e23}{\per\mole})}{\SI{63.54e-3}{\kilo\gram\per\mole}}
+=\SI{8.34e28}{\per\meter\cubed}.
+\]
+(Here $M$ is converted to kg/mol so that the units agree with the density.)
+
+\step{2}{Cross-sectional area.} $r=\SI{1.0265e-3}{\meter}$, so $A=\pi r^2=\SI{3.31e-6}{\meter\squared}$.
+
+\step{3}{Drift speed.}
+\[
+\vd=\frac{I}{nqA}=\frac{\SI{20.0}{\ampere}}{(\SI{8.34e28}{\per\meter\cubed})(\SI{1.60e-19}{\coulomb})(\SI{3.31e-6}{\meter\squared})}
+\]
+\[
+\vd=\SI{4.53e-4}{\meter\per\second}=\SI{0.453}{\milli\meter\per\second}.
+\]
+The electrons move at $\SI{0.45}{\milli\meter\per\second}$, in the direction opposite to the current. It takes about $37$ minutes for an electron to
+drift one metre along the wire.
+\end{solution}
+
+\begin{example}[Current density]\label{ex:J}
+In the wire of Example~\ref{ex:drift} find the current density $J$, and the electric field inside the wire given that the resistivity of copper is
+$\rho=\SI{1.72e-8}{\ohm\meter}$.
+\end{example}
+\begin{solution}
+$J=\dfrac{I}{A}=\dfrac{\SI{20.0}{\ampere}}{\SI{3.31e-6}{\meter\squared}}=\SI{6.04e6}{\ampere\per\meter\squared}$. Using $\rho=E/J$
+(Chapter~\ref{ch:resist}): $E=\rho J=(\SI{1.72e-8}{\ohm\meter})(\SI{6.04e6}{\ampere\per\meter\squared})=\SI{0.104}{\volt\per\meter}$.
+\end{solution}
+
+\begin{example}[Charge from a time-varying current]\label{ex:Qint}
+The current in a wire is $I(t)=\SI{4.0}{\ampere\per\second}\,t$ for $0\le t\le\SI{3.0}{\second}$. How much charge flows during that time and how many electrons is that?
+\end{example}
+\begin{solution}
+$Q=\int_0^3 I\,\dd t=\int_0^3 4t\,\dd t=2t^2\Big|_0^3=\SI{18}{\coulomb}$. The number of electrons is $N=Q/e=18/(1.60\times10^{-19})=\SI{1.1e20}{}$.
+\end{solution}
