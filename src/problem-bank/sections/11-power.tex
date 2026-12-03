@@ -1,0 +1,59 @@
+% =====================================================================
+\section{Electric Power and Energy}\label{pb:power}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 11. Formulas: $P=IV=I^2R=V^2/R$; $E=Pt$; $\SI{1}{\kilo\watt\hour}=\SI{3.6e6}{\joule}$.}
+
+\begin{problem}[Heater]\label{pb:11.1}
+A heater is rated $\SI{1500}{\watt}$ at $\SI{120}{\volt}$. Find its current and resistance.
+\end{problem}
+\begin{solution}
+$I=P/V=\SI{12.5}{\ampere}$; $R=V^2/P=(120)^2/1500=\SI{9.6}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Resistor dissipation]\label{pb:11.2}
+How much power is dissipated by a $\SI{100}{\ohm}$ resistor carrying $\SI{0.20}{\ampere}$? What if the voltage across it is $\SI{30}{\volt}$?
+\end{problem}
+\begin{solution}
+$P=I^2R=(0.20)^2(100)=\SI{4.0}{\watt}$. With $V=30$ V: $P=V^2/R=900/100=\SI{9.0}{\watt}$.
+\end{solution}
+
+\begin{problem}[Kettle]\label{pb:11.3}
+A $\SI{2.0}{\kilo\watt}$ kettle is used $\SI{6}{\minute}$ per day for $30$ days. At 12 cents per kWh, what does that cost?
+\end{problem}
+\begin{solution}
+$E=(2.0\ \mathrm{kW})(0.10\ \mathrm{h})(30)=\SI{6.0}{\kilo\watt\hour}$; cost $=6.0\times\$0.12=\$0.72$.
+\end{solution}
+
+\begin{problem}[Bulbs in series]\label{pb:11.4}
+A $\SI{60}{\watt}$ bulb and a $\SI{100}{\watt}$ bulb, both rated for $\SI{120}{\volt}$, are connected in series across a $\SI{120}{\volt}$ source. Find the power in each. Which is brighter and why?
+\end{problem}
+\begin{solution}
+$R_{60}=120^2/60=\SI{240}{\ohm}$, $R_{100}=120^2/100=\SI{144}{\ohm}$. Series: $I=\dfrac{120}{384}=\SI{0.3125}{\ampere}$.
+$P_{60}=I^2R=(0.3125)^2(240)=\SI{23.4}{\watt}$; $P_{100}=(0.3125)^2(144)=\SI{14.1}{\watt}$.
+The ``$\SI{60}{\watt}$'' bulb is brighter: with the same current, the larger resistance dissipates more. (In parallel the $\SI{100}{\watt}$ bulb would be brighter.)
+\end{solution}
+
+\begin{problem}[LED versus incandescent]\label{pb:11.5}
+An LED bulb uses $\SI{9}{\watt}$ for the same light as a $\SI{60}{\watt}$ incandescent bulb. The LED costs \$4.00 and lasts $\SI{25000}{\hour}$; the incandescent costs 25 cents and lasts $\SI{1000}{\hour}$. At 12 cents per kWh, compare the total cost over $\SI{25000}{\hour}$.
+\end{problem}
+\begin{solution}
+LED: $E=(0.009)(25000)=225\ \mathrm{kWh}\to\$27.00$, plus $\$4.00$ = $\$31.00$.
+Incandescent: $E=(0.060)(25000)=1500\ \mathrm{kWh}\to\$180.00$, plus $25$ bulbs at $\$0.25=\$6.25$ = $\$186.25$. The LED saves about \$155.
+\end{solution}
+
+\begin{problem}[Car battery energy]\label{pb:11.6}
+A $\SI{12}{\volt}$ car battery is rated $\SI{60}{\ampere\hour}$. (a) How much energy can it store (J and kWh)? (b) For how long could it run a $\SI{55}{\watt}$ headlight?
+\end{problem}
+\begin{solution}
+(a) $Q=(60\ \mathrm A)(3600\ \mathrm s)=\SI{2.16e5}{\coulomb}$; $E=QV=(\SI{2.16e5}{})(12)=\SI{2.6e6}{\joule}=\SI{0.72}{\kilo\watt\hour}$.
+(b) $t=E/P=720\ \mathrm{Wh}/55\ \mathrm W=\SI{13}{\hour}$.
+\end{solution}
+
+\begin{problem}[Why power lines use high voltage]\label{pb:11.7}
+A town draws $\SI{10}{\kilo\watt}$ through a line of total resistance $\SI{0.50}{\ohm}$. Compare the power lost in the line if the power is sent at (a) $\SI{240}{\volt}$ and (b) $\SI{24}{\kilo\volt}$.
+\end{problem}
+\begin{solution}
+(a) $I=P/V=10000/240=\SI{41.7}{\ampere}$; loss $=I^2R=(41.7)^2(0.50)=\SI{868}{\watt}$.
+(b) $I=10000/24000=\SI{0.417}{\ampere}$; loss $=(0.417)^2(0.50)=\SI{0.087}{\watt}$.
+A $100$-fold increase in voltage reduces the loss by a factor of $10^4$ because the loss goes as $I^2$.
+\end{solution}
