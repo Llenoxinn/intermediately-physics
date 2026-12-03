@@ -1,0 +1,216 @@
+% =====================================================================
+\section{Resistance, Resistivity and Ohm's Law}\label{ch:resist}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (Ohm's law, resistance, resistivity and temperature, resistor colour code, examples).}
+
+\subsection{Ohm's law}
+
+When a potential difference $V$ is applied across a conductor, a current $I$ flows. For most substances at constant temperature the
+current is \textbf{directly proportional} to the voltage and \textbf{inversely proportional} to a property of the object called its
+\emph{resistance} $R$.
+
+\begin{keybox}{Ohm's law (Slides)}
+\[
+\boxed{\;V=IR\;}\qquad\Longleftrightarrow\qquad I=\frac{V}{R}.
+\]
+SI unit of resistance: the \textbf{ohm}, $\SI{1}{\ohm}=\SI{1}{\volt\per\ampere}$. If $V$ is directly proportional to $I$ (that is, if
+$R$ is constant), the material is called \emph{ohmic} and the equation is called Ohm's law. Many devices (diodes, filament lamps) are
+\emph{non-ohmic}: $R$ depends on $V$ or on $T$, but $V=IR$ still defines the resistance at each operating point.
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},width=0.46\linewidth,height=5cm,
+  axis lines=middle,xlabel={$V$},ylabel={$I$},ticks=none,xlabel style={at={(1,0)},anchor=north west},ylabel style={at={(0,1)},anchor=south}]
+\nextgroupplot[title={Ohmic resistor (metal wire)},title style={font=\small},xmin=-2,xmax=2,ymin=-2,ymax=2]
+\addplot[thick,blue!70!black,domain=-1.8:1.8] {x};
+\node[font=\small,anchor=west] at (axis cs:0.5,0.9) {slope $=1/R$};
+\nextgroupplot[title={Semiconductor diode (non-ohmic)},title style={font=\small},xmin=-2,xmax=2,ymin=-0.5,ymax=3]
+\addplot[thick,blue!70!black,domain=-1.8:1.8,samples=100] {x<0 ? -0.04*(1-exp(x)) : 0.05*(exp(2.2*x)-1)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{$I$--$V$ graphs. For the ohmic resistor the graph is a straight line through the origin with slope $1/R$. For the diode,
+$I$ increases non-linearly in the forward direction and very little current flows in the reverse direction.}
+\end{figure}
+
+\subsection{Resistance of a wire: resistivity}
+
+The resistance of an object depends on the \emph{material} and on the \emph{shape}. A longer wire has more resistance; a thicker wire has less.
+
+\begin{keybox}{Resistance and resistivity (Slides)}
+\begin{itemize}
+\item The \textbf{resistance} of a conductor of length $L$ and cross-sectional area $A$ is
+  \[\boxed{R=\rho\frac{L}{A}}\]
+  where $\rho$ is the \textbf{resistivity} of the material ($\Omega\cdot$m).
+\item The \textbf{resistivity} of a material is the ratio of the electric field in the material to the current density it causes:
+  \[\boxed{\rho=\frac{E}{J}}\]
+\item The potential across a conductor is $V=IR$.
+\end{itemize}
+(Proof: $E=V/L$ and $J=I/A$, so $\rho=E/J=(V/L)/(I/A)=(V/I)(A/L)=RA/L$.)
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \shade[left color=blue!25,right color=blue!10,draw=black] (0,0) rectangle (6,1.4);
+  \draw (6,0.7) ellipse (0.25 and 0.7);
+  \node at (3,0.7) {$\rho$ = resistivity};
+  \draw[<->] (0,-0.3) -- (6,-0.3) node[midway,below,font=\small] {$L$ = length};
+  \node[font=\small] at (0,1.9) {$A$ = area};
+  \draw[->] (0.2,1.7) -- (0.2,1.45);
+  \node[right,font=\small] at (6.6,0.7) {$R=\rho\dfrac{L}{A}$};
+  \draw[->,thick,orange!80!black] (1,1.8) -- (5,1.8) node[midway,above,font=\small] {$\vE$, $I$ from higher to lower potential};
+\end{tikzpicture}
+\caption{A uniform conductor of length $L$, cross-section $A$ and resistivity $\rho$.}
+\end{figure}
+
+\begin{center}
+\captionof{table}{Resistivities at $\SI{20}{\celsius}$ (Table 20.1 on the slide).}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lc@{\qquad}lc@{}}
+\toprule
+Conductor & $\rho$ ($\Omega\cdot$m) & Conductor & $\rho$ ($\Omega\cdot$m)\\
+\midrule
+Silver & $1.59\times10^{-8}$ & Iron & $9.71\times10^{-8}$\\
+Copper & $1.72\times10^{-8}$ & Platinum & $10.6\times10^{-8}$\\
+Gold & $2.44\times10^{-8}$ & Steel & $20\times10^{-8}$\\
+Aluminum & $2.65\times10^{-8}$ & Lead & $22\times10^{-8}$\\
+Tungsten & $5.6\times10^{-8}$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Scaling rules]
+$R\propto L$ and $R\propto1/A\propto1/d^2$. Doubling the length doubles $R$; doubling the diameter divides $R$ by $4$. Halving the diameter
+\emph{and} doubling the length multiplies $R$ by $2\times4=8$.
+\end{remark}
+
+\begin{example}[Resistance of household wiring]\label{ex:wire}
+Find the resistance of $\SI{100}{\meter}$ of 12-gauge copper wire ($d=\SI{2.053}{\milli\meter}$), and the voltage drop along it when it carries $\SI{20}{\ampere}$.
+\end{example}
+\begin{solution}
+$A=\pi(\SI{1.0265e-3}{\meter})^2=\SI{3.31e-6}{\meter\squared}$. Then
+\[
+R=\rho\frac{L}{A}=\frac{(\SI{1.72e-8}{\ohm\meter})(\SI{100}{\meter})}{\SI{3.31e-6}{\meter\squared}}=\SI{0.520}{\ohm},\qquad
+V=IR=(\SI{20}{\ampere})(\SI{0.520}{\ohm})=\SI{10.4}{\volt}.
+\]
+A long extension cord therefore wastes noticeable voltage (and heat) at high current.
+\end{solution}
+
+\subsection{Temperature dependence}
+
+\begin{keybox}{Resistivity and temperature (Slides)}
+Resistivity depends on temperature. For a metal near room temperature
+\[
+\boxed{\rho(T)=\rho_0\left[1+\alpha(T-T_0)\right]}\qquad\text{and so}\qquad
+\boxed{R=R_0\left(1+\alpha\,\Delta T\right)}.
+\]
+$\alpha$ is the \textbf{temperature coefficient of resistivity} (units ${}^\circ\mathrm{C}^{-1}$), $R_0$ the resistance at the reference temperature $T_0$ and
+$\Delta T=T-T_0$.
+\end{keybox}
+
+\begin{center}
+\captionof{table}{Temperature coefficients of resistivity, $\alpha$ in $({}^\circ\mathrm{C})^{-1}$ (approximate values near room temperature).}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Material & $\alpha$ & Material & $\alpha$\\
+\midrule
+Aluminum & $0.0039$ & Lead & $0.0043$\\
+Brass & $0.0020$ & Manganin & $0.00000$\\
+Carbon (graphite) & $-0.0005$ & Mercury & $0.00088$\\
+Constantan & $0.00001$ & Nichrome & $0.0004$\\
+Copper & $0.00393$ & Silver & $0.0038$\\
+Iron & $0.0050$ & Tungsten & $0.0045$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.1cm},width=0.34\linewidth,height=4.3cm,
+  axis lines=left,xlabel={$T$},ylabel={$\rho$},ticks=none,xlabel style={at={(1,0)},anchor=north west},ylabel style={at={(0,1)},anchor=south east}]
+\nextgroupplot[title={(a) Metal},title style={font=\small},xmin=0,xmax=5,ymin=0,ymax=4]
+\addplot[thick,magenta!70!black,domain=0.2:5] {0.8+0.45*x};
+\nextgroupplot[title={(b) Semiconductor},title style={font=\small},xmin=0,xmax=5,ymin=0,ymax=4]
+\addplot[thick,magenta!70!black,domain=0.5:5,samples=60] {0.4+3/(x^1.4)};
+\nextgroupplot[title={(c) Superconductor},title style={font=\small},xmin=0,xmax=5,ymin=0,ymax=4]
+\addplot[thick,magenta!70!black] coordinates {(0,0)(1.5,0)(1.5,1.2)(2.5,1.7)(5,2.6)};
+\node[font=\scriptsize] at (axis cs:1.5,-0.5) {$T_c$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Metals: resistivity increases with temperature. Semiconductors: it decreases. Superconductors: it is exactly zero below the critical temperature $T_c$.}
+\end{figure}
+
+\begin{remark}[Why metals and semiconductors differ]
+In a metal the number of free electrons is fixed and heating makes the lattice vibrate more, so the electrons collide more often and resistivity
+\emph{increases}. In a semiconductor heating frees many more carriers, which more than compensates for the extra collisions, so resistivity \emph{decreases}.
+\end{remark}
+
+\subsection{Resistor colour code}
+
+Resistors are \emph{colour-coded} for easy identification. The first two bands give digits, the third gives the multiplier (a power of ten), and the
+last band gives the tolerance (gold $\pm5\%$, silver $\pm10\%$, none $\pm20\%$).
+
+\begin{center}
+\captionof{table}{Colour codes for resistors (Table 25.3 on the slide).}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{\qquad}lcc@{}}
+\toprule
+Colour & Digit & Multiplier & Colour & Digit & Multiplier\\
+\midrule
+\colorbox{black}{\color{white}\ Black\ } & 0 & $1$ & \colorbox{green!60!black}{\color{white}\ Green\ } & 5 & $10^5$\\
+\colorbox{brown!80!black}{\color{white}\ Brown\ } & 1 & $10$ & \colorbox{blue!70}{\color{white}\ Blue\ } & 6 & $10^6$\\
+\colorbox{red!80!black}{\color{white}\ Red\ } & 2 & $10^2$ & \colorbox{violet!80}{\color{white}\ Violet\ } & 7 & $10^7$\\
+\colorbox{orange}{\ Orange\ } & 3 & $10^3$ & \colorbox{gray!70}{\ Gray\ } & 8 & $10^8$\\
+\colorbox{yellow}{\ Yellow\ } & 4 & $10^4$ & \colorbox{white}{\ White\ } & 9 & $10^9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[Reading the code]\label{ex:colour}
+Find the resistance of resistors whose bands are (a) green, violet, red, silver (the one drawn on the slide); (b) brown, black, orange, gold;
+(c) orange, orange, brown, gold.
+\end{example}
+\begin{solution}
+(a) $5,7$ and $\times10^2$: $57\times10^2=\SI{5.7}{\kilo\ohm}$, tolerance $\pm10\%$ ($\SI{5.13}{}$ to $\SI{6.27}{\kilo\ohm}$).
+(b) $1,0$ and $\times10^3$: $\SI{10}{\kilo\ohm}\pm5\%$.
+(c) $3,3$ and $\times10$: $\SI{330}{\ohm}\pm5\%$.
+\end{solution}
+
+\subsection{Worked examples with the filament}
+
+\begin{example}[Slides: diameter of a headlight filament]\label{ex:filament}
+A car headlight filament is made of tungsten and has a cold resistance of $\SI{0.35}{\ohm}$. If the filament is a cylinder $\SI{4.00}{\centi\meter}$ long (it may be coiled to save space),
+what is its diameter?
+\end{example}
+\begin{solution}
+\step{1}{Solve $R=\rho L/A$ for the area.} With $\rho=\SI{5.6e-8}{\ohm\meter}$ (tungsten):
+\[
+A=\frac{\rho L}{R}=\frac{(\SI{5.6e-8}{\ohm\meter})(\SI{0.0400}{\meter})}{\SI{0.35}{\ohm}}=\SI{6.4e-9}{\meter\squared}.
+\]
+\step{2}{Diameter.} $A=\pi d^2/4\Rightarrow d=\sqrt{4A/\pi}=\sqrt{\dfrac{4(\SI{6.4e-9}{})}{\pi}}=\SI{9.03e-5}{\meter}=\SI{0.090}{\milli\meter}$.
+\end{solution}
+
+\begin{example}[Slides: the filament when hot]\label{ex:hot}
+What is the resistance of the tungsten filament of Example~\ref{ex:filament} if its temperature is increased from room temperature ($\SI{20}{\celsius}$) to a typical operating temperature of
+$\SI{2850}{\celsius}$? The original resistance of the filament is $\SI{0.350}{\ohm}$.
+\end{example}
+\begin{solution}
+Use $R=R_0(1+\alpha\Delta T)$ with $\alpha=0.0045\ ({}^\circ\mathrm{C})^{-1}$ for tungsten and $\Delta T=2850-20=\SI{2830}{\celsius}$:
+\[
+R=(\SI{0.350}{\ohm})\bigl[1+(0.0045)(2830)\bigr]=(\SI{0.350}{\ohm})(13.74)=\SI{4.81}{\ohm}.
+\]
+The hot resistance is about $14$ times the cold value. A bulb therefore draws a large surge current when first switched on, which is why bulbs often burn out at switch-on.
+(The linear formula is only approximate over such a large range, but the slide notes that it ``works reasonably well''.)
+\end{solution}
+
+\begin{example}[Finding a temperature from a resistance]\label{ex:findT}
+A copper coil has $R=\SI{10.0}{\ohm}$ at $\SI{20}{\celsius}$. (a) Find its resistance at $\SI{80}{\celsius}$. (b) At what temperature will a tungsten filament of $\SI{0.35}{\ohm}$ (at $\SI{20}{\celsius}$) have $\SI{2.0}{\ohm}$?
+\end{example}
+\begin{solution}
+(a) $R=10.0[1+(0.00393)(60)]=\SI{12.4}{\ohm}$.
+(b) $2.0=0.35[1+0.0045(T-20)]\Rightarrow T-20=\dfrac{2.0/0.35-1}{0.0045}=1048\Rightarrow T\approx\SI{1070}{\celsius}$.
+\end{solution}
