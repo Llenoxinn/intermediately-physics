@@ -1,0 +1,139 @@
+% =====================================================================
+\section{Equipotential Surfaces}\label{ch:equi}
+% =====================================================================
+\textit{Slides: Lecture 10/22 (equipotential surfaces and the parallel-plate application).}
+
+\subsection{Definition and properties}
+
+\begin{definition}[Equipotential surface; Slides]
+An \emph{equipotential surface} is a surface on which \emph{all points are at the same potential}.
+\end{definition}
+
+\begin{keybox}{Properties of equipotential surfaces (Slides)}
+\begin{enumerate}
+\item \textbf{No work} is required to move a charge at constant speed on an equipotential surface.
+\item The electric field at every point of an equipotential surface is \textbf{perpendicular} to the surface.
+\item A \textbf{conductor in a static situation} is an equipotential: its whole volume and its surface are at one potential.
+\end{enumerate}
+\end{keybox}
+
+\textbf{Proof of the first two properties} (this is the handwritten argument on the slide). Move a charge $q$ from
+$A$ to $B$ along the surface. Since both points have the same potential, $\DV=0$, so
+\[
+W_F=-\DPE=-q\,\DV=0 .
+\]
+On the other hand, for a small displacement $\vb d$ along the surface the work is $W=\vF\cdot\vb d=qEd\cos\theta$,
+where $\theta$ is the angle between $\vE$ and $\vb d$. Setting $qEd\cos\theta=0$ gives $\cos\theta=0$, i.e.\
+$\theta=90^\circ$. The field is therefore perpendicular to every displacement along the surface, that is, perpendicular to the
+surface itself.
+
+\textbf{Conductors.} In electrostatic equilibrium the field inside a conductor is zero, so no work is needed to move a charge
+between any two points of the conductor: $\DV=0$ throughout. This is the reason for
+\emph{grounding}: connecting a conductor to the Earth by a wire allows charge to flow until
+$\DV=0$ between them.
+
+\subsection{Equipotentials and field lines}
+
+The picture of equipotentials and field lines together gives a complete map of the field. The rules are:
+\begin{itemize}
+\item field lines run \textbf{from high to low potential} and are \textbf{perpendicular} to the equipotentials;
+\item equipotentials that are \textbf{close together} mark a \textbf{strong field} (since $E=\abs{\DV}/\Delta s$);
+\item two different equipotentials never cross (a point cannot have two potentials);
+\item field lines never cross either.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.34\linewidth}\centering
+  \includegraphics[width=\linewidth]{equi_point.pdf}
+  \caption{positive point charge}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.5\linewidth}\centering
+  \includegraphics[width=\linewidth]{equi_dipole.pdf}
+  \caption{two charges of equal magnitude and opposite sign}
+\end{subfigure}
+\caption{Equipotentials (blue, dashed) and electric field lines (orange) as in the slide figure.
+For a point charge, the equipotentials are concentric spheres ($V=\ke q/r=$ const.\ means $r=$ const.).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\linewidth]{equi_like.pdf}
+\caption{Equipotentials of two equal negative charges (the slide's ``Figure 14.3''). Near each charge the surfaces are
+nearly spheres; farther away they merge and become nearly spheres around the pair.}
+\end{figure}
+
+\subsection{Potential and field: $E=-\dd V/\dd s$}
+
+Inversely to $\DV=-\int\vE\cdot\dd\vb s$, the field is the \emph{negative rate of change} of the potential with position:
+\[
+E_s=-\frac{\dd V}{\dd s}\qquad\text{(component along a displacement }s\text{)}.
+\]
+The field has the direction of steepest \emph{decrease} of $V$ and a magnitude equal to the slope.
+
+\begin{example}[Field from a potential function]\label{ex:EfromV}
+Along the $x$-axis the potential is $V(x)=5x^2-3x$ volts ($x$ in metres). Find $E_x$ at $x=\SI{1.0}{\meter}$ and the
+point where the field is zero.
+\end{example}
+\begin{solution}
+$E_x=-\dfrac{\dd V}{\dd x}=-(10x-3)$. At $x=\SI{1.0}{\meter}$: $E_x=-(10-3)=\SI{-7}{\volt\per\meter}$ (pointing toward $-x$).
+The field is zero when $10x-3=0$, i.e.\ at $x=\SI{0.30}{\meter}$, the minimum of $V$.
+\end{solution}
+
+\subsection{Application: parallel plates}
+
+\begin{keybox}{Parallel plates (Slides)}
+Between two large, parallel conducting plates the electric field is approximately \textbf{uniform}. The equipotential surfaces
+are \textbf{parallel to the plates} and \textbf{equally spaced}, because the potential changes uniformly with distance:
+\[
+V(x)=V_0-Ex,\qquad E=\frac{\DV}{d}.
+\]
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{equi_plates.pdf}
+\caption{Equipotentials between large parallel plates held at \SI{100}{\volt} and \SI{0}{\volt}: evenly spaced planes at
+\SI{75}{\volt}, \SI{50}{\volt} and \SI{25}{\volt}. The field lines are straight and perpendicular to the plates.}
+\end{figure}
+
+This is exactly the structure of a \emph{capacitor} (Chapter~\ref{ch:caps}), and the slide annotates it that way. It also
+describes the field across a cell membrane (Chapter~\ref{ch:heart}) and between defibrillator pads.
+
+\begin{example}[Spacing of equipotentials]\label{ex:spacing}
+In a uniform field $E=\SI{2000}{\volt\per\meter}$, how far apart are two equipotential surfaces that differ by $\SI{10}{\volt}$?
+\end{example}
+\begin{solution}
+$\Delta s=\dfrac{\DV}{E}=\dfrac{\SI{10}{\volt}}{\SI{2000}{\volt\per\meter}}=\SI{5.0e-3}{\meter}=\SI{5.0}{\milli\meter}$.
+\end{solution}
+
+\begin{example}[Work between equipotentials]\label{ex:work-eq}
+Between plates at $\SI{100}{\volt}$ and $\SI{25}{\volt}$ a $\SI{3.0}{\nano\coulomb}$ charge moves from the \SI{100}{\volt} plane
+to the \SI{25}{\volt} plane. (a) What work does the field do? (b) What work does the field do if the charge instead moves
+\SI{10}{\centi\meter} \emph{along} the \SI{50}{\volt} surface?
+\end{example}
+\begin{solution}
+(a) $W=-q\DV=-(\SI{3.0e-9}{})(25-100)=\SI{+2.25e-7}{\joule}$ (positive: a positive charge moving to lower potential).
+(b) Zero, since $\DV=0$ along an equipotential, whatever the path length.
+\end{solution}
+
+\begin{example}[Two charged spheres joined by a wire]\label{ex:spheres}
+A conducting sphere of radius $R_1=\SI{2.0}{\centi\meter}$ and another of radius $R_2=\SI{6.0}{\centi\meter}$ are far apart and
+joined by a thin wire. They carry a combined charge of $\SI{8.0}{\nano\coulomb}$. Find the charge and surface charge density of each, and
+the common potential.
+\end{example}
+\begin{solution}
+\step{1}{Equipotential condition.} Joined by a wire, the two spheres are one conductor, so they have the same potential:
+$\ke q_1/R_1=\ke q_2/R_2$, i.e.\ $q_1/q_2=R_1/R_2=1/3$.
+
+\step{2}{Charges.} $q_1+q_2=\SI{8.0}{\nano\coulomb}$ with $q_2=3q_1$ gives $q_1=\SI{2.0}{\nano\coulomb}$, $q_2=\SI{6.0}{\nano\coulomb}$.
+
+\step{3}{Common potential.} $V=\ke q_1/R_1=(\kval)(\SI{2.0e-9}{})/(\SI{0.020}{})=\SI{899}{\volt}$ (check: $\ke q_2/R_2=\SI{899}{\volt}$).
+
+\step{4}{Surface charge densities.}
+$\sigma_1=\dfrac{q_1}{4\pi R_1^2}=\SI{3.98e-7}{\coulomb\per\meter\squared}$,
+$\sigma_2=\dfrac{q_2}{4\pi R_2^2}=\SI{1.33e-7}{\coulomb\per\meter\squared}$.
+So $\sigma_1/\sigma_2=R_2/R_1=3$: the \emph{smaller} sphere has the larger surface charge density and hence a stronger field just
+outside ($E=\sigma/\eps_0$: $\SI{4.5e4}{\volt\per\meter}$ versus $\SI{1.5e4}{\volt\per\meter}$). This is why charge concentrates
+at sharp points and why lightning rods work.
+\end{solution}
