@@ -1,0 +1,167 @@
+% =====================================================================
+\section{Electric Potential and Potential Difference}\label{ch:potential}
+% =====================================================================
+\textit{Slides: Lecture 10/15 (end) and the first part of Lecture 10/22.}
+
+\subsection{From potential energy to potential}
+
+The potential energy $\PE$ of a charge depends on the charge $q$ as well as on the field.
+Dividing out the charge leaves a quantity that belongs to the \emph{field} (and the point in
+space) alone.
+
+\begin{definition}[Electric potential and potential difference; Slides]
+The \emph{electric potential} at a point is the electric potential energy per unit charge,
+\[
+V=\frac{\PE}{q}\qquad\bigl[\text{unit: volt, }1\,\mathrm{V}=1\,\mathrm{J/C}\bigr].
+\]
+It is a \textbf{scalar} quantity. The \emph{potential difference} (commonly called
+\emph{voltage}) between $A$ and $B$ is the change in potential energy per unit charge when a charge is
+moved from $A$ to $B$:
+\[
+\boxed{\;\DV=V_B-V_A=\frac{\DPE}{q}\;}
+\]
+\end{definition}
+
+Only \emph{differences} of potential have physical meaning, just as only differences of height
+matter for gravitational energy. We are free to choose where $V=0$ (usually at infinity for point charges, or at the
+Earth or the negative terminal for circuits).
+
+Using $\DPE=-qE_x\Delta x$ from the previous chapter we get the field version:
+\begin{keybox}{Potential difference in a uniform electric field}
+\[
+\boxed{\;\DV=-E_x\,\Delta x\;}\qquad\Longleftrightarrow\qquad E_x=-\frac{\DV}{\Delta x}.
+\]
+\begin{itemize}
+\item The slide's step is $\dfrac{\DPE}{q}=-E_x\Delta x$.
+\item The field $\vE$ points in the direction of \emph{decreasing} potential.
+\item The units of $E$ are therefore $\mathrm{V/m}=\mathrm{N/C}$ (these are the same unit).
+\end{itemize}
+\end{keybox}
+
+\begin{remark}[Three words that students confuse]
+\emph{Potential energy} $\PE$ is a property of a charge \emph{in} a field (joules).
+\emph{Potential} $V$ is a property of a \emph{point} in a field (volts).
+\emph{Potential difference} (voltage) $\DV$ is the \emph{difference} of that property between two points (volts).
+Always: $\DPE=q\,\DV$.
+\end{remark}
+
+\subsection{The electron volt}
+
+At the scale of atoms the joule is inconvenient. The \emph{electron volt} is the energy gained by one
+elementary charge moving through a potential difference of one volt:
+\[
+\SI{1}{\electronvolt}=(\SI{1.60e-19}{\coulomb})(\SI{1}{\volt})
+=(\SI{1.60e-19}{\coulomb})(\SI{1}{\joule\per\coulomb})=\SI{1.60e-19}{\joule}.
+\]
+An electron or proton that is accelerated through $\DV$ volts therefore gains exactly $\DV$ electron volts of
+kinetic energy.
+
+\begin{example}[Accelerating an electron and a proton]\label{ex:accel}
+Find the speed of (a) an electron and (b) a proton, each accelerated from rest through a potential difference of
+$\SI{1000}{\volt}$.
+\end{example}
+\begin{solution}
+Each gains kinetic energy $\tfrac12mv^2=q\,\DV=\SI{1000}{\electronvolt}=\SI{1.60e-16}{\joule}$.
+
+(a) $v_e=\sqrt{\dfrac{2(\SI{1.60e-16}{\joule})}{\SI{9.11e-31}{\kilo\gram}}}=\SI{1.87e7}{\meter\per\second}$.
+
+(b) $v_p=\sqrt{\dfrac{2(\SI{1.60e-16}{\joule})}{\SI{1.67e-27}{\kilo\gram}}}=\SI{4.38e5}{\meter\per\second}$.
+
+Both gain the same energy, but the lighter electron ends up about $\sqrt{m_p/m_e}\approx43$ times faster.
+\end{solution}
+
+\subsection{The sign convention}
+
+\begin{keybox}{Convention (Slides)}
+\begin{itemize}
+\item A \textbf{positive} charge, if free to move, goes from \textbf{high} potential to \textbf{low}
+  potential (it ``falls'' and gains kinetic energy).
+\item A \textbf{negative} charge goes from \textbf{low} potential to \textbf{high} potential.
+\end{itemize}
+Equivalently: $\DPE=q\DV$ is negative for any charge moving the way the field pushes it.
+\end{keybox}
+
+\begin{example}[Check of the convention]
+In Example~\ref{ex:slide-pe} the field of $\SI{1.50e3}{\newton\per\coulomb}$ points to $+x$.
+Find the potential difference $V(\SI{5}{\centi\meter})-V(\SI{-2}{\centi\meter})$ and
+verify that it reproduces $\DPE$ of the proton and of the electron.
+\end{example}
+\begin{solution}
+$\DV=-E_x\Delta x=-(\SI{1.5e3}{})(\SI{0.07}{})=\SI{-105}{\volt}$: the potential drops as we go along $+x$.
+For the proton, $\DPE=q\DV=(\SI{1.6e-19}{})(-105)=\SI{-1.68e-17}{\joule}$ (matches (a)).
+For an electron over the same stretch, $\DPE=(-\SI{1.6e-19}{})(-105)=\SI{+1.68e-17}{\joule}$: it
+would \emph{gain} potential energy, as it must (it is climbing toward lower potential, the wrong way for a negative charge).
+\end{solution}
+
+\subsection{Application: the battery}
+
+A battery is a device that maintains a fixed potential difference between its two terminals by chemical reactions.
+Inside the battery the chemistry does work on charges, raising their potential energy; outside, the charges flow through
+the conductor and lose that energy.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick,fill=magenta!15] (0,0) rectangle (3,3.4);
+  \node[font=\small,align=center] at (1.5,1.7) {Battery:\\electrons gain PE\\moving away from $+$\\and toward $-$};
+  \fill[blue!50] (0.3,3.4) rectangle (4.6,3.7);
+  \fill[red!60] (0.3,-0.3) rectangle (4.6,0);
+  \foreach \x in {0.7,1.4,2.1,2.8,3.5,4.2}{
+    \node[font=\scriptsize,white] at (\x,3.55) {$-$};
+    \node[font=\scriptsize,white] at (\x,-0.15) {$+$};}
+  \fill[orange!50] (3.6,0) rectangle (4.1,3.4);
+  \draw[<->] (3.3,0) -- (3.3,3.4) node[midway,right,font=\small,align=left] {$\DV$};
+  \node[font=\small,anchor=west,align=left] at (4.3,2.2) {electrons lose PE\\as they flow through\\the conductor};
+\end{tikzpicture}
+\caption{Potential rise in the source and potential drop in the load.}
+\end{figure}
+
+\begin{example}[Slides, Example 1: energy delivered by two batteries]\label{ex:batt1}
+Suppose you have a $\SI{12.0}{\volt}$ motorcycle battery that can move $\SI{5000}{\coulomb}$ of charge, and a
+$\SI{12.0}{\volt}$ car battery that can move $\SI{60000}{\coulomb}$ of charge. How much energy does each deliver?
+\end{example}
+\begin{solution}
+From $\DPE=q\,\DV$ (the magnitude of the energy delivered by the source):
+\begin{align*}
+\text{motorcycle:}\quad E&=q\,\DV=(\SI{5000}{\coulomb})(\SI{12.0}{\volt})=\SI{6.0e4}{\joule},\\
+\text{car:}\quad E&=(\SI{60000}{\coulomb})(\SI{12.0}{\volt})=\SI{7.2e5}{\joule}.
+\end{align*}
+The car battery delivers 12 times as much energy because it moves 12 times as much charge at the same voltage.
+\end{solution}
+
+\begin{example}[Slides, Example 2: electrons through a headlight]\label{ex:batt2}
+When a $\SI{12.0}{\volt}$ car battery runs a single $\SI{30.0}{\watt}$ headlight, how many electrons pass through it
+each second?
+\end{example}
+\begin{solution}
+\step{1}{Energy per second.} Power is energy per second, so the headlight receives $\SI{30.0}{\joule}$ every second.
+
+\step{2}{Charge per second.} Each coulomb that falls through $\SI{12.0}{\volt}$ delivers $\SI{12.0}{\joule}$, so the charge that
+flows in one second is
+\[
+q=\frac{\DPE}{\DV}=\frac{\SI{30.0}{\joule}}{\SI{12.0}{\volt}}=\SI{2.50}{\coulomb}.
+\]
+(This is a current of $\SI{2.50}{\ampere}$: Chapter~\ref{ch:power} shows that $P=IV$.)
+
+\step{3}{Number of electrons.}
+\[
+N=\frac{q}{e}=\frac{\SI{2.50}{\coulomb}}{\SI{1.60e-19}{\coulomb}}=\SI{1.56e19}{}\ \text{electrons per second.}
+\]
+\end{solution}
+
+\begin{example}[Moving a charge between two points]\label{ex:AtoB}
+Point $A$ is at $\SI{50}{\volt}$ and point $B$ is at $\SI{-30}{\volt}$. (a) What is the change in potential energy
+of a $+\SI{2.0}{\micro\coulomb}$ charge moved from $A$ to $B$? (b) Does the field do positive or negative work?
+\end{example}
+\begin{solution}
+(a) $\DV=V_B-V_A=-30-50=\SI{-80}{\volt}$, so $\DPE=q\,\DV=(\SI{2.0e-6}{\coulomb})(\SI{-80}{\volt})=\SI{-1.6e-4}{\joule}$.
+(b) $W_F=-\DPE=+\SI{1.6e-4}{\joule}$: positive. The positive charge moved from high to low potential, as the convention says.
+\end{solution}
+
+\begin{example}[Field between charged plates]\label{ex:plates}
+Two large parallel plates $\SI{1.5}{\centi\meter}$ apart have a potential difference of $\SI{120}{\volt}$. Find the field
+between them.
+\end{example}
+\begin{solution}
+In a uniform field $E=\abs{\DV}/d=\SI{120}{\volt}/\SI{0.015}{\meter}=\SI{8.0e3}{\volt\per\meter}$.
+\end{solution}
