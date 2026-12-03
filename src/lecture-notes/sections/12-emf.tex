@@ -1,0 +1,184 @@
+% =====================================================================
+\section{Electromotive Force, Internal Resistance and Circuit Power}\label{ch:emf}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (EMF and circuits, symbols, voltmeter and ammeter readings, energy and power in circuits, AC versus DC).}
+
+\subsection{Why a circuit needs a source}
+
+\begin{keybox}{Complete circuits (Slides)}
+For a conductor to have a \textbf{steady} current, it must be part of a path that forms a \textbf{closed loop} or \textbf{complete circuit}.
+\end{keybox}
+
+The slide shows why. (a) An electric field $\vE_1$ produced inside an \emph{isolated} conductor causes a current. (b) The current causes charge to
+build up at the ends of the conductor; this charge produces an \emph{opposing} field $\vE_2$, so the total field $\vE_{\text{total}}=\vE_1+\vE_2$ and the current both decrease.
+(c) After a very short time $\vE_2$ has the same magnitude as $\vE_1$, the total field is zero and the current stops completely.
+A steady current therefore needs something that keeps \emph{pushing} charge around the loop against the electrostatic forces: a source of electromotive force.
+
+\begin{definition}[Electromotive force (EMF); Slides]
+The \emph{electromotive force} $\emf$ of a source is the \textbf{energy supplied per unit charge} by the source (units: volts). It is not a force; it is the work per unit
+charge done by the non-electrostatic (e.g.\ chemical) process inside the source to drive charge from the $-$ terminal to the $+$ terminal.
+\end{definition}
+
+\textbf{Water analogy (slide).} A pump (battery) adds energy and creates ``height'' (voltage); higher water level = higher potential energy; the water flows downhill
+(charge flows from high to low potential through the lamp); the pump lifts it back up. \emph{The EMF is the pump: it gives the charge a ``push'' (a potential difference) to drive current through the circuit.}
+
+\subsection{Ideal and real sources}
+
+\begin{keybox}{Sources of EMF (Slides)}
+\begin{itemize}
+\item \textbf{Ideal} EMF source (no internal resistance): $\emf=V_{ab}=IR$; the terminal voltage always equals the EMF.
+\item \textbf{Real} EMF source (internal resistance $r$):
+\[
+\boxed{\;V_{ab}=\emf-Ir\;}
+\]
+For a real source the terminal voltage equals the EMF \textbf{only if no current is flowing} through the source.
+\item Applying $V_{ab}=IR$ to the external resistor:
+\[
+\emf-Ir=IR\quad\Longrightarrow\quad\boxed{\;I=\frac{\emf}{R+r}\;}
+\]
+(current in a circuit with a source having internal resistance).
+\end{itemize}
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r$] (0,1.7) to[battery1,l=$\emf$] (0,3.4);
+  \draw (0,3.4) -- (3.5,3.4) to[R=$R$] (3.5,0) -- (0,0);
+  \draw[dashed,gray] (-0.9,-0.3) rectangle (0.9,3.7);
+  \node[font=\small,gray] at (-1.55,1.7) {source};
+  \node[font=\small] at (0.35,3.7) {$a$};
+  \node[font=\small] at (0.35,-0.3) {$b$};
+  \draw[->,thick] (1.3,3.7) -- (2.3,3.7) node[above,midway,font=\small] {$I$};
+\end{circuitikz}
+\caption{A real source of EMF $\emf$ and internal resistance $r$ connected to an external resistor $R$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.86\linewidth,height=6.2cm,xlabel={position around the circuit},ylabel={$V$ (volts)},
+  xmin=0,xmax=10,ymin=0,ymax=14,xtick={0,1,4,8,10},xticklabels={$0$,source,{$r=2\,\Omega$},{$R=4\,\Omega$},{back}},
+  ytick={0,8,12},axis lines=left]
+\addplot[very thick,cyan!70!black] coordinates {(0,0)(1,12)(4,12)(5,8)(8,8)(9,0)(10,0)};
+\draw[dashed] (axis cs:0,12) -- (axis cs:5,12);
+\draw[dashed] (axis cs:0,8) -- (axis cs:8,8);
+\node[font=\small,anchor=west] at (axis cs:5.1,10.2) {$Ir=4\,$V};
+\node[font=\small,anchor=west] at (axis cs:8.2,4) {$IR=8\,$V};
+\node[font=\small,anchor=west] at (axis cs:1.2,13) {$\emf=12\,$V (potential rise)};
+\end{axis}
+\end{tikzpicture}
+\caption{Potential rise and drop in a circuit ($\emf=\SI{12}{\volt}$, $r=\SI{2}{\ohm}$, $R=\SI{4}{\ohm}$, $I=\SI{2}{\ampere}$). The net change in potential energy for a charge making a round trip must be zero, hence the net change in potential around the circuit must also be zero.}
+\end{figure}
+
+\subsection{Circuit symbols}
+
+\begin{center}
+\captionof{table}{Symbols for circuit diagrams (Table 25.4 on the slide).}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[short] (1.6,0);\end{circuitikz} & conductor with negligible resistance\\
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[R=$R$] (1.6,0);\end{circuitikz} & resistor\\
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[battery1,l=$\emf$] (1.6,0);\end{circuitikz} & source of EMF (longer vertical line = positive terminal, higher potential)\\
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[R=$r$] (1.4,0) to[battery1,l=$\emf$] (2.8,0);\end{circuitikz} & source of EMF with internal resistance $r$ ($r$ can be placed on either side)\\
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[voltmeter] (1.6,0);\end{circuitikz} & voltmeter (measures the potential difference between its terminals)\\
+\begin{circuitikz}[american,baseline=-0.5ex]\draw (0,0) to[ammeter] (1.6,0);\end{circuitikz} & ammeter (measures the current through it)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}{Using the meters}
+A \textbf{voltmeter} is connected \emph{in parallel} with the part of the circuit it measures and has a very \textbf{large} resistance, so that it draws almost no current.
+An \textbf{ammeter} is connected \emph{in series} and has a very \textbf{small} resistance, so that it does not change the current. (We assume ideal meters.)
+\end{keybox}
+
+\subsection{Voltmeter and ammeter readings (Slides)}
+
+A source with $\emf=\SI{12}{\volt}$ and $r=\SI{2}{\ohm}$ has a voltmeter across its terminals $a$ and $b$ and an ammeter in series. Three situations appear on the slides.
+
+\begin{example}[Open circuit]\label{ex:meter1}
+Nothing else is connected (the circuit is open). What do the meters read?
+\end{example}
+\begin{solution}
+There is no closed path, so $I=0$ and the ammeter reads $\SI{0}{\ampere}$. With $I=0$, $V_{ab}=\emf-Ir=\emf=\SI{12}{\volt}$: the voltmeter reads the EMF.
+\end{solution}
+
+\begin{example}[Short circuit]\label{ex:meter2}
+The terminals are joined by a wire of negligible resistance ($R=0$). What do the meters read?
+\end{example}
+\begin{solution}
+$I=\dfrac{\emf}{R+r}=\dfrac{\SI{12}{\volt}}{0+\SI{2}{\ohm}}=\SI{6}{\ampere}$. The terminal voltage is $V_{ab}=\emf-Ir=12-(6)(2)=\SI{0}{\volt}$ (equivalently $V_{ab}=IR=0$).
+All the EMF is used up inside the source: the ammeter reads the maximum possible current $\emf/r$, the voltmeter reads $0$, and the source heats at $I^2r=\SI{72}{\watt}$, which is why shorting a battery is dangerous.
+\end{solution}
+
+\begin{example}[Source with a load]\label{ex:meter3}
+A $\SI{4}{\ohm}$ resistor $R$ is connected between $a$ and $b$. What do the meters read?
+\end{example}
+\begin{solution}
+$I=\dfrac{\emf}{R+r}=\dfrac{12}{4+2}=\SI{2}{\ampere}$ (ammeter), and
+$V_{ab}=\emf-Ir=12-(2)(2)=\SI{8}{\volt}$ (voltmeter), which also equals $IR=(2)(4)=\SI{8}{\volt}$ \checkmark. The $\SI{4}{\volt}$ difference from the EMF is the drop $Ir$ inside the source.
+\end{solution}
+
+\subsection{Energy and power in circuits}
+
+Multiplying $V_{ab}=\emf-Ir$ by the current $I$ gives the power balance of the source:
+\begin{keybox}{Power in a circuit with a real source (Slides)}
+\[
+\boxed{\;P=V_{ab}I=\emf I-I^2r\;}
+\]
+\begin{itemize}
+\item $\emf I$: the \textbf{rate of conversion} of non-electrical (chemical) energy to electrical energy within the source.
+\item $I^2r$: the rate at which electrical energy is \textbf{dissipated in the internal resistance} of the source.
+\item $V_{ab}I=\emf I-I^2r$: the rate at which the source \textbf{delivers electrical energy} to the remainder of the circuit (the net power output).
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Slides: power in the $\emf=\SI{12}{\volt}$, $r=\SI{2}{\ohm}$, $R=\SI{4}{\ohm}$ circuit]\label{ex:power-circuit}
+Given the circuit above, find the rates of energy conversion (chemical to electrical) and energy dissipation in the battery, the rate of energy dissipation in the
+$\SI{4}{\ohm}$ resistor, and the battery's net power output.
+\end{example}
+\begin{solution}
+The current is $I=\emf/(R+r)=\SI{2}{\ampere}$ (Example~\ref{ex:meter3}).
+\begin{align*}
+\text{conversion in the battery:}\quad&\emf I=(12)(2)=\SI{24}{\watt},\\
+\text{dissipation in the battery:}\quad&I^2r=(2)^2(2)=\SI{8}{\watt},\\
+\text{dissipation in the }\SI{4}{\ohm}\text{ resistor:}\quad&I^2R=(2)^2(4)=\SI{16}{\watt},\\
+\text{net power output:}\quad&\emf I-I^2r=24-8=\SI{16}{\watt}\ (=V_{ab}I=(8)(2)).
+\end{align*}
+Check: the net output equals the power dissipated in the load ($\SI{16}{\watt}$), and conversion $=$ total dissipation, $24=8+16$.
+\end{solution}
+
+\begin{example}[Maximum power transfer]\label{ex:maxpower}
+A source with $\emf=\SI{12}{\volt}$ and $r=\SI{2}{\ohm}$ drives a variable load $R$. For which $R$ is the power delivered to the load greatest?
+\end{example}
+\begin{solution}
+$P_R=I^2R=\dfrac{\emf^2R}{(R+r)^2}$. Setting $\dd P_R/\dd R=0$ gives $(R+r)^2-2R(R+r)=0\Rightarrow R=r$. Numerically:
+\begin{center}
+\begin{tabular}{@{}c|ccccc@{}}
+$R$ ($\Omega$) & 0.5 & 1 & 2 & 4 & 8\\ \hline
+$P_R$ (W) & 11.5 & 16.0 & \textbf{18.0} & 16.0 & 11.5
+\end{tabular}
+\end{center}
+The maximum is $\emf^2/4r=\SI{18}{\watt}$ at $R=r=\SI{2}{\ohm}$, when the efficiency is only $50\%$ (half the power is lost in the source).
+\end{solution}
+
+\subsection{Alternating versus direct current}
+
+\begin{keybox}{AC and DC (Slides)}
+\begin{itemize}
+\item \textbf{Direct current (DC)}: the flow of electric charge in only \textbf{one direction}. A battery gives constant $V_{DC}$ and $I_{DC}$.
+\item \textbf{Alternating current (AC)}: the flow of electric charge that \textbf{periodically reverses direction}. A sinusoidal source gives
+\[
+V=V_0\sin 2\pi ft,\qquad I=I_0\sin 2\pi ft,
+\]
+where $f$ is the frequency (Hz), $V_0$ and $I_0$ are the peak values.
+\end{itemize}
+\end{keybox}
+
+\begin{remark}[Supplementary: rms values]
+The average power in a resistor in an AC circuit uses the \emph{root-mean-square} values $V_{\mathrm{rms}}=V_0/\sqrt2$, $I_{\mathrm{rms}}=I_0/\sqrt2$:
+$P_{\mathrm{avg}}=I_{\mathrm{rms}}^2R=V_{\mathrm{rms}}^2/R$. A $\SI{120}{\volt}$ (rms) outlet has $V_0=\SI{170}{\volt}$; at $f=\SI{60}{\hertz}$ the period is $\SI{16.7}{\milli\second}$; across a $\SI{60}{\ohm}$ resistor the average power is $120^2/60=\SI{240}{\watt}$.
+\end{remark}
