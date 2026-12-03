@@ -1,0 +1,145 @@
+% =====================================================================
+\section{Resistors in Series and Parallel}\label{ch:resser}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (resistors in series and parallel, the $\SI{18}{\volt}$ example).}
+
+\subsection{Series connection}
+
+Resistors are in \textbf{series} when they are joined end to end so that the \emph{same} current must pass through each of them.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$R_1$] (2,0) to[R=$R_2$] (4,0) to[R=$R_3$] (6,0);
+\end{circuitikz}
+\caption{Three resistors in series.}
+\end{figure}
+
+\begin{keybox}{Series (Slides)}
+\[
+V_T=V_1+V_2+V_3,\qquad I_T=I_1=I_2=I_3,\qquad \boxed{R_T=R_1+R_2+R_3}
+\]
+\end{keybox}
+\textbf{Derivation.} The same current $I$ flows through each resistor, and the voltages add: $V_T=IR_1+IR_2+IR_3=I(R_1+R_2+R_3)\equiv IR_T$.
+\textbf{When do we use series connections?} (Slides)
+\begin{itemize}
+\item to \textbf{increase} the total resistance;
+\item to \textbf{limit current};
+\item to \textbf{divide voltage} (voltage divider: $V_k=V_T\,R_k/R_T$);
+\item in \textbf{protective circuits} (a fuse or breaker is in series with the load: if it opens, the whole circuit is broken).
+\end{itemize}
+
+\subsection{Parallel connection}
+
+Resistors are in \textbf{parallel} when both ends of each are connected to the same two points, so that each has the \emph{same voltage}.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) -- (0,3) -- (6,3);
+  \draw (0,0) -- (6,0);
+  \draw (1,3) to[R=$R_1$,*-*] (1,0);
+  \draw (3,3) to[R=$R_2$,*-*] (3,0);
+  \draw (5,3) to[R=$R_3$,*-*] (5,0);
+  \draw (0,1.5) to[short,o-] (-0.6,1.5);
+\end{circuitikz}
+\caption{Three resistors in parallel.}
+\end{figure}
+
+\begin{keybox}{Parallel (Slides)}
+\[
+V_T=V_1=V_2=V_3,\qquad I_T=I_1+I_2+I_3,\qquad \boxed{\frac1{R_T}=\frac1{R_1}+\frac1{R_2}+\frac1{R_3}}
+\]
+For two resistors, $R_T=\dfrac{R_1R_2}{R_1+R_2}$. The equivalent resistance is \textbf{smaller than the smallest} branch.
+\end{keybox}
+\textbf{Derivation.} The currents add at the junction: $I_T=\dfrac V{R_1}+\dfrac V{R_2}+\dfrac V{R_3}=V\left(\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}\right)\equiv\dfrac V{R_T}$.
+Current divider for two branches: $I_1=I_T\,\dfrac{R_2}{R_1+R_2}$ (the \emph{larger} current takes the \emph{smaller} resistance).
+
+\textbf{When do we use parallel connections?} (Slides)
+\begin{itemize}
+\item to operate devices \textbf{independently} (if one bulb fails, the others stay on);
+\item to provide the \textbf{same voltage} to each device (household outlets);
+\item to allow \textbf{multiple paths} for current;
+\item to \textbf{decrease} the total resistance.
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Series} & \textbf{Parallel}\\
+\midrule
+Current & same: $I_T=I_1=I_2$ & splits: $I_T=I_1+I_2$\\
+Voltage & splits: $V_T=V_1+V_2$ & same: $V_T=V_1=V_2$\\
+Resistance & $R_T=R_1+R_2$ & $1/R_T=1/R_1+1/R_2$\\
+Power in $R_k$ & $I^2R_k$ (larger $R$, more power) & $V^2/R_k$ (smaller $R$, more power)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reducing a network}
+
+\begin{strategy}{Strategy: networks of resistors}
+\begin{enumerate}
+\item Redraw the circuit. Find a pair of resistors that clearly share the same current (series) or the same two nodes (parallel).
+\item Replace them by their equivalent. Redraw. Repeat until a single $R_T$ remains.
+\item Find the total current $I_T=\emf/R_T$ (include $r$ if present).
+\item \textbf{Work backwards}: parallel parts share the voltage, series parts share the current.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Slides: equivalent resistance and current in each resistor]\label{ex:18V}
+A battery with $\emf=\SI{18}{\volt}$ and $r=0$ is connected to a $\SI{4}{\ohm}$ resistor in series with a parallel pair of $\SI{6}{\ohm}$ and $\SI{3}{\ohm}$ resistors
+(points $a$, $c$, $b$ on the slide). Find the equivalent resistance and the current in each resistor.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l_=\SI{18}{\volt}] (0,3);
+  \draw (0,3) to[R=$4\,\Omega$] (3,3) to[short,-*] (3,3) -- (6.5,3);
+  \draw (4.5,3) to[R=$6\,\Omega$,*-*] (4.5,0);
+  \draw (6.5,3) to[R=$3\,\Omega$] (6.5,0);
+  \draw (0,0) -- (6.5,0);
+  \node[above left] at (0,3) {$a$};
+  \node[above] at (3,3) {$c$};
+  \node[below right] at (6.5,0) {$b$};
+\end{circuitikz}
+\caption{Circuit of Example~\ref{ex:18V}: the $\SI{4}{\ohm}$ resistor is in series with the parallel pair.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Parallel pair ($c$ to $b$).}
+$\dfrac{1}{R_{cb}}=\dfrac16+\dfrac13=\dfrac12\Rightarrow R_{cb}=\SI{2}{\ohm}$.
+
+\step{2}{Series with the $\SI{4}{\ohm}$.} $R_T=R_{ac}+R_{cb}=4+2=\SI{6}{\ohm}$.
+
+\step{3}{Total current.} $I=\emf/R_T=\SI{18}{\volt}/\SI{6}{\ohm}=\SI{3}{\ampere}$. This is the current in the $\SI{4}{\ohm}$ resistor.
+
+\step{4}{Voltages.} $V_{ac}=IR=(3)(4)=\SI{12}{\volt}$ and $V_{cb}=(3)(2)=\SI{6}{\volt}$ (check: $12+6=18=\emf$).
+
+\step{5}{Branch currents.} Both branches have $V_{cb}=\SI{6}{\volt}$: $I_{6}=6/6=\SI{1}{\ampere}$, $I_{3}=6/3=\SI{2}{\ampere}$ (check: $1+2=3$).
+
+\finalans{$R_T=\SI{6}{\ohm}$; currents: $\SI{3}{\ampere}$ in the $\SI{4}{\ohm}$, $\SI{1}{\ampere}$ in the $\SI{6}{\ohm}$, $\SI{2}{\ampere}$ in the $\SI{3}{\ohm}$.}
+(Power check: $3^2(4)+1^2(6)+2^2(3)=36+6+12=\SI{54}{\watt}=\emf I=(18)(3)$.)
+\end{solution}
+
+\begin{example}[Three resistors in parallel]\label{ex:par3}
+Find the equivalent resistance of $\SI{2}{\ohm}$, $\SI{3}{\ohm}$ and $\SI{6}{\ohm}$ in parallel.
+\end{example}
+\begin{solution}
+$\dfrac1{R_T}=\dfrac12+\dfrac13+\dfrac16=\dfrac{3+2+1}{6}=1\Rightarrow R_T=\SI{1}{\ohm}$, smaller than the smallest ($\SI{2}{\ohm}$) as expected.
+\end{solution}
+
+\begin{example}[Series--parallel with internal resistance]\label{ex:sp-int}
+A $\SI{10}{\volt}$ battery with internal resistance $\SI{0.5}{\ohm}$ is connected to a $\SI{2}{\ohm}$ resistor in series with the parallel combination of a $\SI{6}{\ohm}$ resistor and a series pair ($\SI{3}{\ohm}+\SI{3}{\ohm}$). Find the terminal voltage and the power delivered to each resistor.
+\end{example}
+\begin{solution}
+\step{1}{Reduce.} The series pair is $\SI{6}{\ohm}$; in parallel with $\SI{6}{\ohm}$ this gives $\SI{3}{\ohm}$. Adding the $\SI{2}{\ohm}$: $R=\SI{5}{\ohm}$ external.
+
+\step{2}{Current.} $I=\emf/(R+r)=10/(5+0.5)=\SI{1.82}{\ampere}$, and $V_{ab}=\emf-Ir=10-(1.82)(0.5)=\SI{9.09}{\volt}$.
+
+\step{3}{Parts.} $V_{2\Omega}=(1.82)(2)=\SI{3.64}{\volt}$ so the parallel group has $9.09-3.64=\SI{5.45}{\volt}$. Each branch carries $5.45/6=\SI{0.909}{\ampere}$.
+Powers: $P_{2\Omega}=(1.82)^2(2)=\SI{6.61}{\watt}$; $P_{6\Omega}=(0.909)^2(6)=\SI{4.96}{\watt}$; each $\SI{3}{\ohm}$: $(0.909)^2(3)=\SI{2.48}{\watt}$.
+Total in the load: $6.61+4.96+2.48+2.48=\SI{16.5}{\watt}=V_{ab}I=(9.09)(1.82)$ \checkmark.
+\end{solution}
