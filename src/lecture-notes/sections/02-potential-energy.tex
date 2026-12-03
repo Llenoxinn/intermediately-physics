@@ -1,0 +1,252 @@
+% =====================================================================
+\section{Electric Potential Energy}\label{ch:pe}
+% =====================================================================
+\textit{Slides: Lecture 10/15 (continued).}
+
+\subsection{Work done by the electric force}
+
+Consider a charge $q$ in a \emph{uniform} electric field $\vE$ such as the field between two
+oppositely charged parallel plates. The electric force $\vF=q\vE$ is constant. If
+the charge moves a displacement $\Delta x$ along the $x$-axis from point $A$ to point $B$,
+the work done by the electric force is the force component times the displacement:
+\[
+W_{AB}=\vF\cdot\vb{d}=F_x\,\Delta x=F_x(x_B-x_A)=qE_x\,\Delta x .
+\]
+(The slide writes the same chain, $W_{AB}=\vF\cdot\vb d=F_x\Delta x=F_x(x_B-x_A)$.)
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \fill[blue!60!black!70] (0,0) rectangle (0.3,3);
+  \fill[blue!60!black!70] (3.7,0) rectangle (4,3);
+  \foreach \y in {0.3,0.9,1.5,2.1,2.7}{
+    \node[orange!70!black,font=\small] at (0.15,\y) {$+$};
+    \node[orange!70!black,font=\small] at (3.85,\y) {$-$};
+    \draw[->,orange!80!black] (0.35,\y) -- (3.65,\y);
+  }
+  \fill[red!70!black] (1.0,1.9) circle (3.5pt) node[above left,font=\small] {$A$};
+  \node[red!70!black,font=\scriptsize] at (1.0,1.9) {$+$};
+  \fill[red!70!black] (2.9,1.9) circle (3.5pt) node[above right,font=\small] {$B$};
+  \draw[->,very thick,red!70!black] (1.1,1.9) -- (2.8,1.9);
+  \node[font=\small] at (2.0,-0.4) {$\vE$ uniform, $\vF=q\vE$};
+\end{tikzpicture}
+\caption{A positive charge moves from $A$ to $B$ between charged plates. The electric
+force does positive work and the potential energy decreases.}
+\end{figure}
+
+The electric force is a \textbf{conservative force}: the work it does between
+two points does not depend on the path, only on the endpoints. For every conservative
+force there is a \emph{potential energy} $\PE$ (also written $U$), defined through
+\begin{equation}\label{eq:dpe-work}
+\DPE=\PE_f-\PE_i=-W_{AB}.
+\end{equation}
+Combining with the expression for $W_{AB}$ gives the first boxed result of the slides.
+
+\begin{keybox}{Change in electric potential energy in a uniform field}
+\[
+\boxed{\;\DPE=\PE_f-\PE_i=-W_F=-qE_x\,\Delta x\;}
+\]
+and, if only the electric force acts,
+\[
+W=qE_x\Delta x=\Delta KE .
+\]
+The units are joules. The sign of $\DPE$ is the sign of $-qE_x\Delta x$: it is
+\textbf{negative} when the field does positive work (the charge ``falls'').
+\end{keybox}
+
+\begin{remark}[Reading the sign]
+A \emph{positive} charge moving \emph{along} $\vE$ has $qE_x\Delta x>0$, so
+$\DPE<0$: it loses potential energy and gains kinetic energy. A \emph{negative}
+charge does the opposite: it loses potential energy when it moves \emph{against} $\vE$. A charge
+moving \emph{against} the force it feels always gains potential energy.
+\end{remark}
+
+\subsection{Electric versus gravitational potential energy}
+
+The slide compares a charge in a uniform field with a mass in a uniform gravitational field.
+The analogy is exact in form, which is the quickest way to remember the formulas.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Gravitational & Electric\\
+\midrule
+Source property & mass $m$ & charge $q$\\
+Field & $\vb g$ (force per unit mass) & $\vE$ (force per unit charge)\\
+Force & $m\vb g$ & $q\vE$\\
+Potential energy near a surface, drop $d$ & $\Delta U=-mgd$ & $\Delta U=-qEd$\\
+Sign of the source & always positive & positive \emph{or} negative\\
+Force is & always attractive & attractive \emph{or} repulsive\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If a charge is released from rest at $A$ and arrives at $B$ having moved a distance $d$ along the
+field, the work--energy theorem gives (the slide's handwritten derivation)
+\[
+W_{AB}=\Delta KE+\DPE=\Bigl(\tfrac12mv^2-0\Bigr)+(0-qEd)
+\]
+when the external agent has done work $W_{AB}$. If the \emph{only} force is the
+electric force, then $W_{AB}=0$ for the agent and $\tfrac12mv^2=qEd$, so the
+gain in kinetic energy equals the loss in potential energy.
+
+\begin{strategy}{Strategy: problems on uniform fields}
+\begin{enumerate}
+\item Choose the $x$-axis along $\vE$ or fix the sign of $E_x$ by the field's direction
+  ($E_x>0$ if the field points toward $+x$).
+\item Keep the \emph{sign} of $q$ (electron: $q=-\eC$) and the sign of
+  $\Delta x=x_f-x_i$ (negative if the charge moves toward $-x$).
+\item Use $\DPE=-qE_x\Delta x$. Convert centimetres to metres.
+\item If only the field acts: $\Delta KE=-\DPE$.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Slides: proton and electron in a uniform field]\label{ex:slide-pe}
+A proton ($q=\SI{1.6e-19}{\coulomb}$) is released from rest at $x=\SI{-2.00}{\centi\meter}$ in a
+constant electric field of magnitude $\SI{1.50e3}{\newton\per\coulomb}$ pointing in the positive
+$x$-direction.
+(a) Calculate the change in the electric potential energy associated with the proton when it
+reaches $x=\SI{5.00}{\centi\meter}$.
+(b) An electron ($q=-\SI{1.6e-19}{\coulomb}$) is now fired in the same direction from the same
+position. What is its change in electric potential energy if it reaches $x=\SI{12.0}{\centi\meter}$?
+(c) If the direction of the electric field is reversed and an electron is released from rest at
+$x=\SI{3.00}{\centi\meter}$, by how much has the electric potential energy changed when the
+electron reaches $x=\SI{7.00}{\centi\meter}$?
+\end{example}
+\begin{solution}
+In every part $\DPE=-qE_x\Delta x$ with $\Delta x=x_f-x_i$.
+
+\stepx{(a)} $q=+\SI{1.6e-19}{\coulomb}$, $E_x=+\SI{1.5e3}{\newton\per\coulomb}$,
+$\Delta x=\SI{0.05}{\meter}-(\SI{-0.02}{\meter})=\SI{0.07}{\meter}$:
+\[
+\DPE=-(\SI{1.6e-19}{\coulomb})(\SI{1.5e3}{\newton\per\coulomb})(\SI{0.07}{\meter})
+=\boxed{-\SI{1.68e-17}{\joule}}.
+\]
+The negative sign says the proton lost potential energy; the field did positive work on it
+and its kinetic energy increased by $\SI{1.68e-17}{\joule}$.
+
+\stepx{(b)} $q=-\SI{1.6e-19}{\coulomb}$, $E_x=+\SI{1.5e3}{\newton\per\coulomb}$,
+$\Delta x=\SI{0.12}{\meter}-(\SI{-0.02}{\meter})=\SI{0.14}{\meter}$:
+\[
+\DPE=-(-\SI{1.6e-19}{\coulomb})(\SI{1.5e3}{\newton\per\coulomb})(\SI{0.14}{\meter})
+=\boxed{+\SI{3.36e-17}{\joule}}.
+\]
+The electron is pushed \emph{backward} (force opposite to $\vE$) while it moves forward, so
+its potential energy increases (it slows down).
+
+\stepx{(c)} The field is reversed, $E_x=-\SI{1.5e3}{\newton\per\coulomb}$, and $q=-\SI{1.6e-19}{\coulomb}$,
+$\Delta x=\SI{0.07}{\meter}-\SI{0.03}{\meter}=\SI{0.04}{\meter}$:
+\[
+\DPE=-(-\SI{1.6e-19}{\coulomb})(-\SI{1.5e3}{\newton\per\coulomb})(\SI{0.04}{\meter})
+=\boxed{-\SI{9.6e-18}{\joule}}.
+\]
+The reversed field pushes the electron in the $+x$ direction, the direction of its motion, so
+the potential energy decreases.
+\end{solution}
+
+\begin{example}[Speed gained by the proton in Example~\ref{ex:slide-pe}(a)]
+Find the proton's speed at $x=\SI{5.00}{\centi\meter}$ (mass $\SI{1.67e-27}{\kilo\gram}$).
+\end{example}
+\begin{solution}
+Only the electric force acts, so $\Delta KE=-\DPE=\SI{1.68e-17}{\joule}$ and the proton started at rest:
+\[
+\tfrac12mv^2=\SI{1.68e-17}{\joule}\ \Rightarrow\
+v=\sqrt{\frac{2(\SI{1.68e-17}{\joule})}{\SI{1.67e-27}{\kilo\gram}}}\approx\SI{1.42e5}{\meter\per\second}.\qedhere
+\]
+\end{solution}
+
+\subsection{Potential energy of point charges}
+
+The uniform-field formula only describes a charge near a large charged plate. For two
+\emph{point charges} the force changes with distance and we must integrate. The work done
+by an external agent in bringing $q_2$ slowly from infinity to a distance $r$ from a fixed
+charge $q_1$ is
+\[
+W_{\text{ext}}=-\int_{\infty}^{r}\ke\frac{q_1q_2}{r'^2}\,\dd r'=\ke\frac{q_1q_2}{r}.
+\]
+This work is stored as potential energy, with the convention $U=0$ when the charges are infinitely far apart.
+
+\begin{keybox}{Potential energy of two point charges (Quiz formula sheet)}
+\[
+\boxed{\;U=\ke\frac{q_1q_2}{r}\;}\qquad(U=0\text{ at infinite separation})
+\]
+\begin{itemize}
+\item $U>0$ for like charges (repulsive): positive work must be done to push them together.
+\item $U<0$ for unlike charges (attractive): the system is \emph{bound}; positive work $+\abs U$ must be
+  done to pull them apart to infinity.
+\item $\abs U\propto1/r$: doubling the separation halves the magnitude of $U$.
+\end{itemize}
+For a system of several charges, $U$ is the sum over \emph{every pair}:
+$U=\ke\sum_{i<j}q_iq_j/r_{ij}$.
+\end{keybox}
+
+\begin{example}[Three collinear charges]\label{ex:three-collinear}
+Charges $q_1=+\SI{2.0}{\micro\coulomb}$, $q_2=-\SI{3.0}{\micro\coulomb}$ and
+$q_3=+\SI{4.0}{\micro\coulomb}$ lie on the $x$-axis at $x=0$, $x=\SI{0.10}{\meter}$ and
+$x=\SI{0.30}{\meter}$ respectively. Find the total electric potential energy of the system.
+\end{example}
+\begin{solution}
+The separations are $r_{12}=\SI{0.10}{\meter}$, $r_{23}=\SI{0.20}{\meter}$ and $r_{13}=\SI{0.30}{\meter}$. There are three pairs:
+\begin{align*}
+U&=\ke\left[\frac{q_1q_2}{r_{12}}+\frac{q_2q_3}{r_{23}}+\frac{q_1q_3}{r_{13}}\right]\\
+&=(\kval)\left[\frac{(2)(-3)}{0.10}+\frac{(-3)(4)}{0.20}+\frac{(2)(4)}{0.30}\right](\num{e-6})^2\\
+&=(8.99\times10^{9})(\num{e-12})\bigl[-60-60+26.67\bigr]=-\SI{0.839}{\joule}.
+\end{align*}
+The negative total tells us that the system is bound overall.
+\end{solution}
+
+\begin{example}[Work to assemble charges]\label{ex:assemble}
+How much work must an external agent do to bring a $+\SI{2.0}{\micro\coulomb}$ charge slowly from
+infinity to a point $\SI{0.30}{\meter}$ from a fixed $+\SI{5.0}{\micro\coulomb}$ charge?
+\end{example}
+\begin{solution}
+The work equals the potential energy gained:
+\[
+W=U_f-U_i=\ke\frac{q_1q_2}{r}-0=\frac{(\kval)(\SI{5.0e-6}{\coulomb})(\SI{2.0e-6}{\coulomb})}{\SI{0.30}{\meter}}\approx\SI{0.30}{\joule}.
+\]
+Positive work is required because the charges repel.
+\end{solution}
+
+\begin{example}[Equilateral triangle]\label{ex:triangle}
+Three charges of $\SI{1.0}{\nano\coulomb}$ each sit at the corners of an equilateral triangle of side
+$\SI{5.0}{\centi\meter}$. What is the electric potential energy of the system?
+\end{example}
+\begin{solution}
+There are $3$ pairs, all with the same separation, so
+\[
+U=3\,\ke\frac{q^2}{a}=3\,\frac{(\kval)(\SI{1.0e-9}{\coulomb})^2}{\SI{0.050}{\meter}}\approx\SI{5.4e-7}{\joule}.\qedhere
+\]
+\end{solution}
+
+\subsection{Quiz: electric potential energy (Slides)}
+
+\textbf{Formulas and constants given on the slide.} $U=\ke q_1q_2/r$; $\Delta U=q\,\Delta V$;
+$\ke=\kval$ with $U=0$ at infinity; $W=\Delta U$ for an external agent; $\Delta U=qEd$ in a
+uniform field ($d$ along the field); $\SI{1}{\micro\coulomb}=\num{e-6}\,$C.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Two point charges, $+\SI{2}{\micro\coulomb}$ and $+\SI{3}{\micro\coulomb}$, are $\SI{0.30}{\meter}$ apart.
+  What is the electric potential energy of the pair?
+  \quad A.\ \SI{0.018}{\joule}\quad B.\ \SI{0.18}{\joule}\quad C.\ \SI{1.8}{\joule}\quad D.\ \SI{18}{\joule}
+\item Two positive charges are slowly pushed closer together. What happens to the potential energy of the system?
+  \quad A.\ increases\quad B.\ decreases\quad C.\ stays the same\quad D.\ becomes zero
+\item Two opposite charges have a negative electric potential energy (with $U=0$ at infinite
+  separation). What does the negative sign tell you?
+  \quad A.\ The charges repel each other.\quad B.\ The charges have no interaction energy.\quad
+  C.\ Work must be done to separate them to infinity.\quad D.\ The system has less mass than separate charges.
+\item A $+\SI{1}{\micro\coulomb}$ charge is moved $\SI{0.50}{\meter}$ directly against a uniform field of
+  $\SI{2000}{\newton\per\coulomb}$. By how much does its potential energy change?
+  \quad A.\ $\SI{1e-4}{\joule}$\quad B.\ $\SI{1e-3}{\joule}$\quad C.\ $\SI{1e-2}{\joule}$\quad D.\ $\SI{4e1}{\joule}$
+\item The separation between two point charges is doubled. How does the magnitude of their
+  electric potential energy change?
+  \quad A.\ doubles\quad B.\ is halved\quad C.\ becomes one-quarter\quad D.\ stays the same
+\end{enumerate}
+
+\begin{solution}[Answers with reasons]
+\textbf{1\ (B).} $U=\ke q_1q_2/r=(\kval)(2\times10^{-6})(3\times10^{-6})/0.30=\SI{0.180}{\joule}$.
+\par\textbf{2\ (A).} Like charges repel; pushing them together requires positive work, which is stored: $U=\ke q_1q_2/r$ rises as $r$ falls.
+\par\textbf{3\ (C).} $U<0$ means the pair is \emph{bound}: it has less energy than when separated. Positive work $\abs U$ must be done to pull the charges apart to infinity (where $U=0$). Choice D is a distractor (mass--energy is irrelevant at this scale).
+\par\textbf{4\ (B).} Moving against the field means $\Delta U=+qEd=(\num{e-6})(2000)(0.50)=\SI{1e-3}{\joule}$.
+\par\textbf{5\ (B).} $\abs U\propto1/r$, so doubling $r$ halves $\abs U$.
+\end{solution}
