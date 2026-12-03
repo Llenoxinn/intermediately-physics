@@ -1,0 +1,211 @@
+% =====================================================================
+\section{Capacitor Combinations and Stored Energy}\label{ch:comb}
+% =====================================================================
+\textit{Slides: Lecture 10/26 (series and parallel, examples, energy stored) and Lecture 11/12 (recall and examples).}
+
+\subsection{Capacitors in parallel}
+
+In a parallel connection all the top plates are joined together and all the bottom plates are joined together, so every capacitor has the
+\textbf{same voltage}, $\DV_1=\DV_2=\DV$ (the voltage of the source). The charges \textbf{add}:
+\[
+Q=Q_1+Q_2+Q_3\ \Longrightarrow\ C_T\DV=C_1\DV+C_2\DV+C_3\DV\ \Longrightarrow\ C_T=C_1+C_2+C_3+\cdots
+\]
+(this is the slide's handwritten derivation). Parallel capacitors are like a single capacitor with a larger plate area.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l=$\DV$] (0,3) -- (4,3);
+  \draw (0,0) -- (4,0);
+  \draw (2,3) to[C,l_=$C_1$,*-*] (2,0);
+  \draw (4,3) to[C,l_=$C_2$] (4,0);
+\end{circuitikz}
+\caption{Parallel: $\DV_1=\DV_2=\DV$, $Q=Q_1+Q_2$, $\Ceq=C_1+C_2$.}
+\end{figure}
+
+\subsection{Capacitors in series}
+
+In a series connection the capacitors are joined end to end, so the charge that leaves one plate must arrive on the next: every
+capacitor carries the \textbf{same charge} $Q$, and the voltages \textbf{add}:
+\[
+\DV=\DV_1+\DV_2+\DV_3\ \Longrightarrow\ \frac{Q}{C_T}=\frac{Q}{C_1}+\frac{Q}{C_2}+\frac{Q}{C_3}\ \Longrightarrow\
+\frac{1}{C_T}=\frac{1}{C_1}+\frac{1}{C_2}+\frac{1}{C_3}+\cdots
+\]
+Series capacitors are like a single capacitor with a larger plate separation, so $\Ceq$ is \emph{smaller than the smallest} capacitor.
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l=$\DV$] (0,2) -- (1,2) to[C,l=$C_1$] (3,2) to[C,l=$C_2$] (5,2) -- (6,2) -- (6,0) -- (0,0);
+\end{circuitikz}
+\caption{Series: $Q_1=Q_2=Q$, $\DV=\DV_1+\DV_2$, $1/\Ceq=1/C_1+1/C_2$.}
+\end{figure}
+
+\begin{keybox}{Summary (Slides, ``Recall'')}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Parallel & Series\\
+\midrule
+Voltage & $\DV_1=\DV_2=\DV$ & $\DV=\DV_1+\DV_2$\\
+Charge & $Q=Q_1+Q_2$ & $Q_1=Q_2=Q$\\
+Equivalent & $\Ceq=C_1+C_2$ & $\dfrac{1}{\Ceq}=\dfrac1{C_1}+\dfrac1{C_2}$\\
+Two capacitors & & $\Ceq=\dfrac{C_1C_2}{C_1+C_2}$ (``product over sum'')\\
+\bottomrule
+\end{tabular}
+\end{center}
+(The slide writes $\DV=\DV_1+\DV_1$; this is a typo for $\DV_1+\DV_2$.)
+\end{keybox}
+
+\begin{remark}[Compare with resistors]
+Capacitors combine in the \emph{opposite} way to resistors: capacitors add in parallel, resistors add in series
+(Chapter~\ref{ch:resser}).
+\end{remark}
+
+\subsection{Problem-solving strategy for complex combinations (Slides)}
+
+\begin{strategy}{Complex capacitor combinations}
+\begin{enumerate}
+\item \textbf{Combine} capacitors that are in series or in parallel, following the derived formulas.
+\item \textbf{Redraw} the circuit after every combination.
+\item \textbf{Repeat} the first two steps until there is only a single equivalent capacitor.
+\item \textbf{Find the charge} on the single equivalent capacitor, using $C=Q/\DV$.
+\item \textbf{Work backwards} through the diagrams to the original one, finding the charge and the voltage drop across each capacitor along the way,
+  using these facts:
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item the capacitor equation $C=Q/\DV$;
+  \item capacitors in parallel: $\Ceq=C_1+C_2$;
+  \item capacitors in parallel all have the \emph{same voltage} difference $\DV$, as does their equivalent capacitor;
+  \item capacitors in series: $1/\Ceq=1/C_1+1/C_2$;
+  \item capacitors in series all have the \emph{same charge} $Q$, as does their equivalent capacitor.
+  \end{enumerate}
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Slides: total capacitance of a combination]\label{ex:comb1}
+Find the total capacitance of the combination in which $C_1=\SI{1}{\micro\farad}$ and $C_2=\SI{5}{\micro\farad}$ are in series, and this
+branch is in parallel with $C_3=\SI{8}{\micro\farad}$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,3.2) to[short,o-] (0,3) -- (3,3);
+  \draw (0,3) to[C,l=$C_1$\,1\,\textmu F] (0,1.5) to[C,l=$C_2$\,5\,\textmu F] (0,0) -- (3,0) to[short,-o] (3,-0.2);
+  \draw (3,3) to[C,l=$C_3$\,8\,\textmu F] (3,0);
+\end{circuitikz}
+\caption{Circuit of Example~\ref{ex:comb1}.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Series branch.} $C_1$ and $C_2$ are in series:
+\[
+\frac1{C_{12}}=\frac1{\SI{1}{\micro\farad}}+\frac1{\SI{5}{\micro\farad}}=\frac{6}{\SI{5}{\micro\farad}}=\frac{1.2}{\SI{1}{\micro\farad}}
+\ \Rightarrow\ C_{12}=\SI{0.833}{\micro\farad}.
+\]
+\step{2}{Parallel.} $C_{12}$ is in parallel with $C_3$: $C_{\text{tot}}=C_{12}+C_3=\SI{0.833}{\micro\farad}+\SI{8}{\micro\farad}=\SI{8.83}{\micro\farad}$.
+
+\finalans{$C_{\text{tot}}\approx\SI{8.83}{\micro\farad}$.}
+\end{solution}
+
+\begin{example}[Charges and voltages in Example~\ref{ex:comb1}]\label{ex:comb1b}
+The combination of Example~\ref{ex:comb1} is connected to a $\SI{12}{\volt}$ source. Find the charge and voltage of every capacitor.
+\end{example}
+\begin{solution}
+\step{1}{Total charge.} $Q_T=C_{\text{tot}}\DV=(\SI{8.83}{\micro\farad})(\SI{12}{\volt})=\SI{106}{\micro\coulomb}$.
+
+\step{2}{Parallel branches.} Each branch has the full $\SI{12}{\volt}$. The $\SI{8}{\micro\farad}$ capacitor therefore carries
+$Q_3=(\SI{8}{\micro\farad})(\SI{12}{\volt})=\SI{96}{\micro\coulomb}$, and the series branch carries
+$Q_{12}=(\SI{0.833}{\micro\farad})(\SI{12}{\volt})=\SI{10}{\micro\coulomb}$ ($96+10=106$ \checkmark).
+
+\step{3}{Series branch.} Both $C_1$ and $C_2$ carry $\SI{10}{\micro\coulomb}$:
+$\DV_1=Q/C_1=\SI{10}{\volt}$ and $\DV_2=Q/C_2=\SI{2}{\volt}$ ($10+2=12$ \checkmark).
+\end{solution}
+
+\begin{example}[Slides: a second network]\label{ex:comb2}
+Find the equivalent capacitance between $a$ and $b$ for the network: $\SI{3}{\micro\farad}$, $\SI{11}{\micro\farad}$ and a series pair
+($\SI{12}{\micro\farad}$ with $\SI{6}{\micro\farad}$) connected in parallel, and this group in series with a $\SI{9}{\micro\farad}$ capacitor.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (3,4) node[above]{$a$} to[short,o-] (3,3);
+  \draw (0,3) -- (6,3);
+  \draw (0,3) to[C,l_=3\,\textmu F] (0,1);
+  \draw (3,3) to[C,l_=11\,\textmu F,*-*] (3,1);
+  \draw (6,3) to[C,l=12\,\textmu F] (6,2) to[C,l=6\,\textmu F] (6,1);
+  \draw (0,1) -- (6,1);
+  \draw (3,1) to[C,l_=9\,\textmu F,*-o] (3,-1) node[below]{$b$};
+\end{circuitikz}
+\caption{Network of Example~\ref{ex:comb2}.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Inner series pair.} $\dfrac{1}{C_{\text{s}}}=\dfrac1{12}+\dfrac1{6}=\dfrac{3}{12}\Rightarrow C_{\text{s}}=\SI{4}{\micro\farad}$.
+
+\step{2}{Parallel group.} $C_{\text{p}}=3+11+4=\SI{18}{\micro\farad}$.
+
+\step{3}{Series with the $\SI{9}{\micro\farad}$.}
+$\Ceq=\dfrac{(18)(9)}{18+9}=\SI{6}{\micro\farad}$.
+
+\finalans{$\Ceq=\SI{6}{\micro\farad}$.}
+\end{solution}
+
+\begin{example}[Voltages in Example~\ref{ex:comb2}]\label{ex:comb2b}
+A potential difference $\Vab=\SI{12}{\volt}$ is applied. Find the charge and voltage on each capacitor.
+\end{example}
+\begin{solution}
+Work backwards. $Q_T=\Ceq\DV=(\SI{6}{\micro\farad})(\SI{12}{\volt})=\SI{72}{\micro\coulomb}$.
+The series combination of ($\SI{18}{\micro\farad}$ group) and $\SI{9}{\micro\farad}$ means each carries $\SI{72}{\micro\coulomb}$:
+\[
+\DV_9=\frac{72}{9}=\SI{8}{\volt},\qquad \DV_{\text{group}}=\frac{72}{18}=\SI{4}{\volt}\quad(8+4=12\ \checkmark).
+\]
+All three branches of the group are at $\SI{4}{\volt}$: $Q_3=(3)(4)=\SI{12}{\micro\coulomb}$, $Q_{11}=(11)(4)=\SI{44}{\micro\coulomb}$,
+and the series pair carries $Q=(4)(4)=\SI{16}{\micro\coulomb}$ on each of the $\SI{12}{\micro\farad}$ and $\SI{6}{\micro\farad}$ capacitors,
+so $\DV_{12}=16/12=\SI{1.33}{\volt}$ and $\DV_{6}=16/6=\SI{2.67}{\volt}$ ($1.33+2.67=4$ \checkmark).
+Total charge into the group: $12+44+16=72$ \checkmark.
+\end{solution}
+
+\subsection{Energy stored in a capacitor}
+
+Charging a capacitor means moving charge from one plate to the other against the voltage already built up. When the capacitor holds charge $q$ the
+voltage is $v=q/C$, so moving a further charge $\dd q$ costs work $\dd W=v\,\dd q=(q/C)\,\dd q$. The total work to charge it from $0$ to $Q$ is
+\[
+U=\int_0^Q\frac{q}{C}\,\dd q=\frac{Q^2}{2C}.
+\]
+Using $Q=C\DV$ gives the equivalent forms.
+
+\begin{keybox}{Energy stored in a capacitor (Slides)}
+\[
+\boxed{\;U=\tfrac12Q\,\DV=\tfrac12C(\DV)^2=\frac{Q^2}{2C}\;}
+\]
+The factor $\tfrac12$ appears because the voltage grows from $0$ to $\DV$ while the capacitor charges; the average voltage is $\tfrac12\DV$.
+Energy is stored in the electric field between the plates, with energy density $u=\tfrac12\kappa\eps_0E^2$ (supplementary).
+\end{keybox}
+
+\begin{example}[Energy of the capacitor in Example~\ref{ex:cap1}]\label{ex:energy1}
+Find the energy stored in the $\SI{8.85}{\nano\farad}$ capacitor charged to $\SI{3.00}{\kilo\volt}$.
+\end{example}
+\begin{solution}
+$U=\tfrac12C(\DV)^2=\tfrac12(\SI{8.85e-9}{\farad})(\SI{3.00e3}{\volt})^2=\SI{3.98e-2}{\joule}$. (Check: $\tfrac12Q\DV=\tfrac12(\SI{2.655e-5}{})(\SI{3000}{})=\SI{3.98e-2}{\joule}$.)
+\end{solution}
+
+\begin{example}[Slides: defibrillator]\label{ex:defib2}
+A heart defibrillator delivers $\SI{4e2}{\joule}$ of energy when its capacitor is charged to $\SI{1e4}{\volt}$. What is its capacitance?
+\end{example}
+\begin{solution}
+From $U=\tfrac12C(\DV)^2$: $C=\dfrac{2U}{(\DV)^2}=\dfrac{2(\SI{4e2}{\joule})}{(\SI{1e4}{\volt})^2}=\SI{8e-6}{\farad}=\SI{8}{\micro\farad}$.
+\end{solution}
+
+\begin{example}[Sharing charge between capacitors]\label{ex:share}
+A $\SI{6.0}{\micro\farad}$ capacitor is charged to $\SI{20}{\volt}$ and then connected, plate to plate (positive to positive), to an uncharged $\SI{3.0}{\micro\farad}$
+capacitor. Find the final voltage and the energy lost.
+\end{example}
+\begin{solution}
+Charge is conserved: $Q=(\SI{6.0}{\micro\farad})(\SI{20}{\volt})=\SI{120}{\micro\coulomb}$. They are now in parallel, $\Ceq=\SI{9.0}{\micro\farad}$, so
+$\DV=Q/\Ceq=\SI{13.3}{\volt}$.
+Energies: $U_i=\tfrac12(\SI{6.0e-6}{})(20)^2=\SI{1.2e-3}{\joule}$; $U_f=\tfrac12(\SI{9.0e-6}{})(13.33)^2=\SI{8.0e-4}{\joule}$.
+Lost: $\SI{4.0e-4}{\joule}$ ($\tfrac13$ of the original), dissipated as heat and radiation in the connecting wires.
+\end{solution}
