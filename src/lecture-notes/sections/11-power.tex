@@ -1,0 +1,66 @@
+% =====================================================================
+\section{Electric Power and Energy}\label{ch:power}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (Electric power and energy, cost example).}
+
+\subsection{Electric power}
+
+\begin{definition}[Electric power; Slides]
+\emph{Electric power} is the \textbf{rate of energy use or energy conversion}. When a charge $q$ falls through a potential difference $V$ it
+loses potential energy $\PE=qV$. The power is this energy per unit time:
+\[
+P=\frac{\PE}{t}=\frac{qV}{t}=IV .
+\]
+The unit is the \textbf{watt}: $\SI{1}{\watt}=\SI{1}{\joule\per\second}=\SI{1}{\ampere\volt}$.
+\end{definition}
+
+\begin{keybox}{Three forms of the power formula}
+Combining $P=IV$ with Ohm's law $V=IR$:
+\[
+\boxed{\;P=IV=I^2R=\frac{V^2}{R}\;}
+\]
+\begin{itemize}
+\item Use $P=IV$ for any device.
+\item Use $P=I^2R$ when the \emph{current} is the same (resistors in series): the larger $R$ dissipates more.
+\item Use $P=V^2/R$ when the \emph{voltage} is the same (resistors in parallel): the smaller $R$ dissipates more.
+\end{itemize}
+The electrical energy used in a time $t$ is $E=Pt$. A practical unit of energy is the \textbf{kilowatt-hour},
+$\SI{1}{\kilo\watt\hour}=(\SI{1000}{\watt})(\SI{3600}{\second})=\SI{3.6e6}{\joule}$.
+\end{keybox}
+
+\begin{remark}[Heating]
+A resistor converts electrical energy irreversibly to heat at the rate $P=I^2R$ (Joule heating). A device that is rated ``$\SI{60}{\watt}$, $\SI{120}{\volt}$''
+has resistance $R=V^2/P=\SI{240}{\ohm}$ at its operating temperature and draws $I=P/V=\SI{0.50}{\ampere}$.
+\end{remark}
+
+\begin{example}[Slides: the cost of light]\label{ex:bulbcost}
+If the cost of electricity in your area is 12 cents per kWh, what is the total cost (capital plus operation) of using a $\SI{60}{\watt}$ incandescent bulb for
+$\SI{1000}{\hour}$ (the lifetime of that bulb) if the bulb cost 25 cents? (b) If we replace this bulb with a compact fluorescent light that provides the same light output,
+but at one-quarter the wattage, and which costs \$1.50 but lasts 10 times longer ($\SI{10000}{\hour}$), what will that total cost be?
+\end{example}
+\begin{solution}
+\stepx{(a)} Energy used: $E=Pt=(\SI{0.060}{\kilo\watt})(\SI{1000}{\hour})=\SI{60}{\kilo\watt\hour}$. Operating cost: $60\times\$0.12=\$7.20$.
+Adding the bulb: $\$7.20+\$0.25=\mathbf{\$7.45}$.
+
+\stepx{(b)} The CFL has power $P=\tfrac14(60)=\SI{15}{\watt}$. Over $\SI{10000}{\hour}$:
+$E=(\SI{0.015}{\kilo\watt})(\SI{10000}{\hour})=\SI{150}{\kilo\watt\hour}$, costing $150\times\$0.12=\$18.00$. Adding the bulb:
+$\$18.00+\$1.50=\mathbf{\$19.50}$.
+
+\stepx{Comparison.} The two totals cover different lifetimes. For the \emph{same} $\SI{10000}{\hour}$, the incandescent option needs ten bulbs:
+$10(\$7.45)=\$74.50$, so the CFL saves $\$74.50-\$19.50=\$55.00$.
+\end{solution}
+
+\begin{example}[Appliance power]\label{ex:toaster}
+A toaster is rated $\SI{1200}{\watt}$ at $\SI{120}{\volt}$. Find its current and resistance, and the cost of using it for $\SI{30}{\minute}$ per day for $30$ days at 12 cents per kWh.
+\end{example}
+\begin{solution}
+$I=P/V=\SI{1200}{\watt}/\SI{120}{\volt}=\SI{10}{\ampere}$ and $R=V^2/P=(120)^2/1200=\SI{12}{\ohm}$ (also $V/I=\SI{12}{\ohm}$).
+Energy: $(\SI{1.2}{\kilo\watt})(0.5\ \mathrm{h/day})(30\ \mathrm{days})=\SI{18}{\kilo\watt\hour}$, so the cost is $18\times0.12=\$2.16$.
+\end{solution}
+
+\begin{example}[Energy from a battery]\label{ex:power-battery}
+A battery delivers $\SI{2.0}{\ampere}$ at $\SI{12}{\volt}$ for $\SI{3}{\minute}$. How much energy is that and how much charge passes through?
+\end{example}
+\begin{solution}
+$P=IV=\SI{24}{\watt}$, $t=\SI{180}{\second}$: $E=Pt=\SI{4320}{\joule}$ ($\SI{4.3}{\kilo\joule}$). Charge: $Q=It=\SI{360}{\coulomb}$ and $E=QV=(360)(12)=\SI{4320}{\joule}$ \checkmark.
+\end{solution}
