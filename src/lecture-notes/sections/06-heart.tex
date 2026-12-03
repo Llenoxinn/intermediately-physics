@@ -1,0 +1,225 @@
+% =====================================================================
+\section{Electric Potential and the Heart}\label{ch:heart}
+% =====================================================================
+\textit{Slides: Lecture 10/22 (``Electric potential and the heart'' series, the cardiac cycle with ECG,
+normal versus abnormal ECGs, and the defibrillator).}
+
+This chapter applies the ideas of potential, potential difference, dipoles and uniform fields to the human heart.
+Nothing here needs new physics; the point is to \emph{recognise} the physics in a living system.
+
+\subsection{Resting and firing: potential across a cell membrane}
+
+A heart muscle cell is separated from its surroundings by a thin membrane (about $\SI{8}{\nano\meter}$ thick). The fluid on
+both sides contains mobile ions: Na$^+$ and Cl$^-$ are concentrated \emph{outside}, K$^+$ and large negatively
+charged molecules (written A$^-$) are concentrated \emph{inside}. The membrane contains \emph{gates} (ion channels) that can be
+opened or closed.
+
+\begin{keybox}{The two phases of a heart cell (Slides)}
+\begin{enumerate}
+\item \textbf{Resting.} The sodium gates are shut and Na$^+$ stays outside. The inside is at about
+  $\SI{-90}{\milli\volt}$ relative to the outside: the outside has a layer of $+$ charge, the inside a layer of $-$.
+\item \textbf{Firing (depolarization): sodium rushes in.} The gate opens and Na$^+$ rushes in, pulled by the negative
+  interior. The inside swings to about $\SI{+20}{\milli\volt}$, so the outside turns \emph{negative}. Cl$^-$ and the big negative molecules do not move.
+\item \textbf{Recovery (repolarization): K$^+$ flows out.} The sodium gate closes, so no more Na$^+$ enters. A separate
+  potassium channel opens and K$^+$ is pushed out, carrying positive charge to the outside. The inside returns to
+  $\SI{-90}{\milli\volt}$ and the $+$ layer returns outside. The big negative molecules never moved.
+\end{enumerate}
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \tikzset{ion/.style={circle,inner sep=1.2pt,font=\tiny\bfseries,text=white}}
+  % resting
+  \begin{scope}
+    \fill[blue!25] (0,1.6) rectangle (5.2,2.0);
+    \node[left,font=\small] at (0,2.5) {outside};
+    \node[left,font=\small] at (0,0.7) {inside};
+    \foreach \x in {0.5,1.3,2.1,3.7,4.5}{\node[font=\small] at (\x,2.25) {$+$}; \node[font=\small] at (\x,1.35) {$-$};}
+    \fill[blue!60!black] (2.55,1.55) rectangle (2.75,2.05);
+    \fill[blue!60!black] (3.05,1.55) rectangle (3.25,2.05);
+    \fill[black] (2.75,1.74) rectangle (3.05,1.86);
+    \node[ion,fill=red!70!black] at (1.0,2.9) {Na$^+$};
+    \node[ion,fill=red!70!black] at (3.9,2.9) {Na$^+$};
+    \node[ion,fill=green!40!black] at (1.2,0.7) {K$^+$};
+    \node[ion,fill=blue!50!black] at (2.4,0.5) {A$^-$};
+    \node[ion,fill=green!40!black] at (4.0,0.7) {K$^+$};
+    \node[font=\small] at (2.65,-0.35) {Resting: gate shut, inside $\approx\SI{-90}{\milli\volt}$};
+  \end{scope}
+  % firing
+  \begin{scope}[xshift=7.2cm]
+    \fill[blue!25] (0,1.6) rectangle (5.2,2.0);
+    \foreach \x in {0.5,1.3,2.1,3.7,4.5}{\node[font=\small] at (\x,2.25) {$-$}; \node[font=\small] at (\x,1.35) {$+$};}
+    \fill[blue!60!black] (2.55,1.55) rectangle (2.75,2.05);
+    \fill[blue!60!black] (3.05,1.55) rectangle (3.25,2.05);
+    \node[ion,fill=red!70!black] at (1.0,2.9) {Na$^+$};
+    \node[ion,fill=red!70!black] at (2.9,2.45) {Na$^+$};
+    \draw[->,red!70!black,thick] (2.9,2.25) -- (2.9,1.3);
+    \node[ion,fill=red!70!black] at (2.9,0.95) {Na$^+$};
+    \node[ion,fill=green!40!black] at (1.2,0.55) {K$^+$};
+    \node[ion,fill=blue!50!black] at (4.0,0.55) {A$^-$};
+    \node[font=\small] at (2.65,-0.35) {Firing: Na$^+$ rushes in, inside $\approx\SI{+20}{\milli\volt}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Schematic of a membrane in the resting state (left) and while firing (right).}
+\end{figure}
+
+\begin{example}[Field across a membrane]\label{ex:membrane}
+The potential difference across a resting membrane is $\SI{90}{\milli\volt}$ and the membrane is $\SI{8.0}{\nano\meter}$ thick.
+Treating the membrane as a region of uniform field, find the field strength and compare it with the dielectric strength of air.
+\end{example}
+\begin{solution}
+$E=\dfrac{\DV}{d}=\dfrac{\SI{90e-3}{\volt}}{\SI{8.0e-9}{\meter}}=\SI{1.1e7}{\volt\per\meter}$.
+That is about $4$ times the field at which air breaks down ($\SI{3e6}{\volt\per\meter}$). The tiny voltage is huge as a field
+because the membrane is so thin.
+\end{solution}
+
+\begin{example}[Membrane as a capacitor]\label{ex:membrane-cap}
+Treat the membrane as a parallel-plate capacitor with dielectric constant $\kappa=7$ and thickness $\SI{8.0}{\nano\meter}$.
+Find (a) the capacitance per unit area, and (b) the number of unit charges per square metre needed to maintain $\SI{90}{\milli\volt}$.
+\end{example}
+\begin{solution}
+(a) $C/A=\kappa\eps_0/d=\dfrac{7(\SI{8.85e-12}{})}{\SI{8.0e-9}{}}=\SI{7.7e-3}{\farad\per\meter\squared}$ ($\approx\SI{0.77}{\micro\farad\per\centi\meter\squared}$).
+(b) $Q/A=(C/A)\DV=(\SI{7.7e-3}{})(\SI{0.090}{})=\SI{6.97e-4}{\coulomb\per\meter\squared}$, so the number of unit charges per square
+metre is $\dfrac{\SI{6.97e-4}{}}{\SI{1.60e-19}{}}=\SI{4.4e15}{\per\meter\squared}$. Only a minute fraction of the ions in the cell
+need to move to change the voltage by $\SI{100}{\milli\volt}$.
+\end{solution}
+
+\subsection{From one cell to a wave: the heart as a dipole}
+
+Cells depolarize one after another, so the region of fired (``$-$ outside'') tissue grows as a \emph{wave}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \foreach \i in {0,...,6}{
+    \node[draw,rounded corners,fill=teal!70!black,text=white,minimum width=0.75cm,minimum height=0.75cm] at (\i*0.85,0) {$-$};}
+  \foreach \i in {7,...,13}{
+    \node[draw,rounded corners,fill=yellow!20!gray!20,minimum width=0.75cm,minimum height=0.75cm] at (\i*0.85,0) {$+$};}
+  \draw[dashed,red!70!black] (6.4,-0.6) -- (6.4,0.6);
+  \draw[->,very thick,red!70!black] (0,0.85) -- (11,0.85) node[midway,above,font=\small] {wave travels};
+  \node[font=\small] at (2.5,-0.9) {depolarized: outside $-$};
+  \node[font=\small] at (8.9,-0.9) {resting: outside $+$};
+\end{tikzpicture}
+\caption{Depolarization spreads as a wave. The boundary between the $-$ and $+$ regions is an electric dipole.}
+\end{figure}
+
+\begin{definition}[Electric dipole; dipole moment]
+Two equal and opposite charges $\pm q$ separated by a displacement $\vb d$ form an \emph{electric dipole}. Its
+\emph{dipole moment} is $\vp=q\vb d$ (magnitude $p=qd$), pointing \textbf{from the negative to the positive charge}.
+\end{definition}
+
+\begin{keybox}{The heart as a dipole (Slides)}
+\begin{itemize}
+\item The $-$ region (fired tissue) and the $+$ region (resting tissue) form an electric dipole.
+\item The dipole moment points from $-$ to $+$, \textbf{along the wave} (the direction in which it travels).
+\item Its size and direction \textbf{change} as the wave sweeps across the heart. The potential recorded at the skin follows the
+  changing dipole moment.
+\end{itemize}
+\end{keybox}
+
+\begin{remark}[Potential of a dipole (supplementary)]
+At a distance $r\gg d$ from the centre of a dipole, at an angle $\theta$ from the axis $\vp$, the potential is
+$V=\ke\,\dfrac{p\cos\theta}{r^2}$. It is positive in the direction of the $+$ end, zero on the perpendicular bisector plane, and
+falls off as $1/r^2$ (faster than the $1/r$ of a single charge). The ECG electrodes measure this potential, so their reading
+is largest when the electrode lies along $\vp$.
+\end{remark}
+
+\subsection{The cardiac cycle and the ECG}
+
+The wave of depolarization starts in the \textbf{SA node} (the natural pacemaker), spreads over the atria through the
+\emph{internodal pathways}, is delayed in the \textbf{AV node}, and then races down the \emph{bundle of His}, the
+\emph{bundle branches} and the \emph{Purkinje fibres} to the ventricles. An \emph{electrocardiogram} (ECG) records the
+potential difference between electrodes on the body as a function of time.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.4cm,>=Stealth]
+  \draw[help lines,step=0.5,gray!25] (0,-0.7) grid (6,2.1);
+  \draw[->] (0,0) -- (6.2,0) node[right,font=\small] {$t$};
+  % P wave
+  \draw[very thick,green!40!black] (0,0) -- (0.5,0) plot[smooth,tension=0.7] coordinates{(0.5,0)(0.8,0.2)(1.1,0.3)(1.4,0.2)(1.7,0)} -- (2.2,0);
+  % QRS
+  \draw[very thick,red!70!black] (2.2,0) -- (2.35,-0.2) -- (2.6,1.9) -- (2.85,-0.5) -- (3.0,0);
+  % ST and T
+  \draw[very thick,blue!70!black] (3.0,0) -- (3.6,0) plot[smooth,tension=0.7] coordinates{(3.6,0)(4.0,0.2)(4.5,0.55)(5.0,0.2)(5.3,0)} -- (6,0);
+  \node[font=\small,green!40!black] at (1.1,0.6) {P wave};
+  \node[font=\small,red!70!black] at (2.6,2.3) {QRS complex};
+  \node[font=\small,blue!70!black] at (4.5,0.95) {T wave};
+  \draw[<->,font=\scriptsize] (1.7,-0.45) -- (2.2,-0.45) node[midway,below,font=\scriptsize] {P--Q};
+  \draw[<->,font=\scriptsize] (3.0,-0.45) -- (3.6,-0.45) node[midway,below,font=\scriptsize] {S--T};
+  \node[font=\scriptsize,red!70!black] at (2.4,-0.45) {Q};
+  \node[font=\scriptsize,red!70!black] at (2.6,2.05) {R};
+  \node[font=\scriptsize,red!70!black] at (2.87,-0.7) {S};
+\end{tikzpicture}
+\caption{One normal ECG cycle: P wave (atrial depolarization), QRS complex (ventricular depolarization, with atrial
+repolarization hidden inside it) and T wave (ventricular repolarization).}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cp{7.4cm}p{4.6cm}@{}}
+\toprule
+Step & Event (Slides) & ECG feature\\
+\midrule
+1 & atria begin to depolarize & start of the P wave\\
+2 & atria depolarize & P wave\\
+3 & ventricles begin to depolarize at the apex; atria repolarize & Q (small dip) then R\\
+4 & ventricles depolarize & R and S: the QRS complex\\
+5 & ventricles begin to repolarize at the apex & start of the T wave\\
+6 & ventricles repolarize & T wave\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.8cm}p{3.9cm}p{6.2cm}@{}}
+\toprule
+Rhythm (Slides) & Name & What is wrong\\
+\midrule
+Sinus rhythm & normal & regular P wave, then QRS, then T\\
+Heart block & arrhythmia: conduction failure at the AV node & P waves occur but are not followed by QRS in step: the signal fails to pass the AV node\\
+Nodal rhythm & no SA node activity & \textbf{No P waves}; the AV node paces the ventricles\\
+Fibrillation & chaotic firing & irregular wiggles, \textbf{no pumping action}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[Reading the heart rate]\label{ex:hr}
+Standard ECG paper runs at $\SI{25}{\milli\meter\per\second}$. On a strip, successive R peaks are $\SI{20}{\milli\meter}$ apart.
+Find the heart rate.
+\end{example}
+\begin{solution}
+Period $T=\dfrac{\SI{20}{\milli\meter}}{\SI{25}{\milli\meter\per\second}}=\SI{0.80}{\second}$, so the rate is
+$\dfrac{60}{0.80}=75\ \text{beats/min}$.
+\end{solution}
+
+\subsection{The defibrillator}
+
+In fibrillation the cells fire chaotically and the heart cannot pump. A \emph{defibrillator} discharges a capacitor through the chest
+to reset all the cells together.
+
+\begin{keybox}{The pads act like capacitor plates (Slides)}
+\begin{itemize}
+\item The \textbf{chest is the gap} between the plates (Pad~A at $+$, Pad~B at $-$), and the field between the pads is nearly
+  \textbf{uniform}.
+\item $V$ falls \textbf{steadily} from $+V_0$ to $-V_0$, so the equipotential planes ($+0.6V_0,\ +0.2V_0,\ -0.2V_0,\ -0.6V_0$ on the slide) are \textbf{evenly spaced}.
+\item \textbf{Current follows the field lines} straight through the heart.
+\end{itemize}
+\textbf{Why one shock resets the heart:} (1) the current follows the field and passes through most of the heart muscle; (2) the cells depolarize
+\emph{together}, wiping out the chaotic firing; (3) once the cells have recovered, the SA node can start a normal wave again.
+\end{keybox}
+
+\begin{example}[Defibrillator capacitor; Slides]\label{ex:defib}
+A defibrillator delivers $\SI{4e2}{\joule}$ of energy when its capacitor is charged to $\SI{1e4}{\volt}$. (a) What capacitance is
+needed? (b) How much charge is stored? (c) If this energy is delivered in $\SI{5.0}{\milli\second}$, what is the average power and
+the average current?
+\end{example}
+\begin{solution}
+(a) From $U=\tfrac12C(\DV)^2$ (Chapter~\ref{ch:comb}),
+$C=\dfrac{2U}{(\DV)^2}=\dfrac{2(\SI{4e2}{\joule})}{(\SI{1e4}{\volt})^2}=\SI{8e-6}{\farad}=\SI{8}{\micro\farad}$.
+(b) $Q=C\DV=(\SI{8e-6}{})(\SI{1e4}{})=\SI{0.080}{\coulomb}$.
+(c) $P=U/t=\SI{400}{\joule}/\SI{5.0e-3}{\second}=\SI{8.0e4}{\watt}=\SI{80}{\kilo\watt}$ and $I=Q/t=\SI{0.080}{\coulomb}/\SI{5.0e-3}{\second}=\SI{16}{\ampere}$.
+The charging takes many seconds at low power, but the discharge is delivered in milliseconds at high power.
+\end{solution}
