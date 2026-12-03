@@ -1,0 +1,53 @@
+% =====================================================================
+\section{Equipotential Surfaces and the Field--Potential Relation}\label{pb:equi}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 5. Formulas: $\DV=-E_x\Delta x$; $E=-\dd V/\dd s$; $W=-q\DV=0$ on an equipotential.}
+
+\begin{problem}[Spacing of equipotentials]\label{pb:5.1}
+In a region of uniform field $\SI{800}{\volt\per\meter}$ the equipotential surfaces are drawn at $\SI{5.0}{\volt}$ intervals. How far apart are they? Where would they be closer together?
+\end{problem}
+\begin{solution}
+$\Delta s=\DV/E=5.0/800=\SI{6.25e-3}{\meter}=\SI{6.25}{\milli\meter}$. In a region of \emph{stronger} field the surfaces are closer together (for the same $\DV$, $\Delta s=\DV/E$ is smaller).
+\end{solution}
+
+\begin{problem}[Field from a potential]\label{pb:5.2}
+Along the $x$-axis $V(x)=4x^3-2x$ volts. Find $E_x$ at $x=\SI{0.50}{\meter}$ and the points where $E_x=0$.
+\end{problem}
+\begin{solution}
+$E_x=-\dfrac{\dd V}{\dd x}=-(12x^2-2)$. At $x=0.50$: $E_x=-(3-2)=\SI{-1.0}{\volt\per\meter}$. Zero when $12x^2=2\Rightarrow x=\pm\sqrt{1/6}=\SI{\pm0.41}{\meter}$.
+\end{solution}
+
+\begin{problem}[Parallel plates]\label{pb:5.3}
+Two parallel plates $\SI{6.0}{\centi\meter}$ apart are held at $0$ and $\SI{120}{\volt}$. (a) Find the field. (b) What is the potential $\SI{1.5}{\centi\meter}$ from the $0$ V plate? (c) How much work must an agent do to move a $+\SI{5.0}{\nano\coulomb}$ charge from $\SI{1.5}{\centi\meter}$ to $\SI{4.5}{\centi\meter}$ from the $0$ V plate?
+\end{problem}
+\begin{solution}
+(a) $E=120/0.060=\SI{2.0e3}{\volt\per\meter}$, from the $120$ V plate toward the $0$ V plate.
+(b) $V=Ex=(2000)(0.015)=\SI{30}{\volt}$.
+(c) $V(0.045)=90\ \mathrm{V}$, so $\DV=60\ \mathrm{V}$ and $W_{\text{ext}}=q\DV=(\SI{5.0e-9}{})(60)=\SI{3.0e-7}{\joule}$ (against the field, so the agent does positive work).
+\end{solution}
+
+\begin{problem}[Equipotentials of a point charge]\label{pb:5.4}
+Find the radii of the equipotential surfaces at $\SI{100}{\volt}$, $\SI{200}{\volt}$ and $\SI{300}{\volt}$ around a $+\SI{8.0}{\nano\coulomb}$ point charge. Are they equally spaced?
+\end{problem}
+\begin{solution}
+$V=\ke q/r\Rightarrow r=\ke q/V$ with $\ke q=(\kval)(\SI{8.0e-9}{})=\SI{71.9}{\volt\meter}$:
+$r_{100}=\SI{0.72}{\meter}$, $r_{200}=\SI{0.36}{\meter}$, $r_{300}=\SI{0.24}{\meter}$.
+They are \emph{not} equally spaced (the gaps are $0.36$ m and $0.12$ m) because the field of a point charge decreases as $1/r^2$: surfaces crowd together near the charge.
+\end{solution}
+
+\begin{problem}[Two spheres connected by a wire]\label{pb:5.5}
+Conducting spheres of radii $\SI{5.0}{\centi\meter}$ and $\SI{15}{\centi\meter}$, far apart, are connected by a thin wire and carry a total of $\SI{12}{\nano\coulomb}$. Find each charge, the common potential, and the ratio of the surface fields.
+\end{problem}
+\begin{solution}
+Same potential: $q_1/R_1=q_2/R_2\Rightarrow q_2=3q_1$. With $q_1+q_2=12$ nC: $q_1=\SI{3.0}{\nano\coulomb}$, $q_2=\SI{9.0}{\nano\coulomb}$.
+$V=\ke q_1/R_1=(\kval)(\SI{3.0e-9}{})/0.050=\SI{5.4e2}{\volt}$.
+$E=\sigma/\eps_0=\dfrac{q}{4\pi R^2\eps_0}$, so $E_1/E_2=\dfrac{q_1R_2^2}{q_2R_1^2}=\dfrac13(9)=3$: the field at the small sphere's surface is three times as large.
+\end{solution}
+
+\begin{problem}[Work on an equipotential]\label{pb:5.6}
+A $+\SI{2.0}{\micro\coulomb}$ charge is moved from a point on the $\SI{50}{\volt}$ equipotential to another point on the same surface along a long winding path. Then it is moved to a point on the $\SI{80}{\volt}$ surface. Find the work done by an external agent in each stage.
+\end{problem}
+\begin{solution}
+Stage 1: $\DV=0$, so $W=q\DV=0$ whatever the path (the field is perpendicular to the surface and does no work along it).
+Stage 2: $\DV=30\ \mathrm{V}$, $W_{\text{ext}}=(\SI{2.0e-6}{})(30)=\SI{6.0e-5}{\joule}$ (independent of the path chosen, since the force is conservative).
+\end{solution}
