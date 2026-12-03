@@ -1,0 +1,40 @@
+% =====================================================================
+%  PHYSICS 82A -- Lecture Notes & Reviewer No. 2
+%  Problem Bank: electric potential, capacitors, current and DC circuits
+%  Build: latexmk -pdf -outdir=build problem-bank.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{2}
+\newcommand{\NotesKind}{Lecture Notes \& Reviewer No.~2}
+\newcommand{\NotesShortTitle}{Problem Bank}
+\newcommand{\NotesPdfTitle}{PHYSICS 82A Problem Bank with Complete Solutions}
+\input{../shared/preamble.tex}
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Problem Bank}
+  {Exam-Style Problems with Complete Solutions}
+  {Physics 82A -- Final Examination}
+  {\textbf{About this volume.} This is the companion to \emph{Lecture Notes \& Reviewer No.~1}. It collects
+   a large set of exam-style problems on every topic of the \emph{82A Potential} slides, one chapter per topic and in the
+   order of the lectures. Every problem is followed immediately by a complete solution that shows the
+   formula, the substitution and the units, and ends with a boxed or stated final answer.
+   The last two chapters are a bank of multiple-choice questions with an answer key and a full
+   mock final examination.\par\medskip
+   \textbf{How to use it.} Cover the solution, attempt the problem on paper, then compare.
+   If you missed a problem, return to the chapter of Lecture Notes No.~1 named at the beginning
+   of the corresponding chapter.\par\medskip
+   \textbf{Constants.} $\ke=\kval$;\par
+   $\eps_0=\eoval$;\par
+   $e=\eC$,\quad $m_e=\SI{9.11e-31}{\kilo\gram}$,\quad $m_p=\SI{1.67e-27}{\kilo\gram}$.\par\medskip
+   Every numerical answer has been checked by computer.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-conductors}
+
+\end{document}
