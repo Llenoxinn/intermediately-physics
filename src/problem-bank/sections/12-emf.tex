@@ -1,0 +1,63 @@
+% =====================================================================
+\section{EMF, Internal Resistance and Meters}\label{pb:emf}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 12. Formulas: $V_{ab}=\emf-Ir$; $I=\emf/(R+r)$; $P=\emf I-I^2r$.}
+
+\begin{problem}[Terminal voltage]\label{pb:12.1}
+A battery with $\emf=\SI{9.0}{\volt}$ and $r=\SI{0.50}{\ohm}$ is connected to a $\SI{4.0}{\ohm}$ resistor. Find the current and the terminal voltage.
+\end{problem}
+\begin{solution}
+$I=\dfrac{\emf}{R+r}=\dfrac{9.0}{4.5}=\SI{2.0}{\ampere}$; $V_{ab}=\emf-Ir=9.0-(2.0)(0.50)=\SI{8.0}{\volt}$ (also $IR=8.0$ V).
+\end{solution}
+
+\begin{problem}[Starting a car]\label{pb:12.2}
+A car battery has $\emf=\SI{12.6}{\volt}$ and $r=\SI{0.020}{\ohm}$. The starter motor draws $\SI{200}{\ampere}$. What is the terminal voltage during starting and why do the headlights dim?
+\end{problem}
+\begin{solution}
+$V_{ab}=\emf-Ir=12.6-(200)(0.020)=\SI{8.6}{\volt}$. The headlights are connected across the terminals, so their voltage (and brightness) drops while the starter draws a large current through the battery's internal resistance.
+\end{solution}
+
+\begin{problem}[Short-circuit current]\label{pb:12.3}
+A fresh $\SI{1.5}{\volt}$ cell has internal resistance $\SI{0.30}{\ohm}$. What current flows if its terminals are shorted by a wire of negligible resistance? What is the terminal voltage then?
+\end{problem}
+\begin{solution}
+$I=\emf/r=1.5/0.30=\SI{5.0}{\ampere}$ (maximum). $V_{ab}=\emf-Ir=0$.
+\end{solution}
+
+\begin{problem}[Finding the internal resistance]\label{pb:12.4}
+A source with $\emf=\SI{6.0}{\volt}$ has a terminal voltage of $\SI{5.5}{\volt}$ when it drives a $\SI{10}{\ohm}$ resistor. Find its internal resistance.
+\end{problem}
+\begin{solution}
+$I=V_{ab}/R=5.5/10=\SI{0.55}{\ampere}$. From $V_{ab}=\emf-Ir$: $r=\dfrac{\emf-V_{ab}}{I}=\dfrac{6.0-5.5}{0.55}=\SI{0.91}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Power accounting]\label{pb:12.5}
+A source with $\emf=\SI{24}{\volt}$ and $r=\SI{1.0}{\ohm}$ drives $R=\SI{11}{\ohm}$. Find (a) the rate of energy conversion in the source, (b) the power dissipated inside the source, (c) the power in $R$, (d) the net power output, (e) the efficiency.
+\end{problem}
+\begin{solution}
+$I=24/12=\SI{2.0}{\ampere}$.
+(a) $\emf I=\SI{48}{\watt}$. (b) $I^2r=\SI{4.0}{\watt}$. (c) $I^2R=(4)(11)=\SI{44}{\watt}$. (d) $\emf I-I^2r=\SI{44}{\watt}$ (equal to (c)). (e) $44/48=92\%$.
+\end{solution}
+
+\begin{problem}[Maximum power transfer]\label{pb:12.6}
+A source has $\emf=\SI{10}{\volt}$ and $r=\SI{5.0}{\ohm}$. For which load $R$ is the power in the load largest, and what is it? Check by evaluating $P$ at $R=2,5,10\ \Omega$.
+\end{problem}
+\begin{solution}
+$P=\dfrac{\emf^2R}{(R+r)^2}$ is maximal at $R=r=\SI{5.0}{\ohm}$: $P_{\max}=\emf^2/4r=\SI{5.0}{\watt}$.
+Check: $P(2)=\dfrac{100(2)}{49}=\SI{4.08}{\watt}$; $P(5)=\dfrac{100(5)}{100}=\SI{5.0}{\watt}$; $P(10)=\dfrac{100(10)}{225}=\SI{4.44}{\watt}$.
+\end{solution}
+
+\begin{problem}[Meter readings]\label{pb:12.7}
+A source ($\emf=\SI{15}{\volt}$, $r=\SI{3.0}{\ohm}$) is connected to $R=\SI{7.0}{\ohm}$ with an ideal ammeter in series and an ideal voltmeter across the source. What do they read? What happens to both readings if $R$ is replaced by a wire ($R=0$), and if the circuit is opened?
+\end{problem}
+\begin{solution}
+$I=\dfrac{15}{7+3}=\SI{1.5}{\ampere}$ (ammeter); $V_{ab}=15-(1.5)(3)=\SI{10.5}{\volt}$ (voltmeter), $=IR=(1.5)(7)$.
+$R=0$: $I=15/3=\SI{5.0}{\ampere}$, voltmeter reads $0$. Open circuit: $I=0$, voltmeter reads the full $\SI{15}{\volt}$ (= $\emf$).
+\end{solution}
+
+\begin{problem}[AC voltage]\label{pb:12.8}
+An AC source gives $V=V_0\sin2\pi ft$ with $V_0=\SI{170}{\volt}$ and $f=\SI{60}{\hertz}$. Find the rms voltage, the period, and the time to the first peak.
+\end{problem}
+\begin{solution}
+$V_{\mathrm{rms}}=V_0/\sqrt2=\SI{120}{\volt}$. $T=1/f=\SI{16.7}{\milli\second}$. The first peak occurs when $2\pi ft=\pi/2$, i.e.\ at $t=T/4=\SI{4.2}{\milli\second}$.
+\end{solution}
