@@ -1,0 +1,112 @@
+% =====================================================================
+\section{Point Charges, Superposition and Conservation of Energy}\label{pb:point}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 4. Formulas: $V=\ke q/r$; $V=\ke\sum q_i/r_i$; $W=q\DV$; $\Delta KE+\DPE=0$.}
+
+\begin{problem}[Single charge]\label{pb:4.1}
+Find the potential $\SI{30}{\centi\meter}$ from a $-\SI{4.0}{\nano\coulomb}$ point charge, with $V=0$ at infinity.
+\end{problem}
+\begin{solution}
+$V=\ke\dfrac qr=\dfrac{(\kval)(-\SI{4.0e-9}{})}{0.30}=\SI{-1.2e2}{\volt}$ ($-120$ V).
+\end{solution}
+
+\begin{problem}[Two charges at a point]\label{pb:4.2}
+A $+\SI{3.0}{\micro\coulomb}$ charge is at the origin and a $-\SI{1.0}{\micro\coulomb}$ charge at $(4.0,0)$~m. (a) Find the potential at $P=(0,3.0)$~m. (b) What is the potential energy of a $+\SI{2.0}{\micro\coulomb}$ charge placed at $P$ (due to the two fixed charges)?
+\end{problem}
+\begin{solution}
+(a) $r_1=\SI{3.0}{\meter}$, $r_2=\sqrt{4^2+3^2}=\SI{5.0}{\meter}$.
+\[
+V_P=\ke\left(\frac{3.0\times10^{-6}}{3.0}+\frac{-1.0\times10^{-6}}{5.0}\right)=(\kval)(0.80\times10^{-6})=\SI{7.2e3}{\volt}.
+\]
+(b) $U=qV_P=(\SI{2.0e-6}{})(7192)=\SI{1.4e-2}{\joule}$.
+\end{solution}
+
+\begin{problem}[Fourth corner of a square]\label{pb:4.3}
+Three $+\SI{2.0}{\nano\coulomb}$ charges occupy three corners of a square of side $\SI{10}{\centi\meter}$. Find the potential at the fourth corner.
+\end{problem}
+\begin{solution}
+Two corners are adjacent ($r=0.10$ m) and one is diagonal ($r=0.1414$ m):
+\[
+V=\ke q\left(\frac1{0.10}+\frac1{0.10}+\frac1{0.1414}\right)=(\kval)(\SI{2.0e-9}{})(27.07)=\SI{4.9e2}{\volt}.
+\]
+\end{solution}
+
+\begin{problem}[Where is $V=0$?]\label{pb:4.4}
+A $+\SI{9.0}{\nano\coulomb}$ charge is at $x=0$ and a $-\SI{3.0}{\nano\coulomb}$ charge is at $x=\SI{0.40}{\meter}$. Find all points on the $x$-axis where $V=0$.
+\end{problem}
+\begin{solution}
+$V=0\Rightarrow\dfrac{9}{\abs x}=\dfrac{3}{\abs{x-0.40}}\Rightarrow\abs{x-0.40}=\dfrac{\abs x}{3}$.
+\begin{itemize}
+\item Between ($0<x<0.40$): $0.40-x=x/3\Rightarrow x=\SI{0.30}{\meter}$.
+\item Beyond the $-3$ nC charge ($x>0.40$): $x-0.40=x/3\Rightarrow x=\SI{0.60}{\meter}$.
+\item $x<0$: $0.40-x=-x/3$ gives $x=0.6$, rejected.
+\end{itemize}
+$V=0$ at $x=\SI{0.30}{\meter}$ and $x=\SI{0.60}{\meter}$.
+\end{solution}
+
+\begin{problem}[Work to bring a charge in]\label{pb:4.5}
+Two $+\SI{6.0}{\nano\coulomb}$ charges are fixed $\SI{0.20}{\meter}$ apart. How much work is needed to bring a $+\SI{5.0}{\nano\coulomb}$ charge slowly from infinity to the midpoint?
+\end{problem}
+\begin{solution}
+At the midpoint each charge is $\SI{0.10}{\meter}$ away: $V=2\ke\dfrac{6.0\times10^{-9}}{0.10}=\SI{1.08e3}{\volt}$.
+$W=qV=(\SI{5.0e-9}{})(1078.8)=\SI{5.4e-6}{\joule}$.
+\end{solution}
+
+\begin{problem}[Release of a charged ball]\label{pb:4.6}
+A $\SI{2.0}{\gram}$ ball carrying $+\SI{3.0}{\micro\coulomb}$ is released from rest $\SI{0.50}{\meter}$ from a fixed $+\SI{5.0}{\micro\coulomb}$ point charge. How fast is it moving when very far away?
+\end{problem}
+\begin{solution}
+$U_i=\ke\dfrac{q_1q_2}{r}=\dfrac{(\kval)(\SI{5.0e-6}{})(\SI{3.0e-6}{})}{0.50}=\SI{0.270}{\joule}$ and $U_f=0$. Hence
+$\tfrac12mv^2=0.270\Rightarrow v=\sqrt{\dfrac{2(0.270)}{\SI{2.0e-3}{}}}=\SI{16}{\meter\per\second}$.
+\end{solution}
+
+\begin{problem}[Proton approaching a nucleus]\label{pb:4.7}
+A proton with kinetic energy $\SI{2.0}{\mega\electronvolt}$ is fired at a gold nucleus ($Z=79$), assumed fixed. Find the distance of closest approach.
+\end{problem}
+\begin{solution}
+$KE=\ke\dfrac{(e)(79e)}{r}\Rightarrow r=\dfrac{79\ke e^2}{KE}=\dfrac{79(\kval)(\SI{1.60e-19}{})^2}{(2.0\times10^6)(\SI{1.60e-19}{})}=\SI{5.7e-14}{\meter}$ ($57$ fm).
+\end{solution}
+
+\begin{problem}[The hydrogen atom]\label{pb:4.8}
+In the hydrogen atom the electron is $\SI{5.29e-11}{\meter}$ from the proton. (a) Find the electric potential energy in eV. (b) If the electron's kinetic energy is half the magnitude of $U$ (circular orbit), find its speed and the total energy. (c) What is the ionisation energy?
+\end{problem}
+\begin{solution}
+(a) $U=-\ke\dfrac{e^2}{r}=-\dfrac{(\kval)(\SI{1.60e-19}{})^2}{\SI{5.29e-11}{}}=\SI{-4.35e-18}{\joule}=\SI{-27.2}{\electronvolt}$.
+
+(b) $KE=\tfrac12\abs U=\SI{13.6}{\electronvolt}=\SI{2.18e-18}{\joule}$, so $v=\sqrt{\dfrac{2KE}{m_e}}=\SI{2.19e6}{\meter\per\second}$. Total energy $E=KE+U=13.6-27.2=\SI{-13.6}{\electronvolt}$.
+
+(c) The energy needed to free the electron ($E\to0$) is $\SI{13.6}{\electronvolt}$.
+\end{solution}
+
+\begin{problem}[Centroid of a triangle]\label{pb:4.9}
+Three $+\SI{1.0}{\micro\coulomb}$ charges are at the corners of an equilateral triangle of side $\SI{0.30}{\meter}$. Find the potential and the field at the centre.
+\end{problem}
+\begin{solution}
+The distance from each corner to the centroid is $r=a/\sqrt3=\SI{0.1732}{\meter}$. $V=3\ke\dfrac qr=3\dfrac{(\kval)(\SI{1.0e-6}{})}{0.1732}=\SI{1.56e5}{\volt}$. By symmetry the three field vectors (equal magnitude, $120^\circ$ apart) cancel: $\vE=\vzero$ although $V\neq0$.
+\end{solution}
+
+\begin{problem}[Moving a test charge]\label{pb:4.10}
+Charges $+\SI{2.0}{\micro\coulomb}$ at $x=0$ and $-\SI{2.0}{\micro\coulomb}$ at $x=\SI{0.40}{\meter}$ are fixed. Find the work done by the electric field on a $+\SI{1.0}{\micro\coulomb}$ test charge moved from $x=\SI{0.10}{\meter}$ to $x=\SI{0.30}{\meter}$ along the axis.
+\end{problem}
+\begin{solution}
+$V(0.10)=\ke(\SI{2.0e-6}{})\left(\dfrac1{0.10}-\dfrac1{0.30}\right)=\SI{1.199e5}{\volt}$ and $V(0.30)=\ke(\SI{2.0e-6}{})\left(\dfrac1{0.30}-\dfrac1{0.10}\right)=\SI{-1.199e5}{\volt}$.
+$\DV=-2.40\times10^5\ \mathrm{V}$; $\DPE=q\DV=\SI{-0.24}{\joule}$; the field does $W=-\DPE=\SI{+0.24}{\joule}$ (the test charge is pushed away from the $+$ and pulled toward the $-$).
+\end{solution}
+
+\begin{problem}[Charged conducting sphere]\label{pb:4.11}
+A conducting sphere of radius $\SI{10}{\centi\meter}$ carries $\SI{5.0}{\micro\coulomb}$. Find the potential (a) at its surface, (b) at $\SI{30}{\centi\meter}$ from the centre, (c) at its centre. (d) How much work is needed to move a $+\SI{1.0}{\nano\coulomb}$ charge from $\SI{30}{\centi\meter}$ to the surface?
+\end{problem}
+\begin{solution}
+(a) Outside, the sphere acts like a point charge:
+\[V=\ke\frac QR=\frac{(\kval)(\SI{5.0e-6}{\coulomb})}{0.10\ \mathrm{m}}=\SI{4.5e5}{\volt}.\]
+(b) $V=\ke Q/0.30=\SI{1.5e5}{\volt}$.
+(c) $E=0$ inside, so $V$ is constant: $\SI{4.5e5}{\volt}$.
+(d) $W_{\text{ext}}=q\DV=(\SI{1.0e-9}{})(4.495\times10^5-1.498\times10^5)=\SI{3.0e-4}{\joule}$.
+\end{solution}
+
+\begin{problem}[Two protons released]\label{pb:4.12}
+Two protons are initially $\SI{1.0}{\nano\meter}$ apart and are released from rest. Find the speed of each when they are far apart.
+\end{problem}
+\begin{solution}
+$U_i=\ke e^2/r=\SI{2.30e-19}{\joule}$, shared equally: $2(\tfrac12mv^2)=U_i\Rightarrow v=\sqrt{U_i/m_p}=\SI{1.2e4}{\meter\per\second}$.
+\end{solution}
