@@ -1,0 +1,80 @@
+% =====================================================================
+\section{Capacitor Combinations and Stored Energy}\label{pb:comb}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 8. Formulas: parallel $\Ceq=\sum C_i$; series $1/\Ceq=\sum1/C_i$; $U=\tfrac12C(\DV)^2=\tfrac12Q\DV=Q^2/2C$.}
+
+\begin{problem}[Series and parallel]\label{pb:8.1}
+Three capacitors $\SI{4}{\micro\farad}$, $\SI{6}{\micro\farad}$ and $\SI{12}{\micro\farad}$ are connected (a) in series, (b) in parallel. Find $\Ceq$ in each case.
+\end{problem}
+\begin{solution}
+(a) $\dfrac1{\Ceq}=\dfrac14+\dfrac16+\dfrac1{12}=\dfrac{3+2+1}{12}=\dfrac12\Rightarrow\Ceq=\SI{2}{\micro\farad}$.
+(b) $\Ceq=4+6+12=\SI{22}{\micro\farad}$.
+\end{solution}
+
+\begin{problem}[Series branch with a parallel capacitor]\label{pb:8.2}
+A $\SI{3.0}{\micro\farad}$ capacitor is in series with a $\SI{6.0}{\micro\farad}$ capacitor, and this pair is in parallel with a $\SI{6.0}{\micro\farad}$ capacitor. This combination is then in series with a $\SI{4.0}{\micro\farad}$ capacitor. Find the equivalent capacitance.
+\end{problem}
+\begin{solution}
+Series pair: $\dfrac{(3)(6)}{3+6}=\SI{2}{\micro\farad}$. In parallel with $6$: $2+6=\SI{8}{\micro\farad}$. In series with $4$: $\Ceq=\dfrac{(8)(4)}{8+4}=\SI{2.67}{\micro\farad}$.
+\end{solution}
+
+\begin{problem}[Voltages and charges in the network]\label{pb:8.3}
+The network of Problem~8.2 is connected to a $\SI{24}{\volt}$ source. Find the charge and voltage on each capacitor.
+\end{problem}
+\begin{solution}
+$Q_T=\Ceq\DV=(\SI{2.667}{\micro\farad})(24)=\SI{64}{\micro\coulomb}$. This is the charge on the $\SI{4}{\micro\farad}$ capacitor: $V_4=64/4=\SI{16}{\volt}$.
+The parallel group gets $24-16=\SI{8}{\volt}$.
+\begin{itemize}
+\item $\SI{6}{\micro\farad}$ (parallel): $Q=(6)(8)=\SI{48}{\micro\coulomb}$.
+\item Series pair: $Q=(2)(8)=\SI{16}{\micro\coulomb}$ on each; $V_3=16/3=\SI{5.33}{\volt}$ and $V_6=16/6=\SI{2.67}{\volt}$ ($5.33+2.67=8$).
+\end{itemize}
+Check: $48+16=64\ \mu\mathrm{C}$ \checkmark.
+\end{solution}
+
+\begin{problem}[Energy in each capacitor]\label{pb:8.4}
+Find the energy stored in each capacitor of Problem~8.3 and verify that their sum equals $\tfrac12\Ceq(\DV)^2$.
+\end{problem}
+\begin{solution}
+Using $U=\tfrac12C(\DV)^2$:
+$U_4=\tfrac12(4)(16)^2=512\ \mu\mathrm J$; $U_{6\parallel}=\tfrac12(6)(8)^2=192\ \mu\mathrm J$; $U_3=\tfrac12(3)(5.33)^2=42.7\ \mu\mathrm J$; $U_6=\tfrac12(6)(2.67)^2=21.3\ \mu\mathrm J$.
+Sum: $768\ \mu\mathrm J=\SI{7.68e-4}{\joule}$. And $\tfrac12\Ceq(\DV)^2=\tfrac12(2.667)(24)^2=768\ \mu\mathrm J$ \checkmark.
+\end{solution}
+
+\begin{problem}[Two capacitors in series on a battery]\label{pb:8.5}
+Capacitors of $\SI{2.0}{\micro\farad}$ and $\SI{3.0}{\micro\farad}$ are connected in series across $\SI{100}{\volt}$. Find the charge on each and the voltage across each.
+\end{problem}
+\begin{solution}
+$\Ceq=\dfrac{(2)(3)}{5}=\SI{1.2}{\micro\farad}$, $Q=\Ceq\DV=\SI{120}{\micro\coulomb}$ on \emph{each}. $V_2=120/2=\SI{60}{\volt}$, $V_3=120/3=\SI{40}{\volt}$ (sum $100$ V). The smaller capacitor gets the larger voltage.
+\end{solution}
+
+\begin{problem}[Camera flash]\label{pb:8.6}
+A flash unit uses a $\SI{150}{\micro\farad}$ capacitor charged to $\SI{300}{\volt}$. Find the stored energy and the average power if it is released in $\SI{1.0}{\milli\second}$.
+\end{problem}
+\begin{solution}
+$U=\tfrac12(\SI{150e-6}{})(300)^2=\SI{6.75}{\joule}$; $P=U/t=6.75/0.0010=\SI{6.75e3}{\watt}$.
+\end{solution}
+
+\begin{problem}[Charge sharing]\label{pb:8.7}
+An $\SI{8.0}{\micro\farad}$ capacitor is charged to $\SI{50}{\volt}$ and then connected (positive plate to positive plate) to an uncharged $\SI{2.0}{\micro\farad}$ capacitor. Find the final voltage and the energy lost.
+\end{problem}
+\begin{solution}
+$Q=(8.0)(50)=\SI{400}{\micro\coulomb}$ is conserved; $\Ceq=\SI{10}{\micro\farad}$; $V=400/10=\SI{40}{\volt}$.
+$U_i=\tfrac12(8)(50)^2=\SI{1.0e-2}{\joule}$, $U_f=\tfrac12(10)(40)^2=\SI{8.0e-3}{\joule}$; lost: $\SI{2.0e-3}{\joule}$ ($20\%$).
+\end{solution}
+
+\begin{problem}[Equal capacitors]\label{pb:8.8}
+Two $\SI{10}{\micro\farad}$ capacitors are connected first in series and then in parallel across the same $\SI{12}{\volt}$ battery. Compare the total charge and the total energy in the two cases.
+\end{problem}
+\begin{solution}
+Series: $\Ceq=\SI{5}{\micro\farad}$, $Q=\SI{60}{\micro\coulomb}$, $U=\tfrac12(5)(144)=\SI{360}{\micro\joule}$.
+Parallel: $\Ceq=\SI{20}{\micro\farad}$, $Q=\SI{240}{\micro\coulomb}$, $U=\tfrac12(20)(144)=\SI{1440}{\micro\joule}$.
+The parallel arrangement stores $4$ times as much charge and energy at the same voltage.
+\end{solution}
+
+\begin{problem}[Slide network, with voltages]\label{pb:8.9}
+For the slide network ($\SI{1}{\micro\farad}$ in series with $\SI{5}{\micro\farad}$, both in parallel with $\SI{8}{\micro\farad}$), find the energy stored when it is connected to $\SI{12}{\volt}$.
+\end{problem}
+\begin{solution}
+$\Ceq=0.833+8=\SI{8.83}{\micro\farad}$ and $U=\tfrac12\Ceq(\DV)^2=\tfrac12(\SI{8.83e-6}{})(144)=\SI{6.4e-4}{\joule}$.
+Check by parts: $\tfrac12(8)(144)=576\ \mu\mathrm J$ in the $\SI{8}{\micro\farad}$; the series branch holds $\tfrac12(0.833)(144)=60\ \mu\mathrm J$; sum $636\ \mu\mathrm J$ \checkmark.
+\end{solution}
