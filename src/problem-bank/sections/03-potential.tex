@@ -1,0 +1,67 @@
+% =====================================================================
+\section{Electric Potential and Potential Difference}\label{pb:potential}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 3. Formulas: $V=\PE/q$; $\DV=\DPE/q$; $\DV=-E_x\Delta x$; $\SI{1}{\electronvolt}=\SI{1.60e-19}{\joule}$.}
+
+\begin{problem}[Potential difference from energy]\label{pb:3.1}
+When a proton is moved from $A$ to $B$ its potential energy changes by $\SI{-3.2e-18}{\joule}$. What is $V_B-V_A$? Which point is at the higher potential?
+\end{problem}
+\begin{solution}
+$\DV=\dfrac{\DPE}{q}=\dfrac{-3.2\times10^{-18}}{1.60\times10^{-19}}=\SI{-20}{\volt}$, so $V_A$ is $\SI{20}{\volt}$ higher than $V_B$. A positive charge falls from high to low potential, consistent with the loss of potential energy.
+\end{solution}
+
+\begin{problem}[Accelerating electrons]\label{pb:3.2}
+An electron is accelerated from rest through a potential difference of $\SI{2.5}{\kilo\volt}$. Find its kinetic energy in eV and in joules, and its speed (non-relativistic approximation).
+\end{problem}
+\begin{solution}
+$KE=q\,\DV=\SI{2500}{\electronvolt}=(2500)(\SI{1.60e-19}{})=\SI{4.0e-16}{\joule}$. Then
+$v=\sqrt{\dfrac{2KE}{m_e}}=\sqrt{\dfrac{2(\SI{4.0e-16}{})}{\SI{9.11e-31}{}}}=\SI{3.0e7}{\meter\per\second}$, about $10\%$ of $c$ (relativistic effects are already a few per cent).
+\end{solution}
+
+\begin{problem}[Parallel plates and an electron]\label{pb:3.3}
+Two plates $\SI{2.0}{\centi\meter}$ apart have a potential difference of $\SI{250}{\volt}$. Find (a) the field, (b) the force on an electron between them and (c) its acceleration.
+\end{problem}
+\begin{solution}
+(a) $E=\dfrac{\DV}{d}=\dfrac{250}{0.020}=\SI{1.25e4}{\volt\per\meter}$.
+(b) $F=eE=(\SI{1.60e-19}{})(\SI{1.25e4}{})=\SI{2.0e-15}{\newton}$.
+(c) $a=F/m_e=\dfrac{\SI{2.0e-15}{}}{\SI{9.11e-31}{}}=\SI{2.2e15}{\meter\per\second\squared}$ (gravity is utterly negligible).
+\end{solution}
+
+\begin{problem}[Energy delivered by a battery]\label{pb:3.4}
+A $\SI{9.0}{\volt}$ battery moves $\SI{600}{\coulomb}$ of charge through a circuit. How much energy does it deliver?
+\end{problem}
+\begin{solution}
+$E=q\,\DV=(\SI{600}{\coulomb})(\SI{9.0}{\volt})=\SI{5.4e3}{\joule}=\SI{5.4}{\kilo\joule}$.
+\end{solution}
+
+\begin{problem}[A flashlight]\label{pb:3.5}
+A flashlight uses a $\SI{3.0}{\volt}$ battery pack and draws $\SI{0.50}{\ampere}$ for $\SI{2.0}{\hour}$. How much charge flows and how much energy is delivered?
+\end{problem}
+\begin{solution}
+$Q=It=(0.50)(7200)=\SI{3.6e3}{\coulomb}$. $E=Q\DV=(\SI{3600}{})(3.0)=\SI{1.08e4}{\joule}$ ($\SI{10.8}{\kilo\joule}$), or $E=IVt=(0.50)(3.0)(7200)$.
+\end{solution}
+
+\begin{problem}[Electrons through a bulb]\label{pb:3.6}
+A $\SI{60}{\watt}$ bulb operates at $\SI{120}{\volt}$. How many electrons pass through it each second?
+\end{problem}
+\begin{solution}
+$I=P/V=60/120=\SI{0.50}{\ampere}=\SI{0.50}{\coulomb\per\second}$, so
+$N=\dfrac{0.50}{\SI{1.60e-19}{}}=\SI{3.1e18}{}$ electrons per second.
+\end{solution}
+
+\begin{problem}[From potentials to field]\label{pb:3.7}
+Along a line, point $A$ is at $\SI{80}{\volt}$ and point $B$, $\SI{0.15}{\meter}$ farther along the field, is at $\SI{20}{\volt}$. (a) Find the field. (b) A proton is released at $A$. What is its kinetic energy (in eV and J) and speed at $B$?
+\end{problem}
+\begin{solution}
+(a) $E=\dfrac{\abs{\DV}}{d}=\dfrac{60}{0.15}=\SI{400}{\volt\per\meter}$, directed from $A$ toward $B$ (from high to low potential).
+(b) The proton falls through $\SI{60}{\volt}$: $KE=\SI{60}{\electronvolt}=\SI{9.6e-18}{\joule}$, $v=\sqrt{\dfrac{2(\SI{9.6e-18}{})}{\SI{1.67e-27}{}}}=\SI{1.07e5}{\meter\per\second}$.
+\end{solution}
+
+\begin{problem}[Direction of motion]\label{pb:3.8}
+A $+\SI{2.0}{\micro\coulomb}$ charge is moved from a point at $-\SI{50}{\volt}$ to a point at $+\SI{50}{\volt}$. (a) What is $\DPE$? (b) Does the field or the external agent do the positive work? (c) Would a free electron released at the $-50$ V point move toward the $+50$ V point?
+\end{problem}
+\begin{solution}
+(a) $\DV=+100\ \mathrm{V}$, $\DPE=q\DV=(\SI{2.0e-6}{})(100)=\SI{2.0e-4}{\joule}$.
+(b) The field does negative work ($W_F=-\DPE$), so the external agent does $+\SI{2.0e-4}{\joule}$.
+(c) Yes. A negative charge moves from low potential to high potential, so it goes toward the $+\SI{50}{\volt}$ point and gains kinetic energy $\SI{100}{\electronvolt}$.
+\end{solution}
