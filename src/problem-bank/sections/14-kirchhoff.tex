@@ -1,0 +1,73 @@
+% =====================================================================
+\section{Kirchhoff's Rules}\label{pb:kirchhoff}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 14. Rules: $\sum I=0$ at a junction; $\sum V=0$ around a loop. Signs: $+\emf$ from $-$ to $+$; $-IR$ along the current.}
+
+\begin{problem}[Opposing batteries in one loop]\label{pb:14.1}
+A single loop contains a $\SI{10}{\volt}$ battery, a $\SI{4}{\volt}$ battery connected so as to oppose it, a $\SI{2}{\ohm}$ resistor and a $\SI{4}{\ohm}$ resistor (ignore internal resistances). Find the current and the voltage across each resistor.
+\end{problem}
+\begin{solution}
+Take $I$ in the direction the $\SI{10}{\volt}$ battery pushes. Loop rule: $+10-4-I(2+4)=0\Rightarrow I=\SI{1.0}{\ampere}$.
+$V_2=(1)(2)=\SI{2}{\volt}$ and $V_4=(1)(4)=\SI{4}{\volt}$ (sum $=6=10-4$).
+\end{solution}
+
+\begin{problem}[Three branches]\label{pb:14.2}
+Two batteries ($\emf_1=\SI{12}{\volt}$, $R_1=\SI{3}{\ohm}$) and ($\emf_2=\SI{8}{\volt}$, $R_2=\SI{2}{\ohm}$) and a $\SI{2}{\ohm}$ resistor $R_3$ are connected in parallel (all $+$ terminals up). Find the three currents.
+\end{problem}
+\begin{solution}
+Let $I_1$, $I_2$ flow up through the batteries and $I_3=I_1+I_2$ down through $R_3$.
+\begin{align*}
+12-3I_1-2(I_1+I_2)&=0\ \Rightarrow\ 5I_1+2I_2=12,\\
+8-2I_2-2(I_1+I_2)&=0\ \Rightarrow\ 2I_1+4I_2=8.
+\end{align*}
+From the second, $I_1=4-2I_2$. Substituting: $5(4-2I_2)+2I_2=12\Rightarrow20-8I_2=12\Rightarrow I_2=\SI{1.0}{\ampere}$, $I_1=\SI{2.0}{\ampere}$, $I_3=\SI{3.0}{\ampere}$.
+Check: across $R_3$, $V=(3)(2)=6$ V; battery 1 terminal: $12-(2)(3)=6$ V; battery 2: $8-(1)(2)=6$ V \checkmark.
+\end{solution}
+
+\begin{problem}[Power check]\label{pb:14.3}
+Verify the energy balance for Problem~14.2.
+\end{problem}
+\begin{solution}
+Sources: $\emf_1I_1=(12)(2)=\SI{24}{\watt}$; $\emf_2I_2=(8)(1)=\SI{8}{\watt}$; total $\SI{32}{\watt}$.
+Dissipation: $I_1^2R_1=(4)(3)=12$ W; $I_2^2R_2=(1)(2)=2$ W; $I_3^2R_3=(9)(2)=18$ W; total $\SI{32}{\watt}$ \checkmark.
+\end{solution}
+
+\begin{problem}[Unknown EMF]\label{pb:14.4}
+In a circuit like Problem~14.2 the left branch has a $\SI{24}{\volt}$ battery with a $\SI{4}{\ohm}$ resistor, the right branch has a battery $\emf$ with a $\SI{6}{\ohm}$ resistor, and the middle branch is a $\SI{2}{\ohm}$ resistor carrying $\SI{6.0}{\ampere}$ downward. Find $I_1$, $I_2$ and $\emf$.
+\end{problem}
+\begin{solution}
+Left loop: $24-4I_1-(2)(6)=0\Rightarrow I_1=\SI{3.0}{\ampere}$. Junction: $I_2=6-3=\SI{3.0}{\ampere}$.
+Right loop: $\emf-6I_2-(2)(6)=0\Rightarrow\emf=18+12=\SI{30}{\volt}$.
+Check with the outer loop: $24-4(3)+6(3)-30=0$ \checkmark.
+\end{solution}
+
+\begin{problem}[Charging a battery]\label{pb:14.5}
+A $\SI{12.0}{\volt}$ battery ($r=\SI{0.10}{\ohm}$) is charged by a $\SI{14.4}{\volt}$ charger ($r=\SI{0.10}{\ohm}$) connected $+$ to $+$. Find the charging current, the terminal voltage of the battery being charged, and the power dissipated as heat.
+\end{problem}
+\begin{solution}
+Loop rule: $14.4-12.0-I(0.10+0.10)=0\Rightarrow I=\SI{12}{\ampere}$.
+Terminal voltage of the battery: $V=\emf+Ir=12.0+(12)(0.10)=\SI{13.2}{\volt}$ (greater than its EMF because current enters its $+$ terminal).
+Heat: $I^2(r_1+r_2)=(144)(0.20)=\SI{28.8}{\watt}$. Charger power: $(14.4)(12)=\SI{172.8}{\watt}$; stored chemically: $(12.0)(12)=\SI{144}{\watt}$ ($144+28.8=172.8$ \checkmark).
+\end{solution}
+
+\begin{problem}[Unknown resistance]\label{pb:14.6}
+A loop contains a $\SI{20}{\volt}$ battery, an $\SI{8}{\volt}$ battery opposing it, a $\SI{4}{\ohm}$ resistor and an unknown resistor $R$ in series. The current is $\SI{1.5}{\ampere}$. Find $R$ and the power delivered by the $\SI{20}{\volt}$ battery.
+\end{problem}
+\begin{solution}
+Loop rule: $20-8-1.5(4+R)=0\Rightarrow12=1.5(4+R)\Rightarrow4+R=8\Rightarrow R=\SI{4}{\ohm}$.
+The $\SI{20}{\volt}$ battery delivers $\emf I=(20)(1.5)=\SI{30}{\watt}$; the $\SI{8}{\volt}$ battery absorbs $(8)(1.5)=\SI{12}{\watt}$; the resistors dissipate $I^2(8)=\SI{18}{\watt}$ ($30-12=18$ \checkmark).
+\end{solution}
+
+\begin{problem}[Balanced bridge]\label{pb:14.7}
+In a Wheatstone bridge $R_1=\SI{100}{\ohm}$ and $R_2=\SI{150}{\ohm}$ form one series arm and $R_3$, $R_4=\SI{60}{\ohm}$ form the other. The galvanometer between the midpoints reads zero. Find $R_3$.
+\end{problem}
+\begin{solution}
+Balance requires $\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}\Rightarrow R_3=R_4\dfrac{R_1}{R_2}=(60)\dfrac{100}{150}=\SI{40}{\ohm}$. (Check: both midpoints are at $\emf\cdot\frac{150}{250}=\emf\cdot\frac{60}{100}=0.6\,\emf$.)
+\end{solution}
+
+\begin{problem}[Voltage between two points]\label{pb:14.8}
+Using the results of Problem~14.2, find the potential difference between the top and bottom nodes and explain why it equals the terminal voltage of each battery.
+\end{problem}
+\begin{solution}
+The $\SI{2}{\ohm}$ resistor $R_3$ carries $\SI{3}{\ampere}$, so $V_{\text{top}}-V_{\text{bottom}}=(3)(2)=\SI{6}{\volt}$. The three branches are connected to the same two nodes, so each has this same voltage: battery 1: $\emf_1-I_1R_1=12-6=6$ V; battery 2: $\emf_2-I_2R_2=8-2=6$ V. Elements in parallel always share the same voltage.
+\end{solution}
