@@ -1,0 +1,55 @@
+% =====================================================================
+\section{Electric Potential and the Heart}\label{pb:heart}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 6.}
+
+\begin{problem}[Resting membrane]\label{pb:6.1}
+The potential difference across a resting heart-cell membrane is $\SI{85}{\milli\volt}$ and the membrane is $\SI{7.5}{\nano\meter}$ thick. (a) Find the field in the membrane. (b) Find the force on a K$^+$ ion in the membrane.
+(c) Which side is positive?
+\end{problem}
+\begin{solution}
+(a) $E=\dfrac{\DV}{d}=\dfrac{0.085}{\SI{7.5e-9}{}}=\SI{1.1e7}{\volt\per\meter}$.
+(b) $F=eE=(\SI{1.60e-19}{})(\SI{1.13e7}{})=\SI{1.8e-12}{\newton}$.
+(c) The \emph{outside} is positive and the inside negative ($\approx-\SI{90}{\milli\volt}$ relative to the outside), so the field points inward, toward the negative interior; this pulls Na$^+$ inward when the gates open.
+\end{solution}
+
+\begin{problem}[Heart rate]\label{pb:6.2}
+On an ECG strip recorded at $\SI{25}{\milli\meter\per\second}$ the R peaks are $\SI{16}{\milli\meter}$ apart. Find the heart rate. Would the strip show a normal, slow or fast rhythm?
+\end{problem}
+\begin{solution}
+$T=\dfrac{16}{25}=\SI{0.64}{\second}$, rate $=60/0.64\approx94\ \text{beats/min}$. That is in the normal resting range ($60$--$100$), toward the fast end.
+\end{solution}
+
+\begin{problem}[Defibrillator energy]\label{pb:6.3}
+A defibrillator has a $\SI{32}{\micro\farad}$ capacitor charged to $\SI{5.0}{\kilo\volt}$. Find (a) the stored energy, (b) the stored charge, (c) the average power and current if the capacitor discharges completely in $\SI{4.0}{\milli\second}$.
+\end{problem}
+\begin{solution}
+(a) $U=\tfrac12C(\DV)^2=\tfrac12(\SI{32e-6}{})(5000)^2=\SI{4.0e2}{\joule}$.
+(b) $Q=C\DV=(\SI{32e-6}{})(5000)=\SI{0.16}{\coulomb}$.
+(c) $P=U/t=400/0.0040=\SI{1.0e5}{\watt}$; $I_{\text{avg}}=Q/t=0.16/0.0040=\SI{40}{\ampere}$.
+\end{solution}
+
+\begin{problem}[The dipole picture]\label{pb:6.4}
+A depolarization wave moves across the ventricle from the right side of the heart toward the left side. (a) Is the dipole moment directed along the wave or opposite? (b) The potential of the dipole at angle $\theta$ from its axis is $V=V_{\text{axis}}\cos\theta$ at fixed distance. If an electrode on the axis reads $\SI{1.2}{\milli\volt}$, what do electrodes at $60^\circ$ and $90^\circ$ read?
+\end{problem}
+\begin{solution}
+(a) The dipole moment points from the $-$ region (depolarized) to the $+$ region (resting), i.e.\ \emph{along} the direction in which the wave travels.
+(b) At $60^\circ$: $(1.2)\cos60^\circ=\SI{0.60}{\milli\volt}$. At $90^\circ$: $0$. The electrode perpendicular to the dipole sees no net potential, so several electrodes at different angles are used to determine the direction of the heart's dipole.
+\end{solution}
+
+\begin{problem}[Defibrillator pads]\label{pb:6.5}
+Two pads, at $+V_0=\SI{+1500}{\volt}$ and $-V_0=\SI{-1500}{\volt}$, are $\SI{18}{\centi\meter}$ apart across the chest. Assume a uniform field. (a) Find the field. (b) The slide shows equipotentials at $+0.6V_0$, $+0.2V_0$, $-0.2V_0$ and $-0.6V_0$. How far apart are they and how far is the first from the $+V_0$ pad?
+\end{problem}
+\begin{solution}
+(a) $E=\dfrac{2V_0}{d}=\dfrac{3000}{0.18}=\SI{1.7e4}{\volt\per\meter}$.
+(b) The equipotentials differ by $0.4V_0=\SI{600}{\volt}$, so their spacing is $600/16667=\SI{3.6}{\centi\meter}$. The first one ($+0.6V_0$) is $0.4V_0$ below the $+V_0$ pad, i.e.\ also $\SI{3.6}{\centi\meter}$ from it. Five equal intervals fill the $\SI{18}{\centi\meter}$ gap ($5\times3.6=18$).
+\end{solution}
+
+\begin{problem}[Reading ECG strips]\label{pb:6.6}
+On a strip the P waves occur every $\SI{0.80}{\second}$ but a QRS complex follows only every second P wave. (a) Find the atrial and ventricular rates. (b) What condition is this? (c) What would a strip with no P waves at all indicate?
+\end{problem}
+\begin{solution}
+(a) Atrial rate: $60/0.80=\SI{75}{\per\minute}$; ventricular rate: QRS every $1.6$ s, so $60/1.6=\SI{37.5}{\per\minute}$.
+(b) A \emph{heart block}: the signal is conducted through the AV node only intermittently (conduction failure at the AV node).
+(c) No P waves means no SA-node (atrial) activity, a \emph{nodal rhythm}; irregular wiggles with no distinct complexes would indicate \emph{fibrillation}, where there is no pumping action and a defibrillator is needed.
+\end{solution}
