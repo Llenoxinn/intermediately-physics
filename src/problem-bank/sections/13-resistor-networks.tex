@@ -1,0 +1,64 @@
+% =====================================================================
+\section{Resistors in Series and Parallel}\label{pb:resser}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 13. Formulas: series $R_T=\sum R_i$; parallel $1/R_T=\sum1/R_i$.}
+
+\begin{problem}[Equivalent resistance]\label{pb:13.1}
+Resistors of $\SI{10}{\ohm}$, $\SI{20}{\ohm}$ and $\SI{30}{\ohm}$ are connected (a) in series, (b) in parallel. Find the equivalent resistance.
+\end{problem}
+\begin{solution}
+(a) $R_T=10+20+30=\SI{60}{\ohm}$. (b) $\dfrac1{R_T}=\dfrac1{10}+\dfrac1{20}+\dfrac1{30}=\dfrac{6+3+2}{60}=\dfrac{11}{60}\Rightarrow R_T=\SI{5.45}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Voltage divider]\label{pb:13.2}
+A $\SI{12}{\volt}$ source is connected across $\SI{100}{\ohm}$ and $\SI{300}{\ohm}$ resistors in series. Find the voltage across each.
+\end{problem}
+\begin{solution}
+$I=12/400=\SI{0.030}{\ampere}$; $V_{100}=(0.030)(100)=\SI{3.0}{\volt}$; $V_{300}=(0.030)(300)=\SI{9.0}{\volt}$. (Voltage divides in proportion to resistance.)
+\end{solution}
+
+\begin{problem}[Series with a parallel pair]\label{pb:13.3}
+A $\SI{36}{\volt}$ source ($r=0$) is connected to an $\SI{8}{\ohm}$ resistor in series with a parallel pair of $\SI{12}{\ohm}$ and $\SI{6}{\ohm}$. Find the current in each resistor.
+\end{problem}
+\begin{solution}
+Parallel pair: $\dfrac{(12)(6)}{18}=\SI{4}{\ohm}$. $R_T=8+4=\SI{12}{\ohm}$; $I=36/12=\SI{3.0}{\ampere}$ in the $\SI{8}{\ohm}$.
+Voltage across the pair: $(3)(4)=\SI{12}{\volt}$, so $I_{12}=12/12=\SI{1.0}{\ampere}$ and $I_6=12/6=\SI{2.0}{\ampere}$ (sum $=3$ A).
+\end{solution}
+
+\begin{problem}[Two parallel pairs in series]\label{pb:13.4}
+$\SI{6}{\ohm}\parallel\SI{3}{\ohm}$ is in series with $\SI{4}{\ohm}\parallel\SI{12}{\ohm}$ across $\SI{20}{\volt}$. Find the equivalent resistance, the total current and the current in each resistor.
+\end{problem}
+\begin{solution}
+$R_a=\dfrac{(6)(3)}{9}=\SI{2}{\ohm}$, $R_b=\dfrac{(4)(12)}{16}=\SI{3}{\ohm}$, $R_T=\SI{5}{\ohm}$, $I=20/5=\SI{4.0}{\ampere}$.
+$V_a=(4)(2)=\SI{8}{\volt}$: $I_6=8/6=\SI{1.33}{\ampere}$, $I_3=8/3=\SI{2.67}{\ampere}$.
+$V_b=(4)(3)=\SI{12}{\volt}$: $I_4=12/4=\SI{3.0}{\ampere}$, $I_{12}=12/12=\SI{1.0}{\ampere}$.
+\end{solution}
+
+\begin{problem}[Two identical bulbs]\label{pb:13.5}
+Two identical $\SI{240}{\ohm}$ bulbs are connected to $\SI{120}{\volt}$ (a) in series, (b) in parallel. Find the power in each bulb. What happens to the other bulb if one filament breaks in each arrangement?
+\end{problem}
+\begin{solution}
+(a) $I=120/480=\SI{0.25}{\ampere}$; $P=I^2R=(0.25)^2(240)=\SI{15}{\watt}$ each. If one breaks, the circuit opens and \emph{both} go out.
+(b) Each has $\SI{120}{\volt}$: $P=V^2/R=14400/240=\SI{60}{\watt}$ each. If one breaks, the other still burns at $\SI{60}{\watt}$: this is why household circuits are in parallel.
+\end{solution}
+
+\begin{problem}[Balanced bridge]\label{pb:13.6}
+A bridge has $\SI{2}{\ohm}$ and $\SI{4}{\ohm}$ in one series arm, $\SI{3}{\ohm}$ and $\SI{6}{\ohm}$ in the other, and a $\SI{10}{\ohm}$ resistor joining the two midpoints. Find the equivalent resistance seen by the source.
+\end{problem}
+\begin{solution}
+$2/4=3/6$, so the bridge is balanced: the midpoints are at the same potential and no current flows through the $\SI{10}{\ohm}$ resistor, which can be ignored. $R_T=(2+4)\parallel(3+6)=\dfrac{(6)(9)}{15}=\SI{3.6}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Current divider]\label{pb:13.7}
+A current of $\SI{5.0}{\ampere}$ enters a parallel combination of $\SI{4}{\ohm}$ and $\SI{6}{\ohm}$. Find the current in each and the voltage across the combination.
+\end{problem}
+\begin{solution}
+$I_4=5.0\dfrac{6}{10}=\SI{3.0}{\ampere}$, $I_6=5.0\dfrac4{10}=\SI{2.0}{\ampere}$ (the larger current takes the smaller resistance). $V=I_4(4)=\SI{12}{\volt}$ ($=I_6(6)$, and $R_{\text{par}}=2.4\ \Omega$, $5.0\times2.4=12$ V).
+\end{solution}
+
+\begin{problem}[Overloaded circuit]\label{pb:13.8}
+A $\SI{120}{\volt}$ household circuit has a $\SI{15}{\ampere}$ breaker. A toaster ($\SI{1100}{\watt}$), a microwave ($\SI{900}{\watt}$) and a lamp ($\SI{150}{\watt}$) are plugged in parallel. Will the breaker trip?
+\end{problem}
+\begin{solution}
+Total power $=1100+900+150=\SI{2150}{\watt}$, so $I=P/V=2150/120=\SI{17.9}{\ampere}>\SI{15}{\ampere}$: the breaker trips. (In parallel the currents add: $9.17+7.5+1.25=17.9$ A.)
+\end{solution}
