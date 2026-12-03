@@ -1,0 +1,189 @@
+% =====================================================================
+\section{Capacitors and Dielectrics}\label{ch:caps}
+% =====================================================================
+\textit{Slides: Lecture 10/26 (capacitors, Example 1, dielectrics) and the ``Recall'' of Lecture 11/12.}
+
+\subsection{Capacitance}
+
+\begin{definition}[Capacitor; Slides]
+A \emph{capacitor} is any two conductors separated from each other by an insulator or vacuum. It is used to
+\textbf{store electric charge} (and, as Chapter~\ref{ch:comb} shows, energy) for short periods and to release it rapidly. The
+two conductors carry equal and opposite charges $+Q$ and $-Q$.
+\end{definition}
+
+The slide lists the many commercial types (super capacitors, tantalum, ceramic, film, polyester, polypropylene, silver mica,
+variable capacitors), and credits \textbf{Michael Faraday}, after whom the unit of capacitance is named. All of them work on the same principle.
+
+\textbf{Why $Q=CV$?} (The handwritten argument on the slide.) The charge $Q$ on the plates produces a field $E\propto Q$.
+The potential difference between the plates is proportional to the field, $V=Ed\propto E$. Hence $V\propto Q$, or equivalently
+$Q\propto V$. The constant of proportionality depends only on the physical characteristics (geometry and material) of the
+capacitor, and is called its \emph{capacitance} $C$.
+
+\begin{keybox}{Capacitance (Slides)}
+\[
+\boxed{\;C=\frac{Q}{\DV}\;}\qquad\Longleftrightarrow\qquad Q=C\,\DV.
+\]
+SI unit: the \textbf{farad}, $\SI{1}{\farad}=\SI{1}{\coulomb\per\volt}$. Common submultiples:
+$\SI{1}{\milli\farad}=\num{e-3}\,$F, $\SI{1}{\micro\farad}=\num{e-6}\,$F, $\SI{1}{\nano\farad}=\num{e-9}\,$F,
+$\SI{1}{\pico\farad}=\num{e-12}\,$F.
+\end{keybox}
+
+\begin{remark}
+The capacitance is a property of the \emph{device}, not of the charge or voltage applied to it. Doubling $V$ doubles $Q$ and leaves
+$C$ unchanged. (A capacitor with one plate carrying $+Q$ and the other $-Q$ has \emph{net} charge zero; ``the charge on the capacitor''
+means $Q$, the magnitude on either plate.)
+\end{remark}
+
+\subsection{The parallel-plate capacitor}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \fill[gray!60] (0,0) rectangle (0.25,3);
+  \fill[gray!60] (3,0) rectangle (3.25,3);
+  \foreach \y in {0.3,0.8,1.3,1.8,2.3,2.7}{
+    \node[font=\small,red!70!black] at (-0.2,\y) {$+$};
+    \node[font=\small,blue!70!black] at (3.45,\y) {$-$};
+    \draw[->,orange!80!black] (0.3,\y) -- (2.95,\y);}
+  \node[font=\small] at (-0.9,1.5) {$+Q$};
+  \node[font=\small] at (4.2,1.5) {$-Q$};
+  \draw[<->] (0.25,-0.3) -- (3,-0.3) node[midway,below,font=\small] {$d$};
+  \node[font=\small] at (1.6,3.3) {area $A$ of each plate};
+  \node[font=\small] at (1.6,-1.0) {$\vE$ uniform between the plates};
+\end{tikzpicture}
+\caption{A parallel-plate capacitor: two plates of area $A$ separated by a distance $d$.}
+\end{figure}
+
+\textbf{Derivation.} The charge density on a plate is $\sigma=Q/A$. By Gauss's law the field between two oppositely charged
+plates is uniform with magnitude $E=\sigma/\eps_0=Q/(\eps_0A)$. The potential difference is $\DV=Ed=Qd/(\eps_0A)$, hence
+$C=Q/\DV$ gives
+\begin{keybox}{Parallel-plate capacitor (vacuum or air)}
+\[
+\boxed{\;C=\eps_0\frac{A}{d}\;}
+\]
+$A$ = area of one plate, $d$ = separation, $\eps_0=\eoval$ is the \emph{permittivity of free space}, which measures the ability of a classical
+vacuum to permit electric field lines or electric force between charges. Equivalent unit: $\eps_0=\SI{8.85e-12}{\farad\per\meter}$.
+\end{keybox}
+
+The formula says that capacitance is increased by (i) \textbf{larger plate area} (more room to store charge) and (ii) \textbf{smaller
+separation} (the opposite charges pull the field in, so less voltage is needed for the same charge).
+
+\begin{example}[Slides, Example 1]\label{ex:cap1}
+(a) What is the capacitance of a parallel-plate capacitor with metal plates, each of area $\SI{1.00}{\meter\squared}$,
+separated by $\SI{1.00}{\milli\meter}$? (b) What charge is stored in this capacitor if a voltage of $\SI{3.00e3}{\volt}$ is applied to it?
+\end{example}
+\begin{solution}
+\stepx{(a)}
+\[
+C=\eps_0\frac{A}{d}=(\SI{8.85e-12}{\farad\per\meter})\frac{\SI{1.00}{\meter\squared}}{\SI{1.00e-3}{\meter}}
+=\SI{8.85e-9}{\farad}=\SI{8.85}{\nano\farad}.
+\]
+\stepx{(b)}
+\[
+Q=C\,\DV=(\SI{8.85e-9}{\farad})(\SI{3.00e3}{\volt})=\SI{2.66e-5}{\coulomb}=\SI{26.6}{\micro\coulomb}.
+\]
+\textit{Remark (the handwritten note on the slide).} The field in the gap is $E=\DV/d=(\SI{3e3}{})/(\SI{1e-3}{})=\SI{3e6}{\volt\per\meter}$, which is exactly
+the \emph{dielectric strength of air}. A voltage larger than $\SI{3}{\kilo\volt}$ across this $\SI{1}{\milli\meter}$ air gap would cause a spark.
+That is why $\SI{3e3}{\volt}$ is the natural maximum voltage for this capacitor.
+\end{solution}
+
+\begin{example}[Designing a one-microfarad capacitor]\label{ex:design}
+An air-gap parallel-plate capacitor has a plate separation of $\SI{0.10}{\milli\meter}$. What plate area is needed to get
+$C=\SI{1.0}{\micro\farad}$?
+\end{example}
+\begin{solution}
+$A=\dfrac{Cd}{\eps_0}=\dfrac{(\SI{1.0e-6}{\farad})(\SI{1.0e-4}{\meter})}{\SI{8.85e-12}{\farad\per\meter}}=\SI{11.3}{\meter\squared}$.
+A farad-sized capacitor is huge unless the gap is made extremely small or a dielectric is used; practical capacitors roll up long foils.
+\end{solution}
+
+\subsection{Dielectrics}
+
+\begin{definition}[Dielectric; dielectric constant; dielectric strength; Slides]
+A \emph{dielectric} is an insulating material inserted between the capacitor plates to increase the capacitance.
+\begin{itemize}
+\item The \emph{dielectric constant} $\kappa$ is the dimensionless ratio of the material's electric permittivity to the permittivity of free space.
+  It measures a substance's ability to store electrical potential energy through \emph{polarization} when placed in an external field.
+  ($\kappa=1$ for vacuum, slightly larger for air, $\approx80$ for water.)
+\item The \emph{dielectric strength} is the maximum electric field that can be produced in the dielectric before it breaks down and begins to conduct.
+\end{itemize}
+\end{definition}
+
+\begin{keybox}{Capacitance with a dielectric (Slides)}
+\[
+\boxed{\;C=\kappa\,\eps_0\frac{A}{d}=\kappa\,C_{\text{air}}\;}
+\]
+Filling the whole gap with a dielectric multiplies the capacitance by $\kappa$. The higher $\kappa$, the more easily the material is polarized.
+\end{keybox}
+
+\begin{center}
+\captionof{table}{Dielectric constants and strengths (from the slide).}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{\qquad}lcc@{}}
+\toprule
+Material & $\kappa$ & Strength (V/m) & Material & $\kappa$ & Strength (V/m)\\
+\midrule
+Vacuum & 1.00000 & --- & Polystyrene & 2.56 & $24\times10^6$\\
+Air & 1.00059 & $3\times10^6$ & Pyrex glass & 5.6 & $14\times10^6$\\
+Bakelite & 4.9 & $24\times10^6$ & Silicon oil & 2.5 & $15\times10^6$\\
+Fused quartz & 3.78 & $8\times10^6$ & Strontium titanate & 233 & $8\times10^6$\\
+Neoprene rubber & 6.7 & $12\times10^6$ & Teflon & 2.1 & $60\times10^6$\\
+Nylon & 3.4 & $14\times10^6$ & Water & 80 & ---\\
+Paper & 3.7 & $16\times10^6$ & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{How dielectrics increase capacitance microscopically (Slides).}
+The molecules of the dielectric are polarized by the field between the plates: their positive ends are pulled toward the negative plate and
+their negative ends toward the positive plate (polar molecules rotate; non-polar ones are stretched). Inside the material the polarized
+molecules' charges cancel each other, but at the two surfaces there is a layer of \emph{bound} charge: \textbf{negative charge on the
+surface facing the positive plate} and \textbf{positive charge on the surface facing the negative plate}. This surface charge produces a field
+opposite to the field of the plates, so the net field in the dielectric is reduced:
+\[
+E=\frac{E_0}{\kappa}.
+\]
+For the same charge $Q$ on the plates, the voltage $V=Ed$ drops to $V_0/\kappa$, so $C=Q/V=\kappa\,Q/V_0=\kappa C_0$.
+
+\begin{example}[Slides: the same capacitor with a Teflon filling]\label{ex:teflon}
+The capacitor of Example~\ref{ex:cap1} ($A=\SI{1.00}{\meter\squared}$, $d=\SI{1.00}{\milli\meter}$) is now filled with Teflon.
+Find the maximum voltage it can withstand and the maximum charge it can store.
+\end{example}
+\begin{solution}
+\step{1}{Maximum voltage.} The limit is the dielectric strength of Teflon, $E_{\max}=\SI{60e6}{\volt\per\meter}$:
+\[
+V_{\max}=E_{\max}d=(\SI{60e6}{\volt\per\meter})(\SI{1.00e-3}{\meter})=\SI{6.0e4}{\volt}.
+\]
+\step{2}{Capacitance.} $C=\kappa C_{\text{air}}=(2.1)(\SI{8.85}{\nano\farad})=\SI{18.6}{\nano\farad}$.
+
+\step{3}{Maximum charge.}
+\[
+Q_{\max}=CV_{\max}=\kappa C_{\text{air}}V_{\max}=(2.1)(\SI{8.85e-9}{\farad})(\SI{6.0e4}{\volt})=\SI{1.1e-3}{\coulomb}=\SI{1.1}{\milli\coulomb}.
+\]
+Compare with the air-filled capacitor, which could hold only $\SI{26.6}{\micro\coulomb}$: the Teflon raises the limit by a factor of about $42$, partly through $\kappa$
+(factor $2.1$) and partly through the much higher dielectric strength (factor $20$).
+\end{solution}
+
+\begin{strategy}{Strategy: inserting a dielectric}
+Ask \emph{what is held constant}.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& $C$ & $Q$ & $V$\\
+\midrule
+Battery stays connected ($V$ fixed) & $\times\kappa$ & $\times\kappa$ & unchanged\\
+Battery disconnected ($Q$ fixed) & $\times\kappa$ & unchanged & $\div\kappa$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{strategy}
+
+\begin{example}[Inserting a dielectric]\label{ex:insert}
+An air capacitor of $\SI{2.0}{\micro\farad}$ is charged by a $\SI{12}{\volt}$ battery. A material with $\kappa=4$ then fills the gap.
+Find the final charge and voltage if the dielectric is inserted (a) with the battery connected, (b) after disconnecting the battery.
+\end{example}
+\begin{solution}
+Initially $Q_0=C_0V_0=(\SI{2.0}{\micro\farad})(\SI{12}{\volt})=\SI{24}{\micro\coulomb}$, and the new capacitance is $C=\kappa C_0=\SI{8.0}{\micro\farad}$.
+\par(a) The battery holds $V=\SI{12}{\volt}$; $Q=CV=(\SI{8.0}{\micro\farad})(\SI{12}{\volt})=\SI{96}{\micro\coulomb}$ (the battery supplies the extra charge).
+\par(b) The isolated plates keep $Q=\SI{24}{\micro\coulomb}$; $V=Q/C=\SI{24}{\micro\coulomb}/\SI{8.0}{\micro\farad}=\SI{3.0}{\volt}=V_0/\kappa$.
+\end{solution}
