@@ -1,0 +1,225 @@
+% =====================================================================
+\section{Potential of Point Charges and Conservation of Energy}\label{ch:point}
+% =====================================================================
+\textit{Slides: Lecture 10/22 (``Recall'', electrical potential of two or more charges, Examples 1--3).}
+
+\subsection{Recall}
+
+\begin{keybox}{Recall (Slides, Lecture 10/22)}
+\begin{itemize}
+\item \textbf{Electric potential energy}: the stored energy a charge has.
+\item \textbf{Electric potential energy difference}: the work done by the electric force
+  on a charged particle moving in an electric field, $W=-\DPE$ (joules).
+\item \textbf{Electric potential}: potential energy per unit charge, $V=\PE/q$ (volts, V = J/C).
+\item \textbf{Electric potential difference} (voltage): $\DV=V_B-V_A=\DPE/q$.
+\item \textbf{Electron volt}: $\SI{1}{\electronvolt}=(\SI{1.60e-19}{\coulomb})(\SI{1}{\volt})$.
+\end{itemize}
+\end{keybox}
+
+\subsection{Potential of a single point charge}
+
+The potential difference between two points is $\DV=-\int\vE\cdot\dd\vb{s}$. For a point charge $q$, the field
+is radial with $E=\ke q/r^2$. Taking the reference $V=0$ at infinity ($r\to\infty$) and integrating from
+infinity to $r$:
+\[
+V(r)=-\int_{\infty}^{r}\ke\frac{q}{r'^2}\,\dd r'=\ke\frac{q}{r}.
+\]
+
+\begin{keybox}{Potential of a point charge (Slides)}
+\[
+\boxed{\;V=\ke\,\frac{q}{r}\;}\qquad(V=0\text{ at infinity})
+\]
+$V$ is positive near a positive charge and negative near a negative charge.
+The potential falls off as $1/r$, more slowly than the field, which falls off as $1/r^2$.
+\end{keybox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.8\linewidth,height=6.2cm,
+  xlabel={$r$ (m)}, ylabel={relative value},
+  xmin=0,xmax=6,ymin=0,ymax=1.05,
+  domain=0.9:6,samples=80,
+  legend pos=north east, legend cell align=left,
+  axis lines=left]
+\addplot[thick,orange!80!black] {1/x^2};
+\addlegendentry{$E=\ke q/r^2$ (volts/m)}
+\addplot[thick,blue!70!black] {1/x};
+\addlegendentry{$V=\ke q/r$ (volts)}
+\end{axis}
+\end{tikzpicture}
+\caption{How the field and the potential of a point charge vary with distance (curves normalised to their
+value at $r=\SI{1}{\meter}$): $E\propto1/r^2$ falls off faster than $V\propto1/r$.}
+\end{figure}
+
+\begin{remark}[$E$ and $V$ for the same charge]
+$E=\ke q/r^2=V/r$. This is the shortcut for the magnitude of the field when $V$ is known at a
+point: $\abs E=\abs V/r$ for a single point charge. It does \emph{not} hold for several charges.
+\end{remark}
+
+\begin{example}[Slides: potential 5 cm from a charged sphere]\label{ex:sphere-V}
+Charges in static electricity are typically in the nanocoulomb (nC) to microcoulomb ($\mu$C) range. What is the voltage
+$\SI{5.00}{\centi\meter}$ away from the center of a $\SI{1}{\centi\meter}$-diameter metal sphere that has a
+$\SI{-3}{\nano\coulomb}$ static charge?
+\end{example}
+\begin{solution}
+The point is outside the sphere ($5\ \mathrm{cm}>0.5\ \mathrm{cm}$), and a charged spherical conductor produces the same
+potential outside as a point charge at its centre. Therefore
+\[
+V=\ke\frac{q}{r}=\frac{(\kval)(-\SI{3e-9}{\coulomb})}{\SI{0.0500}{\meter}}=\SI{-539}{\volt}.
+\]
+The potential is negative because the charge is negative. (The diameter of the sphere only tells us that the point lies outside.)
+\end{solution}
+
+\subsection{Superposition of potentials}
+
+\begin{keybox}{Superposition principle (Slides)}
+The total electric potential at a point $P$ due to several point charges is the \textbf{algebraic sum}
+of the potentials due to the individual charges:
+\[
+\boxed{\;V=\ke\sum_i\frac{q_i}{r_i}\;}
+\]
+where $r_i$ is the distance from $q_i$ to $P$ and \emph{each $q_i$ carries its sign}.
+\end{keybox}
+
+Because potential is a \emph{scalar}, there are no components and no angles to worry about, which makes it much
+easier to add potentials than to add fields.
+
+\begin{strategy}{Strategy: potential of several point charges}
+\begin{enumerate}
+\item Draw the charges and the point $P$; compute each distance $r_i$ with the Pythagorean theorem.
+\item Compute $V_i=\ke q_i/r_i$ for each charge, \emph{keeping the sign} of $q_i$.
+\item Add the numbers: $V=\sum V_i$.
+\item For energy questions: $W_{\text{ext}}=q\,\DV=q(V_P-V_\infty)=qV_P$ (bringing $q$ from infinity), or
+  use $\Delta KE+\DPE=0$.
+\end{enumerate}
+\end{strategy}
+
+\begin{example}[Slides, Example 2: a collection of point charges]\label{ex:collection}
+A $\SI{5.00}{\micro\coulomb}$ point charge $q_1$ is at the origin, and a point charge $q_2=-\SI{2.00}{\micro\coulomb}$ is on the
+$x$-axis at $(3.00,0)$~m. (a) If the electric potential is taken to be zero at infinity, find the total electric potential due to
+these charges at point $P$ with coordinates $(0,4.00)$~m. (b) How much work is required to bring a third point charge of
+$\SI{4.00}{\micro\coulomb}$ from infinity to $P$?
+\end{example}
+\begin{solution}
+\step{1}{Distances.} $r_1=\SI{4.00}{\meter}$ (along the $y$-axis).
+$r_2=\sqrt{3.00^2+4.00^2}=\SI{5.00}{\meter}$ (a 3--4--5 triangle).
+
+\step{2}{(a) Potential at $P$.}
+\begin{align*}
+V_P&=\ke\left(\frac{q_1}{r_1}+\frac{q_2}{r_2}\right)
+=(\kval)\left(\frac{\SI{5.00e-6}{}}{4.00}+\frac{-\SI{2.00e-6}{}}{5.00}\right)\\
+&=(\kval)(1.25\times10^{-6}-0.40\times10^{-6})\ \mathrm{C/m}
+=\SI{7.64e3}{\volt}.
+\end{align*}
+(Individually, $V_1=\SI{+1.12e4}{\volt}$ and $V_2=\SI{-3.60e3}{\volt}$.)
+
+\step{3}{(b) Work.} The work needed to bring $q_3$ from infinity ($V=0$) to $P$ is the change in its potential
+energy, $W=\DPE=q_3\,\DV$:
+\[
+W=(\SI{4.00e-6}{\coulomb})(\SI{7.64e3}{\volt}-0)=\SI{3.06e-2}{\joule}.
+\]
+\finalans{$V_P\approx\SI{7.64e3}{\volt}$ and $W\approx\SI{3.06e-2}{\joule}$ (positive, since $V_P>0$ and $q_3>0$).}
+\end{solution}
+
+\begin{example}[Where is the potential zero?]\label{ex:zeropoints}
+A charge $q_1=+\SI{4.0}{\nano\coulomb}$ is at $x=0$ and $q_2=-\SI{2.0}{\nano\coulomb}$ is at $x=\SI{0.30}{\meter}$.
+Find every point on the $x$-axis where $V=0$ (with $V=0$ at infinity).
+\end{example}
+\begin{solution}
+Let $x$ be the position of the point. Then
+$V(x)=\ke\left(\dfrac{4.0}{\abs x}-\dfrac{2.0}{\abs{x-0.30}}\right)\times10^{-9}=0\Rightarrow
+\dfrac{4}{\abs x}=\dfrac{2}{\abs{x-0.30}}$, i.e. $\abs{x-0.30}=\tfrac12\abs x$.
+
+\begin{itemize}
+\item Between the charges ($0<x<0.30$): $0.30-x=x/2\Rightarrow x=\SI{0.20}{\meter}$.
+\item Beyond $q_2$ ($x>0.30$): $x-0.30=x/2\Rightarrow x=\SI{0.60}{\meter}$.
+\item Left of $q_1$ ($x<0$): $0.30-x=-x/2\Rightarrow x=0.60$, which is not $<0$, so there is no solution.
+\end{itemize}
+$V=0$ at $x=\SI{0.20}{\meter}$ and $x=\SI{0.60}{\meter}$. (The point nearer the smaller charge lies
+\emph{outside}; zeros always occur nearer the smaller magnitude.) Note that $V=0$ does not mean $E=0$ there.
+\end{solution}
+
+\begin{example}[Four equal charges at the corners of a square]\label{ex:square}
+Four $+\SI{2.0}{\nano\coulomb}$ charges are at the corners of a square of side $\SI{20}{\centi\meter}$. Find the potential at the
+centre. What is $\vE$ at the centre?
+\end{example}
+\begin{solution}
+The distance from each corner to the centre is half the diagonal: $r=\dfrac{0.20}{\sqrt2}=\SI{0.1414}{\meter}$. Hence
+\[
+V=4\ke\frac{q}{r}=4\,\frac{(\kval)(\SI{2.0e-9}{\coulomb})}{\SI{0.1414}{\meter}}\approx\SI{509}{\volt}.
+\]
+The field at the centre is $\vzero$ by symmetry (the opposite corners' fields cancel), even though $V\neq0$. Zero field does
+not imply zero potential, and vice versa.
+\end{solution}
+
+\subsection{Conservation of energy for charged particles}
+
+When the only forces doing work are electric, the mechanical energy of the system is conserved:
+\begin{equation}\label{eq:consE}
+\Delta KE+\DPE=0\quad\Longleftrightarrow\quad\tfrac12mv_f^2+U_f=\tfrac12mv_i^2+U_i,
+\end{equation}
+with the potential energy of the whole configuration $U=\ke\sum_{i<j}q_iq_j/r_{ij}$. If an external agent also does work,
+$W_{\text{ext}}=\Delta KE+\DPE$.
+
+\begin{example}[Slides, Example 3: three protons]\label{ex:three-protons}
+Suppose three protons lie on the $x$-axis, at rest relative to one another at a given instant of time (spacing $r_0$ between
+neighbours). If proton $q_3$ on the right is released while the others are held fixed in place, find a symbolic expression for the
+proton's speed at infinity and evaluate this speed when $r_0=\SI{2.00}{\femto\meter}$.
+(Note: $\SI{1}{\femto\meter}=\SI{e-15}{\meter}$, $q=\SI{1.60e-19}{\coulomb}$, $m=\SI{1.67e-27}{\kilo\gram}$.)
+\end{example}
+\begin{solution}
+Use $\PE=\ke q_1q_2/r_{12}$ and conservation of energy for $q_3$ only (the others do not move, so only the interaction of $q_3$ with
+$q_1$ and $q_2$ changes).
+
+\step{1}{Initial potential energy of $q_3$.} It is at distance $r_0$ from $q_2$ and $2r_0$ from $q_1$:
+\[
+\PE_i=\ke q\!\left(\frac{q}{r_0}+\frac{q}{2r_0}\right)=\frac{3\ke q^2}{2r_0}.
+\]
+\step{2}{Final state.} At infinity, $\PE_f=0$ and $q_3$ has kinetic energy $\tfrac12mv^2$. It started at rest.
+
+\step{3}{Energy conservation.}
+\[
+0+\frac{3\ke q^2}{2r_0}=\tfrac12mv^2+0\ \Longrightarrow\ \boxed{v=\sqrt{\frac{3\ke q^2}{m\,r_0}}}.
+\]
+\step{4}{Numbers.}
+\[
+v=\sqrt{\frac{3(\kval)(\SI{1.60e-19}{\coulomb})^2}{(\SI{1.67e-27}{\kilo\gram})(\SI{2.00e-15}{\meter})}}
+=\sqrt{\SI{2.07e14}{\meter\squared\per\second\squared}}\approx\SI{1.44e7}{\meter\per\second}.
+\]
+That is about $5\%$ of the speed of light, which is why protons in a nucleus can only be bound by the strong force.
+\end{solution}
+
+\begin{example}[Two protons released from rest]\label{ex:two-protons}
+Two protons are held $\SI{1.0}{\nano\meter}$ apart and then released. How fast is each moving when they are very far apart?
+\end{example}
+\begin{solution}
+Both move, so by symmetry they share the energy equally. The initial potential energy is
+\[
+U_i=\ke\frac{e^2}{r}=\frac{(\kval)(\SI{1.60e-19}{\coulomb})^2}{\SI{1.0e-9}{\meter}}=\SI{2.30e-19}{\joule}.
+\]
+At infinity $U_f=0$, and the two equal masses each carry $\tfrac12mv^2$ of kinetic energy:
+\[
+2\cdot\tfrac12mv^2=U_i\ \Rightarrow\ v=\sqrt{\frac{U_i}{m}}=\sqrt{\frac{\SI{2.30e-19}{\joule}}{\SI{1.67e-27}{\kilo\gram}}}=\SI{1.17e4}{\meter\per\second}.
+\]
+\end{solution}
+
+\begin{example}[Distance of closest approach]\label{ex:closest}
+An alpha particle ($q=+2e$) with kinetic energy $\SI{5.0}{\mega\electronvolt}$ is fired head-on at a gold nucleus ($q=+79e$),
+which is assumed to stay at rest. How close does it get?
+\end{example}
+\begin{solution}
+At closest approach the alpha particle is momentarily at rest, so all its kinetic energy has become potential energy:
+\[
+KE_i=\ke\frac{(2e)(79e)}{r_{\min}}\ \Rightarrow\
+r_{\min}=\frac{\ke(2)(79)e^2}{KE_i},
+\]
+with $KE_i=(\num{5.0e6})(\SI{1.60e-19}{\joule})=\SI{8.0e-13}{\joule}$:
+\[
+r_{\min}=\frac{(\kval)(158)(\SI{1.60e-19}{\coulomb})^2}{\SI{8.0e-13}{\joule}}
+=\SI{4.5e-14}{\meter}\approx\SI{45}{\femto\meter}.
+\]
+This is far larger than the nuclear radius (about $\SI{7}{\femto\meter}$), which is why Rutherford's alpha particles scattered by the
+Coulomb force alone.
+\end{solution}
