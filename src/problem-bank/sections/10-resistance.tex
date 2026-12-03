@@ -1,0 +1,70 @@
+% =====================================================================
+\section{Resistance, Resistivity and Temperature}\label{pb:resist}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 10. Formulas: $V=IR$; $R=\rho L/A$; $\rho=E/J$; $R=R_0(1+\alpha\Delta T)$.}
+
+\begin{problem}[Ohm's law]\label{pb:10.1}
+What current flows when $\SI{120}{\volt}$ is applied to a $\SI{60}{\ohm}$ resistor? What voltage is needed for $\SI{0.40}{\ampere}$?
+\end{problem}
+\begin{solution}
+$I=V/R=120/60=\SI{2.0}{\ampere}$. For $\SI{0.40}{\ampere}$: $V=IR=(0.40)(60)=\SI{24}{\volt}$.
+\end{solution}
+
+\begin{problem}[Aluminium wire]\label{pb:10.2}
+Find the resistance of $\SI{50}{\meter}$ of aluminium wire of diameter $\SI{1.0}{\milli\meter}$ ($\rho=\SI{2.65e-8}{\ohm\meter}$). What voltage drives $\SI{3.0}{\ampere}$ through it?
+\end{problem}
+\begin{solution}
+$A=\pi(\SI{0.50e-3}{})^2=\SI{7.85e-7}{\meter\squared}$. $R=\rho\dfrac LA=\dfrac{(\SI{2.65e-8}{})(50)}{\SI{7.85e-7}{}}=\SI{1.69}{\ohm}$. $V=IR=(3.0)(1.69)=\SI{5.1}{\volt}$.
+\end{solution}
+
+\begin{problem}[Stretching a wire]\label{pb:10.3}
+A wire has $R=\SI{4.0}{\ohm}$. It is drawn out uniformly to twice its length (volume unchanged). What is its new resistance?
+\end{problem}
+\begin{solution}
+Constant volume: $LA=$ const., so doubling $L$ halves $A$. $R=\rho L/A$ therefore increases by $2\times2=4$: $R'=\SI{16}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Copper or aluminium?]\label{pb:10.4}
+An aluminium wire is to replace a copper wire of the same length and the same resistance. By what factor must its diameter be larger?
+\end{problem}
+\begin{solution}
+Same $L$ and $R$ means $\rho_{\text{Al}}/A_{\text{Al}}=\rho_{\text{Cu}}/A_{\text{Cu}}$, so $A_{\text{Al}}/A_{\text{Cu}}=2.65/1.72=1.54$. Since $A\propto d^2$, $d_{\text{Al}}/d_{\text{Cu}}=\sqrt{1.54}=1.24$ (24\% thicker).
+\end{solution}
+
+\begin{problem}[Colour code]\label{pb:10.5}
+(a) Read: red--red--brown--gold; yellow--violet--orange--silver; brown--black--green. (b) Give the bands (digit, digit, multiplier) of a $\SI{6.8}{\kilo\ohm}$ resistor.
+\end{problem}
+\begin{solution}
+(a) red--red--brown: $22\times10^1=\SI{220}{\ohm}\pm5\%$; yellow--violet--orange: $47\times10^3=\SI{47}{\kilo\ohm}\pm10\%$; brown--black--green: $10\times10^5=\SI{1.0}{\mega\ohm}$ (tolerance $\pm20\%$, no fourth band).
+(b) $6800=68\times10^2$: blue (6), gray (8), red ($10^2$).
+\end{solution}
+
+\begin{problem}[Heating a copper coil]\label{pb:10.6}
+A copper coil has $\SI{25.0}{\ohm}$ at $\SI{20}{\celsius}$. What is its resistance at $\SI{100}{\celsius}$ ($\alpha=0.00393\ ({}^\circ\mathrm{C})^{-1}$)?
+\end{problem}
+\begin{solution}
+$R=R_0(1+\alpha\Delta T)=25.0[1+(0.00393)(80)]=\SI{32.9}{\ohm}$.
+\end{solution}
+
+\begin{problem}[Cold bulb]\label{pb:10.7}
+A $\SI{60}{\watt}$, $\SI{120}{\volt}$ tungsten bulb operates at $\SI{2850}{\celsius}$. (a) Find its operating resistance. (b) Estimate its resistance at $\SI{20}{\celsius}$ ($\alpha=0.0045$). (c) Compare the current at switch-on with the steady current.
+\end{problem}
+\begin{solution}
+(a) $R=V^2/P=(120)^2/60=\SI{240}{\ohm}$.
+(b) $R_0=\dfrac{R}{1+\alpha\Delta T}=\dfrac{240}{1+(0.0045)(2830)}=\dfrac{240}{13.7}=\SI{17.5}{\ohm}$.
+(c) Steady: $I=120/240=\SI{0.50}{\ampere}$; at switch-on $I=120/17.5=\SI{6.9}{\ampere}$, about $14$ times larger, which is why bulbs burn out when switched on.
+\end{solution}
+
+\begin{problem}[Resistance thermometer]\label{pb:10.8}
+A copper coil has $\SI{50.0}{\ohm}$ at $\SI{20}{\celsius}$ and $\SI{58.0}{\ohm}$ when placed in a furnace. Find the temperature of the furnace.
+\end{problem}
+\begin{solution}
+$R/R_0=1+\alpha\Delta T\Rightarrow\Delta T=\dfrac{58/50-1}{0.00393}=\SI{40.7}{\celsius}$, so $T=20+40.7=\SI{60.7}{\celsius}$.
+\end{solution}
+
+\begin{problem}[$\rho=E/J$]\label{pb:10.9}
+An iron wire carries a current density of $\SI{2.0e6}{\ampere\per\meter\squared}$. What electric field is inside the wire? What voltage appears across $\SI{10}{\meter}$ of it?
+\end{problem}
+\begin{solution}
+$E=\rho J=(\SI{9.71e-8}{})(\SI{2.0e6}{})=\SI{0.194}{\volt\per\meter}$; $V=EL=(0.194)(10)=\SI{1.94}{\volt}$.
+\end{solution}
