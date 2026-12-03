@@ -1,0 +1,85 @@
+% =====================================================================
+\section{Electric Potential Energy}\label{pb:pe}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 2. Formulas: $\DPE=-qE_x\Delta x$; $\Delta KE=-\DPE$; $U=\ke q_1q_2/r$.}
+
+\begin{problem}[Proton in a uniform field]\label{pb:2.1}
+A proton is in a uniform field of $\SI{2.0e3}{\newton\per\coulomb}$ pointing in the $+x$ direction. It moves from $x=\SI{0.10}{\meter}$ to $x=\SI{0.25}{\meter}$.
+(a) Find the change in electric potential energy. (b) If it started from rest, what is its speed at $x=\SI{0.25}{\meter}$?
+\end{problem}
+\begin{solution}
+(a) $\Delta x=0.25-0.10=\SI{0.15}{\meter}$:
+$\DPE=-qE_x\Delta x=-(\SI{1.60e-19}{})(\SI{2.0e3}{})(0.15)=\SI{-4.8e-17}{\joule}$.
+
+(b) $\Delta KE=-\DPE=\SI{4.8e-17}{\joule}$, so
+$v=\sqrt{\dfrac{2(\SI{4.8e-17}{})}{\SI{1.67e-27}{}}}=\SI{2.4e5}{\meter\per\second}$.
+\end{solution}
+
+\begin{problem}[Electron released from rest]\label{pb:2.2}
+An electron is released from rest in a uniform field of $\SI{5.0e3}{\newton\per\coulomb}$ directed along $+x$. (a) In which direction does it move? (b) Find the change in potential energy when it has moved $\SI{2.0}{\centi\meter}$. (c) Find its speed then.
+\end{problem}
+\begin{solution}
+(a) The force on a negative charge is opposite to $\vE$, so it moves toward $-x$.
+
+(b) $\Delta x=-\SI{0.020}{\meter}$ and $q=-e$: $\DPE=-qE_x\Delta x=-(-\SI{1.60e-19}{})(\SI{5.0e3}{})(-0.020)=\SI{-1.6e-17}{\joule}$ (it loses potential energy).
+
+(c) $\tfrac12m_ev^2=\SI{1.6e-17}{\joule}\Rightarrow v=\sqrt{\dfrac{2(\SI{1.6e-17}{})}{\SI{9.11e-31}{}}}=\SI{5.9e6}{\meter\per\second}$.
+\end{solution}
+
+\begin{problem}[Work against the field]\label{pb:2.3}
+How much work must an external agent do to move a $+\SI{3.0}{\micro\coulomb}$ charge $\SI{0.40}{\meter}$ \emph{against} a uniform field of $\SI{1500}{\newton\per\coulomb}$, moving it slowly? What is the change in potential energy?
+\end{problem}
+\begin{solution}
+The agent must supply a force $qE$ opposite to the field force: $W_{\text{ext}}=qEd=(\SI{3.0e-6}{})(1500)(0.40)=\SI{1.8e-3}{\joule}$.
+Because the charge moves slowly ($\Delta KE=0$), $\DPE=W_{\text{ext}}=+\SI{1.8e-3}{\joule}$.
+\end{solution}
+
+\begin{problem}[Two charges]\label{pb:2.4}
+A $+\SI{4.0}{\micro\coulomb}$ and a $-\SI{6.0}{\micro\coulomb}$ point charge are $\SI{0.20}{\meter}$ apart. (a) Find the potential energy of the pair.
+(b) How much work is needed to separate them to infinity? (c) Find the potential energy if the separation is tripled.
+\end{problem}
+\begin{solution}
+(a) $U=\ke\dfrac{q_1q_2}{r}=\dfrac{(\kval)(\SI{4.0e-6}{})(-\SI{6.0e-6}{})}{0.20}=\SI{-1.08}{\joule}$.
+
+(b) $W=U_{\infty}-U=0-(-1.08)=\SI{+1.08}{\joule}$.
+
+(c) $U\propto1/r$, so at $r=0.60\ \mathrm{m}$: $U=-1.08/3=\SI{-0.36}{\joule}$.
+\end{solution}
+
+\begin{problem}[Triangle of charges]\label{pb:2.5}
+Charges $+\SI{3.0}{\nano\coulomb}$, $+\SI{3.0}{\nano\coulomb}$ and $-\SI{3.0}{\nano\coulomb}$ are at the corners of an equilateral triangle of side $\SI{10}{\centi\meter}$. Find the potential energy of the system.
+\end{problem}
+\begin{solution}
+Three pairs, each at $\SI{0.10}{\meter}$: the $(+,+)$ pair is positive and the two $(+,-)$ pairs are negative:
+\[
+U=\ke\frac{q^2}{a}\left[(+1)+(-1)+(-1)\right]=-\frac{(\kval)(\SI{3.0e-9}{})^2}{0.10}=\SI{-8.1e-7}{\joule}.
+\]
+\end{solution}
+
+\begin{problem}[Four charges at the corners of a square]\label{pb:2.6}
+Four $+\SI{2.0}{\micro\coulomb}$ charges are brought from infinity to the corners of a square of side $\SI{0.30}{\meter}$. How much work is required?
+\end{problem}
+\begin{solution}
+The work equals the potential energy of the final configuration. There are $4$ side pairs (separation $a$) and $2$ diagonal pairs (separation $a\sqrt2$):
+\[
+U=\ke q^2\left(\frac{4}{a}+\frac{2}{a\sqrt2}\right)=\frac{\ke q^2}{a}(4+\sqrt2)=\frac{(\kval)(\SI{2.0e-6}{})^2}{0.30}(5.414)=\SI{0.65}{\joule}.
+\]
+\end{solution}
+
+\begin{problem}[Head-on proton]\label{pb:2.7}
+A proton is fired from far away at a second proton held fixed, with an initial speed of $\SI{2.0e6}{\meter\per\second}$. How close does it get?
+\end{problem}
+\begin{solution}
+At the closest approach the moving proton stops momentarily; $\tfrac12m_pv^2=\ke e^2/r$:
+\[
+r=\frac{2\ke e^2}{m_pv^2}=\frac{2(\kval)(\SI{1.60e-19}{})^2}{(\SI{1.67e-27}{})(\SI{2.0e6}{})^2}=\SI{6.9e-14}{\meter}.
+\]
+\end{solution}
+
+\begin{problem}[Concept check]\label{pb:2.8}
+(a) A charge moves perpendicular to a uniform field. What is $\DPE$? (b) A $+\SI{1.0}{\micro\coulomb}$ charge and a $-\SI{1.0}{\micro\coulomb}$ charge are released from rest in the same uniform field. Compare their changes in potential energy after moving the same distance.
+\end{problem}
+\begin{solution}
+(a) $\DPE=-qE_x\Delta x=0$ since $\Delta x=0$ along $\vE$: no work is done by a force perpendicular to the motion.
+(b) Both lose the same amount of potential energy, $\abs{\DPE}=\abs q E d$ (equal and opposite forces, equal distances), but they move in opposite directions.
+\end{solution}
