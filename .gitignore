@@ -1,0 +1,31 @@
+# LaTeX build output
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+*.xdv
+
+# Python
+__pycache__/
+*.pyc
+
+# Local working files and tooling
+.work/
+.remember/
+.claude/
+
+# Professor's slides (not redistributed here)
+Final Exam/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
