@@ -1,0 +1,38 @@
+% =====================================================================
+%  PHYSICS 82A -- Lecture Notes & Reviewer No. 1
+%  Electric potential, capacitors, current, resistance and DC circuits
+%  Build: latexmk -pdf -outdir=build lecture-notes.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{1}
+\newcommand{\NotesKind}{Lecture Notes \& Reviewer No.~1}
+\newcommand{\NotesShortTitle}{Potential, Capacitors and Circuits}
+\newcommand{\NotesPdfTitle}{PHYSICS 82A Lecture Notes: Electric Potential, Capacitors and DC Circuits}
+\input{../shared/preamble.tex}
+\graphicspath{{figures/}}
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Electric Potential, Capacitors and DC Circuits}
+  {From Electric Potential Energy to Kirchhoff's Rules}
+  {Physics 82A -- Final Examination}
+  {\textbf{About these notes.} These notes expand the lecture slides
+   \emph{82A Potential} (Lectures 10/15, 10/22, 10/26 and 11/12) into a complete
+   written treatment. Every definition, formula, figure idea, example and quiz item in the slides
+   is reproduced and explained, and each worked example is solved in full.
+   Extra worked examples are added where the slides only state a result, and a very
+   large collection of exam-style problems with complete solutions is given in the
+   companion volume \emph{Problem Bank} (Lecture Notes \& Reviewer No.~2).\par\medskip
+   \textbf{Prerequisites.} Coulomb's law, the electric field and Gauss's law
+   (summarized in Chapter~1). Every numerical answer in these notes has been
+   checked by computer.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-preliminaries}
+
+\end{document}

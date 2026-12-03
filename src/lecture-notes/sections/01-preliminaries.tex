@@ -1,0 +1,284 @@
+% =====================================================================
+\section{Electric Forces in Biology, Conductors and the Earth's Field}\label{ch:prelim}
+% =====================================================================
+\textit{Slides: Lecture 10/15.}
+
+\subsection{Tools from earlier chapters}
+
+Everything in this course rests on three facts about static charges. They are
+used constantly in the chapters that follow, so we restate them with the
+constants we will use.
+
+\begin{keybox}{Review: forces and fields of point charges}
+\begin{itemize}
+\item \textbf{Coulomb's law.} Two point charges $q_1,q_2$ a distance $r$ apart
+  exert equal and opposite forces of magnitude
+  $F=\ke\,\dfrac{\abs{q_1q_2}}{r^2}$, repulsive for like charges and attractive
+  for unlike charges.
+\item \textbf{Electric field.} The field at a point is the force per unit
+  positive test charge, $\vE=\vF/q$, so that $\vF=q\vE$. For a point charge $q$ the field
+  has magnitude $E=\ke\abs{q}/r^2$ and points away from $q$ if $q>0$, toward $q$ if $q<0$.
+\item \textbf{Superposition.} The net force (or field) of several charges is the
+  \emph{vector} sum of the individual forces (or fields).
+\end{itemize}
+\end{keybox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Symbol & Value\\
+\midrule
+Coulomb constant & $\ke=1/(4\pi\eps_0)$ & $\kval$\\
+Permittivity of free space & $\eps_0$ & $\eoval$\\
+Elementary charge & $e$ & $\eC$\\
+Electron mass & $m_e$ & $\SI{9.11e-31}{\kilo\gram}$\\
+Proton mass & $m_p$ & $\SI{1.67e-27}{\kilo\gram}$\\
+Avogadro's number & $N_A$ & $\SI{6.02e23}{\per\mole}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[Prefixes you must know]
+$\SI{1}{\micro\coulomb}=\num{e-6}\,$C, $\SI{1}{\nano\coulomb}=\num{e-9}\,$C,
+$\SI{1}{\pico\farad}=\num{e-12}\,$F, $\SI{1}{\milli\volt}=\num{e-3}\,$V,
+$\SI{1}{\femto\meter}=\num{e-15}\,$m, $\SI{1}{\nano\meter}=\num{e-9}\,$m.
+Almost every wrong numerical answer in this course is a prefix error;
+convert to SI \emph{before} you substitute.
+\end{remark}
+
+\subsection{Electric forces in biology}
+
+The slides open with the molecule of heredity. The DNA double helix is a
+\emph{highly charged molecule}: each phosphate group on its backbone carries a
+negative charge, giving roughly $2e$ of charge per $\SI{0.3}{\nano\meter}$ of
+helix length. The two strands are about $\SI{1}{\nano\meter}$ apart, while the
+atoms within each base are only about $\SI{0.3}{\nano\meter}$ apart. The four
+bases come in two complementary pairs, adenine--thymine and cytosine--guanine,
+which are held together by weak, short-range electric attractions
+(hydrogen bonds).
+
+\begin{definition}[Polar molecule; the water dipole]
+A molecule is \emph{polar} if its charge is distributed unevenly so that one
+end is slightly negative and the other slightly positive. In
+H$_2$O the oxygen atom pulls the shared electrons toward itself and carries a
+partial charge $\delta^-$, while each hydrogen carries $\delta^+$. The molecule
+therefore has a permanent \emph{electric dipole moment}, and water molecules
+align themselves with any electric field.
+\end{definition}
+
+\begin{definition}[Electrostatic screening; Slides]
+\emph{Electrostatic screening} is the process in which water molecules and
+mobile ions rearrange around a charged biomolecule so as to \emph{weaken and
+shorten the range of its electric field}.
+\end{definition}
+
+\textbf{How screening works.} A negatively charged DNA strand attracts the positive
+ions (Na$^+$) in the surrounding salt water and repels the negative ones
+(Cl$^-$). A cloud of \emph{counter-ions} (also called the \emph{ionic
+atmosphere}) gathers around the strand. Seen from far away, the positive cloud
+cancels most of the negative charge of the DNA, so the field dies off much
+faster than the unscreened $E\propto1/r$ of a charged line. The characteristic
+distance over which the field survives is the \emph{Debye length}
+$\lambda_D$ (handwritten on the slide).
+
+\begin{remark}[Size of the Debye length]
+For a monovalent salt (such as NaCl) at room temperature, a standard result is
+$\lambda_D\approx\dfrac{\SI{0.304}{\nano\meter}}{\sqrt{I}}$, where $I$ is the ionic
+strength in mol/L. At physiological salt concentration, $I\approx\SI{0.15}{\mol\per\liter}$
+and $\lambda_D\approx\SI{0.8}{\nano\meter}$, comparable to the spacing between
+the two DNA strands. This formula is supplementary; the slides only ask you to
+know the \emph{idea} of $\lambda_D$.
+\end{remark}
+
+\begin{keybox}{Key biological roles of electrostatic screening (Slides)}
+\begin{itemize}
+\item keeps interactions \textbf{local and specific};
+\item enables specific \textbf{molecular recognition};
+\item makes DNA and RNA \textbf{compaction} possible (the negative strands would
+  otherwise repel each other too strongly to pack into a cell nucleus);
+\item makes \textbf{binding tunable} (changing the salt concentration changes
+  $\lambda_D$ and hence the strength of the binding);
+\item shapes \textbf{membrane and ion-channel} behaviour.
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Field of an unscreened DNA strand]\label{ex:dna}
+Model a DNA strand as a long straight line of charge with linear charge density
+$\lambda=2e/(\SI{0.3}{\nano\meter})$. Find $\lambda$ and the field at a distance
+$\SI{1}{\nano\meter}$ from the strand (a) in vacuum and (b) in water, whose
+dielectric constant is $\kappa=80$ (see Chapter~\ref{ch:caps}).
+\end{example}
+\begin{solution}
+\step{1}{Linear charge density.}
+\[
+\lambda=\frac{2(\SI{1.60e-19}{\coulomb})}{\SI{0.3e-9}{\meter}}
+=\SI{1.07e-9}{\coulomb\per\meter}.
+\]
+\step{2}{Field of an infinite line.} By Gauss's law the field of a long line of
+charge is $E=2\ke\lambda/r$. In vacuum,
+\[
+E=\frac{2(\kval)(\SI{1.07e-9}{\coulomb\per\meter})}{\SI{1e-9}{\meter}}
+\approx\SI{1.9e10}{\volt\per\meter}.
+\]
+\step{3}{Effect of the water.} A dielectric of constant $\kappa$ reduces a field
+by the factor $\kappa$ (Chapter~\ref{ch:caps}), so in water
+$E\approx(\SI{1.9e10}{})/80\approx\SI{2.4e8}{\volt\per\meter}$. This is still
+enormous, which is why mobile ions (screening) are needed to reduce the field
+at the surface of DNA even further.
+\finalans{$\lambda\approx\SI{1.07e-9}{\coulomb\per\meter}$;
+$E\approx\SI{1.9e10}{\volt\per\meter}$ in vacuum and
+$\approx\SI{2.4e8}{\volt\per\meter}$ in water.}
+\end{solution}
+
+\subsection{Conductors in electrostatic equilibrium}
+
+\begin{definition}[Conductor; electrostatic equilibrium]
+A \emph{conductor} contains charges (usually electrons) that are free to move
+through the material. A conductor is in \emph{electrostatic equilibrium} when
+there is no net motion of charge inside it.
+\end{definition}
+
+\begin{keybox}{Properties of a conductor in electrostatic equilibrium (Slides)}
+\begin{enumerate}
+\item The electric field is \textbf{zero inside} a conductor.
+\item Just outside a conductor, the electric field lines are \textbf{perpendicular
+  to its surface}, ending or beginning on charges on the surface.
+\item Any \textbf{excess charge} resides entirely on the surface or surfaces of
+  the conductor.
+\end{enumerate}
+\end{keybox}
+
+\textbf{Why these are true.}
+
+\begin{itemize}
+\item \emph{(1) $\vE=\vzero$ inside.} Suppose a field were present inside. The free charges would feel
+  the force $\vF=q\vE$ and would move, which contradicts equilibrium. When a conductor
+  is placed in an external field, free charges move to the surface (this is
+  \emph{polarization}; the slide labels it ``POLARIZATION'') and build up an
+  \emph{induced} field exactly opposite to the external field. Inside, the two cancel.
+\item \emph{(2) Field lines perpendicular to the surface.} Decompose the field at the
+  surface into a component $\vE_\perp$ perpendicular to the surface and a component
+  $\vE_\parallel$ along it (Figure~\ref{fig:cond-perp}). If $E_\parallel\neq0$ a surface charge $q$ would feel a force
+  $F_\parallel=qE_\parallel$ and slide along the surface, again contradicting equilibrium.
+  Hence $E_\parallel=0$ and $\vE=\vE_\perp$.
+\item \emph{(3) Excess charge on the surface.} Draw a Gaussian surface just below the
+  surface of the conductor. $\vE=\vzero$ on it, so the enclosed charge is zero
+  by Gauss's law. All excess charge must therefore lie on the outside surface (and
+  on the inner surface of any cavity if there is a charge inside the cavity).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % left: bad (non-equilibrium)
+  \begin{scope}
+    \draw[thick] (-2,0) to[bend left=18] (2,0);
+    \fill[orange!70!black] (0,0.12) circle (3pt) node[below=3pt,font=\small] {$q$};
+    \draw[->,thick,blue!70!black] (0,0.12) -- (0.9,1.5) node[right,font=\small] {$\vE$};
+    \draw[dashed,blue!70!black] (0,0.12) -- (0,1.5) node[above,font=\small] {$\vE_\perp$};
+    \draw[->,thick,red!70!black] (0,0.12) -- (0.9,0.12) node[right,font=\small] {$\vE_\parallel$};
+    \node[font=\small] at (0,-1.2) {(a) $\vE_\parallel\neq0$: charge slides};
+  \end{scope}
+  % right: equilibrium
+  \begin{scope}[xshift=6cm]
+    \draw[thick] (-2,0) to[bend left=18] (2,0);
+    \fill[orange!70!black] (0,0.12) circle (3pt) node[below=3pt,font=\small] {$q$};
+    \draw[->,thick,blue!70!black] (0,0.12) -- (0,1.5) node[above,font=\small] {$\vE=\vE_\perp$};
+    \node[font=\small] at (0,-1.2) {(b) equilibrium: $\vE\perp$ surface};
+  \end{scope}
+\end{tikzpicture}
+\caption{Field at the surface of a conductor: any tangential component would
+move the surface charge, so in equilibrium the field is perpendicular to the surface.}
+\label{fig:cond-perp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \foreach \y in {-1.5,-1,-0.5,0,0.5,1,1.5}{
+    \draw[->,blue!70!black] (-3.2,\y) to[out=0,in=180] (-0.9,{\y*0.6}) ;
+    \draw[->,blue!70!black] (0.9,{\y*0.6}) to[out=0,in=180] (3.2,\y);
+  }
+  \shade[ball color=yellow!70!orange] (0,0) circle (0.9);
+  \node[font=\small] at (-0.45,0.05) {$-$};
+  \node[font=\small] at (-0.4,0.5) {$-$};
+  \node[font=\small] at (-0.4,-0.45) {$-$};
+  \node[font=\small] at (0.45,0.05) {$+$};
+  \node[font=\small] at (0.4,0.5) {$+$};
+  \node[font=\small] at (0.4,-0.45) {$+$};
+  \node[font=\small] at (0,-1.5) {$\vE_{\text{inside}}=\vzero$};
+  \node[blue!70!black,font=\small] at (-3.7,0) {$\vE$};
+\end{tikzpicture}
+\caption{A spherical conductor in an originally uniform field. Charges separate
+(polarization), the field lines end perpendicularly on the surface, and the field
+inside is zero.}
+\end{figure}
+
+\begin{example}[Field just outside a charged conductor]\label{ex:sigma}
+A conductor carries surface charge density $\sigma$ (C/m$^2$). Show that
+the field just outside is $E=\sigma/\eps_0$.
+\end{example}
+\begin{solution}
+Take a small flat cylinder (a ``pillbox'') of end area $\Delta A$ straddling the
+surface, half inside and half outside. Inside, $\vE=\vzero$, so there is no flux through the inner
+end. Because $\vE$ is perpendicular to the surface just outside, there is no flux through the
+curved wall and the flux through the outer end is $E\,\Delta A$. Gauss's law gives
+\[
+E\,\Delta A=\frac{\sigma\,\Delta A}{\eps_0}\quad\Longrightarrow\quad E=\frac{\sigma}{\eps_0}.
+\]
+(The field of a conductor is \emph{twice} the field $\sigma/2\eps_0$ of an isolated
+sheet of charge because the charges on the rest of the conductor also contribute.)
+\end{solution}
+
+\begin{remark}[Applications]
+\emph{Shielding:} the field inside a hollow conductor (a Faraday cage) is zero,
+so a car or aircraft protects its passengers from lightning, and a metal box
+protects sensitive instruments. \emph{Grounding:} connecting a conductor to the
+Earth lets charge flow until the conductor is at the same potential as the Earth
+(Chapter~\ref{ch:equi}).
+\end{remark}
+
+\subsection{The Earth's electric field}
+
+The Earth is surrounded by a \emph{global electric circuit}. Thunderstorms and
+electrified clouds act as generators; they charge the ionosphere positively and
+the ground negatively. In fair-weather regions a weak current flows back from the
+ionosphere to the ground through the slightly conducting atmosphere. The ions in
+the lower atmosphere are produced largely by \emph{galactic cosmic rays}, and the
+upper atmosphere is coupled to the solar wind and the magnetosphere
+(Slides, figure ``Global Electric Circuit'').
+
+\begin{keybox}{Numbers worth remembering}
+\begin{itemize}
+\item In fair weather the Earth's surface carries a net \textbf{negative} charge
+  and the field near the ground points \textbf{downward}, with magnitude about
+  $\SI{100}{}$--$\SI{150}{\volt\per\meter}$.
+\item Air \emph{breaks down} (sparks) at a field of about
+  $\SI{3e6}{\volt\per\meter}$, the dielectric strength of air
+  (Chapter~\ref{ch:caps}). Inside thunderclouds the field must approach this
+  value before lightning discharges.
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Charge of the Earth]\label{ex:earthcharge}
+Take the Earth to be a conducting sphere of radius $R_E=\SI{6.37e6}{\meter}$ with
+a fair-weather field of magnitude $\SI{150}{\volt\per\meter}$ pointing
+down at its surface. Find (a) the surface charge density and (b) the total
+charge of the Earth.
+\end{example}
+\begin{solution}
+\step{1}{Use the field of a conductor.} From Example~\ref{ex:sigma},
+$E=\abs{\sigma}/\eps_0$, so
+$\abs\sigma=\eps_0E=(\eoval)(\SI{150}{\volt\per\meter})=\SI{1.33e-9}{\coulomb\per\meter\squared}$.
+The field points \emph{into} the ground, so the charge is negative:
+$\sigma=-\SI{1.33e-9}{\coulomb\per\meter\squared}$.
+
+\step{2}{Total charge.} The area of the sphere is
+$A=4\pi R_E^2=4\pi(\SI{6.37e6}{\meter})^2=\SI{5.10e14}{\meter\squared}$, so
+\[
+Q=\sigma A=(-\SI{1.33e-9}{})(\SI{5.10e14}{})\approx-\SI{6.8e5}{\coulomb}.
+\]
+\finalans{$\sigma\approx-\SI{1.33e-9}{\coulomb\per\meter\squared}$, $Q\approx-\SI{6.8e5}{\coulomb}$
+(about $-\SI{680}{\kilo\coulomb}$).}
+\end{solution}
