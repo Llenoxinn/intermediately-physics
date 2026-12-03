@@ -1,0 +1,73 @@
+% =====================================================================
+\section{Capacitors and Dielectrics}\label{pb:caps}
+% =====================================================================
+\textit{Review: Lecture Notes No.~1, Chapter 7. Formulas: $C=Q/\DV$; $C=\eps_0A/d$; $C=\kappa\eps_0A/d$; $V_{\max}=E_{\max}d$.}
+
+\begin{problem}[Parallel-plate capacitor]\label{pb:7.1}
+A capacitor has rectangular plates $\SI{0.20}{\meter}\times\SI{0.30}{\meter}$ separated by $\SI{2.0}{\milli\meter}$ of air. Find (a) its capacitance and (b) the charge when it is connected to $\SI{500}{\volt}$.
+\end{problem}
+\begin{solution}
+(a) $A=0.060\ \mathrm{m^2}$: $C=\eps_0\dfrac Ad=(\SI{8.85e-12}{})\dfrac{0.060}{\SI{2.0e-3}{}}=\SI{2.66e-10}{\farad}=\SI{266}{\pico\farad}$.
+(b) $Q=C\DV=(\SI{2.655e-10}{})(500)=\SI{1.33e-7}{\coulomb}$.
+\end{solution}
+
+\begin{problem}[Plate gap needed]\label{pb:7.2}
+Plates of area $\SI{0.10}{\meter\squared}$ are to form a $\SI{100}{\pico\farad}$ air capacitor. What must the separation be?
+\end{problem}
+\begin{solution}
+$d=\dfrac{\eps_0A}{C}=\dfrac{(\SI{8.85e-12}{})(0.10)}{\SI{1.0e-10}{}}=\SI{8.85e-3}{\meter}\approx\SI{8.9}{\milli\meter}$.
+\end{solution}
+
+\begin{problem}[Maximum charge with air]\label{pb:7.3}
+For the capacitor of Problem~7.1, find the largest voltage and charge before the air breaks down ($E_{\max}=\SI{3e6}{\volt\per\meter}$).
+\end{problem}
+\begin{solution}
+$V_{\max}=E_{\max}d=(\SI{3e6}{})(\SI{2.0e-3}{})=\SI{6.0e3}{\volt}$; $Q_{\max}=CV_{\max}=(\SI{2.655e-10}{})(6000)=\SI{1.6e-6}{\coulomb}$.
+\end{solution}
+
+\begin{problem}[Same capacitor with paper]\label{pb:7.4}
+The gap of Problem~7.1 is filled with paper ($\kappa=3.7$, dielectric strength $\SI{16e6}{\volt\per\meter}$). Find the new capacitance, the largest voltage and the largest charge.
+\end{problem}
+\begin{solution}
+$C=\kappa C_0=3.7(\SI{2.655e-10}{})=\SI{9.8e-10}{\farad}$; $V_{\max}=(\SI{16e6}{})(\SI{2.0e-3}{})=\SI{3.2e4}{\volt}$; $Q_{\max}=CV_{\max}=(\SI{9.82e-10}{})(32000)=\SI{3.1e-5}{\coulomb}$ ($\approx20$ times the air value).
+\end{solution}
+
+\begin{problem}[Pyrex capacitor]\label{pb:7.5}
+A capacitor has plates of area $\SI{0.50}{\meter\squared}$ separated by $\SI{1.0}{\milli\meter}$ of Pyrex glass ($\kappa=5.6$, strength $\SI{14e6}{\volt\per\meter}$). Find $C$, the maximum voltage and the maximum stored energy.
+\end{problem}
+\begin{solution}
+$C=\kappa\eps_0\dfrac Ad=5.6(\SI{8.85e-12}{})\dfrac{0.50}{\SI{1.0e-3}{}}=\SI{2.48e-8}{\farad}=\SI{24.8}{\nano\farad}$.
+$V_{\max}=(\SI{14e6}{})(\SI{1.0e-3}{})=\SI{1.4e4}{\volt}$. $U_{\max}=\tfrac12CV_{\max}^2=\tfrac12(\SI{2.478e-8}{})(1.4\times10^4)^2=\SI{2.4}{\joule}$.
+\end{solution}
+
+\begin{problem}[Inserting a dielectric]\label{pb:7.6}
+A $\SI{5.0}{\micro\farad}$ air capacitor is charged by a $\SI{9.0}{\volt}$ battery. A dielectric with $\kappa=2.5$ is then inserted to fill the gap. Find the charge, voltage and energy (a) if the battery stays connected, (b) if the battery is removed first.
+\end{problem}
+\begin{solution}
+Initially $Q_0=(\SI{5.0e-6}{})(9.0)=\SI{45}{\micro\coulomb}$ and $U_0=\tfrac12C_0V_0^2=\SI{2.0e-4}{\joule}$. New capacitance: $C=\SI{12.5}{\micro\farad}$.
+
+(a) $V=\SI{9.0}{\volt}$ (fixed), $Q=CV=\SI{113}{\micro\coulomb}$, $U=\tfrac12CV^2=\SI{5.1e-4}{\joule}$ (increased; the battery supplied the difference).
+
+(b) $Q=\SI{45}{\micro\coulomb}$ (fixed), $V=Q/C=\SI{3.6}{\volt}$, $U=Q^2/2C=U_0/\kappa=\SI{8.1e-5}{\joule}$ (decreased; the dielectric is pulled in by the field).
+\end{solution}
+
+\begin{problem}[A big capacitor]\label{pb:7.7}
+A $\SI{470}{\micro\farad}$ capacitor is charged to $\SI{25}{\volt}$. Find the charge and the energy stored.
+\end{problem}
+\begin{solution}
+$Q=C\DV=(\SI{470e-6}{})(25)=\SI{1.2e-2}{\coulomb}$; $U=\tfrac12C(\DV)^2=\tfrac12(\SI{470e-6}{})(25)^2=\SI{0.147}{\joule}$.
+\end{solution}
+
+\begin{problem}[Finding the dielectric constant]\label{pb:7.8}
+An air-filled capacitor has $C=\SI{120}{\pico\farad}$. When the space between the plates is filled with an unknown material its capacitance becomes $\SI{420}{\pico\farad}$. What is $\kappa$? Which material in the slide's table is the closest match?
+\end{problem}
+\begin{solution}
+$\kappa=C/C_0=420/120=3.5$. The closest entries in the table are nylon ($3.4$), paper ($3.7$) and fused quartz ($3.78$); nylon is the nearest (difference $0.1$).
+\end{solution}
+
+\begin{problem}[Scaling]\label{pb:7.9}
+A parallel-plate capacitor has $C_0$. What is the new capacitance if (a) the plate area is doubled, (b) the separation is halved, (c) both are done, (d) the plates are pulled apart to $3d$ and a $\kappa=6$ dielectric fills the gap?
+\end{problem}
+\begin{solution}
+Use $C=\kappa\eps_0A/d$. (a) $2C_0$. (b) $2C_0$. (c) $4C_0$. (d) $C=6\,\eps_0A/(3d)=2C_0$.
+\end{solution}
