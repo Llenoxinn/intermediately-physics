@@ -1,0 +1,162 @@
+% =====================================================================
+\section{Kirchhoff's Rules}\label{ch:kirchhoff}
+% =====================================================================
+\textit{Slides: Lecture 11/12 (Kirchhoff's rules I and II, sign convention, reducing the number of unknown currents, a single-loop circuit, the two-loop circuit).}
+
+Series--parallel reduction (Chapter~\ref{ch:resser}) fails for circuits with several sources in different branches, or with bridges that can be neither
+series nor parallel. Kirchhoff's two rules handle \emph{every} DC circuit.
+
+\subsection{Junctions and loops}
+
+\begin{definition}[Junction and loop; Slides]
+A \emph{junction} is a point where \textbf{three or more} conductors meet. A \emph{loop} is \textbf{any closed conducting path}.
+\end{definition}
+
+A point where only two wires meet (a point on a wire between two components) is \emph{not} a junction. In the slide's figures, points $a$ and $b$ are junctions, whereas $c$ and $d$ are not.
+A circuit with several branches contains many loops (the slide labels Loop~1, Loop~2, Loop~3 in one example and loops (1)--(4) in a bridge circuit), but only a few of them are \emph{independent}.
+
+\subsection{The two rules}
+
+\begin{keybox}{Kirchhoff's rules (Slides)}
+\begin{itemize}
+\item \textbf{Junction rule.} The algebraic sum of the currents \emph{into} any junction is zero:
+  \[\boxed{\sum I=0}\qquad(\text{equivalently: current in}=\text{current out}).\]
+\item \textbf{Loop rule.} The algebraic sum of the potential differences in any loop, including those associated with EMFs and those of resistive elements, must equal zero:
+  \[\boxed{\sum V=0}.\]
+\end{itemize}
+\end{keybox}
+
+\textbf{Why they hold.} The junction rule is conservation of charge: charge cannot pile up at a junction in a steady state. The slide's water-pipe analogy: the flow rate of water leaving
+the pipe equals the flow rate entering it (in the figure, $I_1$ and $I_2$ enter and $I_1+I_2$ leaves). The loop rule is conservation of energy: the potential energy of a charge that returns to its starting point must be unchanged,
+so the net change in potential around any closed path is zero (the potential rises and drops of Chapter~\ref{ch:emf} cancel).
+
+\subsection{Sign conventions for the loop rule}
+
+Pick a direction of travel around the loop and add up the potential changes, with these signs (Slides):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{3.3cm}p{5.2cm}p{5.0cm}@{}}
+\toprule
+ & \textbf{Travel direction} & \textbf{Sign}\\
+\midrule
+EMF $\emf$ & from $-$ to $+$ terminal & $+\emf$ (potential rise)\\
+EMF $\emf$ & from $+$ to $-$ terminal & $-\emf$\\
+Resistor $R$ & \emph{opposite} to the current direction & $+IR$ (going up the potential)\\
+Resistor $R$ & \emph{in} the current direction & $-IR$ (current runs downhill)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{strategy}{Strategy: Kirchhoff's rules}
+\begin{enumerate}
+\item Draw the circuit and \textbf{label every branch current} with an assumed direction. A wrong guess does no harm: the answer will simply come out \emph{negative}.
+\item \textbf{Reduce the number of unknowns} with the junction rule. In the slide's example, three unknown currents $I_1,I_2,I_3$ become two because at junction $a$ the middle current must be $I_1+I_2$.
+\item Choose as many \emph{independent} loops as there are remaining unknowns (a new loop must contain a branch that has not been used before). Pick a travel direction in each.
+\item Write $\sum V=0$ for each loop with the sign convention above.
+\item Solve the simultaneous equations. A negative current means the actual direction is opposite to the assumed one.
+\item \textbf{Check}: use a loop you did not use, or verify that the power produced by the sources equals the power dissipated.
+\end{enumerate}
+\end{strategy}
+
+\subsection{A single-loop circuit (Slides)}
+
+\begin{example}[Single loop with two batteries]\label{ex:singleloop}
+A loop contains, going around: a $\SI{12}{\volt}$ battery with internal resistance $\SI{2}{\ohm}$ (top), a $\SI{7}{\ohm}$ resistor (right), a $\SI{4}{\volt}$ battery with internal resistance $\SI{4}{\ohm}$ (bottom) and a $\SI{3}{\ohm}$ resistor (left). Both batteries have their $+$ terminal on the right.
+(a) Find the current. (b) Find the potential difference $V_{ab}$, where $a$ is the lower left corner and $b$ the upper right corner. (c) Find the power delivered or absorbed by each battery.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$3\,\Omega$] (0,3);
+  \draw (0,3) to[R=$2\,\Omega$] (1.8,3) to[battery1,l=\SI{12}{\volt}] (3.6,3) -- (5,3);
+  \draw (5,3) to[R=$7\,\Omega$] (5,0);
+  \draw (0,0) to[R=$4\,\Omega$] (1.8,0) to[battery1,l_=\SI{4}{\volt}] (3.6,0) -- (5,0);
+  \node[left] at (0,0) {$a$};
+  \node[right] at (5,3) {$b$};
+\end{circuitikz}
+\caption{Circuit of Example~\ref{ex:singleloop} (as on the slide, the $+$ terminal is the longer plate). We assume a counterclockwise current $I$.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Assume a direction.} Take $I$ counterclockwise (the slide's choice) and travel counterclockwise starting at $a$.
+
+\step{2}{Loop rule.} Along the bottom we pass the $\SI{4}{\ohm}$ resistor in the direction of $I$ ($-4I$) and the $\SI{4}{\volt}$ battery from $-$ to $+$ ($+4$); up the right side the $\SI{7}{\ohm}$ resistor ($-7I$); along the top, going right to left, the $\SI{12}{\volt}$ battery from $+$ to $-$ ($-12$) and the $\SI{2}{\ohm}$ resistor ($-2I$); down the left side the $\SI{3}{\ohm}$ resistor ($-3I$):
+\[
+-4I+4-7I-12-2I-3I=0\ \Longrightarrow\ -8-16I=0\ \Longrightarrow\ I=\SI{-0.50}{\ampere}.
+\]
+The negative sign means that the actual current is $\SI{0.50}{\ampere}$ \textbf{clockwise}, as expected since the $\SI{12}{\volt}$ battery is the stronger one.
+
+\step{3}{Terminal voltage $V_{ab}$.} Go from $a$ to $b$ along the left and top branches, with the actual current ($\SI{0.50}{\ampere}$ clockwise, upward on the left, rightward on the top):
+\[
+V_b-V_a=-(0.50)(3)-(0.50)(2)+12=\SI{9.5}{\volt},\qquad\text{so}\quad V_{ab}=V_a-V_b=\SI{-9.5}{\volt}.
+\]
+\emph{Check via the other route} ($a\to$ bottom $\to$ right side $\to b$). The actual clockwise current runs \emph{against} our direction of travel through every resistor on this route (so each counts $+IR$), and we cross the $\SI{4}{\volt}$ battery from $-$ to $+$:
+$V_b-V_a=(0.50)(4)+4+(0.50)(7)=2+4+3.5=\SI{9.5}{\volt}$ \checkmark.
+
+\step{4}{Power.} The $\SI{12}{\volt}$ battery drives current out of its $+$ terminal: it \emph{delivers} $\emf I=(12)(0.50)=\SI{6.0}{\watt}$. The $\SI{4}{\volt}$ battery has current entering its $+$ terminal: it is being \emph{charged} and \emph{absorbs} $(4)(0.50)=\SI{2.0}{\watt}$. The resistors (including the internal resistances) dissipate $I^2R_{\text{tot}}=(0.50)^2(16)=\SI{4.0}{\watt}$, and $6.0-2.0=4.0$ \checkmark.
+\end{solution}
+
+\subsection{A two-loop circuit (Slides)}
+
+\begin{example}[Two batteries and an ammeter]\label{ex:twoloop}
+In the circuit shown, the ammeter in series with the $\SI{2.0}{\ohm}$ resistor reads $\SI{3.0}{\ampere}$. Find $I_1$, $I_2$ and the EMF $\emf$ of the right-hand battery.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l_=\SI{9}{\volt}] (0,3) -- (0.5,3) to[R=$3.0\,\Omega$,i=$I_1$] (2.5,3) -- (3,3);
+  \draw (3,3) to[R=$2.0\,\Omega$,*-] (3,1.7) to[ammeter,l=\SI{3.0}{\ampere}] (3,0.5) -- (3,0);
+  \draw (3,3) -- (3.5,3) to[R=$4.5\,\Omega$,i_<=$I_2$] (5.5,3) -- (6,3) to[battery1,l=$\emf$,invert] (6,0);
+  \draw (0,0) -- (6,0);
+  \fill (3,0) circle (1.5pt);
+\end{circuitikz}
+\caption{Circuit of Example~\ref{ex:twoloop}.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Junction rule.} At the top junction, $I_1$ and $I_2$ flow in and $\SI{3.0}{\ampere}$ flows out through the $\SI{2.0}{\ohm}$ resistor and the ammeter:
+$I_1+I_2=\SI{3.0}{\ampere}$.
+
+\step{2}{Left loop} (the $\SI{9}{\volt}$ battery, the $\SI{3.0}{\ohm}$ resistor and the $\SI{2.0}{\ohm}$ resistor). Travelling around it from the $-$ terminal, through the battery ($+9$), along $I_1$ in its direction ($-3.0I_1$) and down through the $\SI{2.0}{\ohm}$ in the current direction ($-2.0\times3.0$):
+\[
+9-3.0I_1-(2.0)(3.0)=0\ \Longrightarrow\ I_1=\SI{1.0}{\ampere}.
+\]
+\step{3}{The other current.} $I_2=3.0-I_1=\SI{2.0}{\ampere}$.
+
+\step{4}{Right loop.} From the $-$ terminal of $\emf$: $+\emf$, then leftward through the $\SI{4.5}{\ohm}$ in the direction of $I_2$ ($-4.5I_2$) and down through the $\SI{2.0}{\ohm}$ ($-6.0$):
+\[
+\emf-4.5I_2-6.0=0\ \Longrightarrow\ \emf=(4.5)(2.0)+6.0=\SI{15}{\volt}.
+\]
+\step{5}{Check with the outer loop} (both batteries, the $\SI{3.0}{\ohm}$ and the $\SI{4.5}{\ohm}$): $9-3.0(1.0)+4.5(2.0)-15=9-3+9-15=0$ \checkmark.
+
+\finalans{$I_1=\SI{1.0}{\ampere}$, $I_2=\SI{2.0}{\ampere}$, $\emf=\SI{15}{\volt}$.}
+\end{solution}
+
+\subsection{More examples}
+
+\begin{example}[A three-branch circuit]\label{ex:three-branch}
+Two batteries ($\emf_1=\SI{12}{\volt}$ with $R_1=\SI{2}{\ohm}$ and $\emf_2=\SI{6}{\volt}$ with $R_2=\SI{3}{\ohm}$, both $+$ terminals up) and a $\SI{6}{\ohm}$ resistor $R_3$ are connected in parallel (three vertical branches joined at top and bottom). Find the current in every branch.
+\end{example}
+\begin{solution}
+\step{1}{Unknowns.} Let $I_1$ and $I_2$ be the currents upward through the left and right batteries, and use the junction rule: $I_3=I_1+I_2$ flows downward through $R_3$.
+
+\step{2}{Loop equations} (each loop through $R_3$, travelling up through the battery and down through $R_3$):
+\begin{align*}
+12-2I_1-6(I_1+I_2)&=0\ \Rightarrow\ 8I_1+6I_2=12,\\
+\phantom{1}6-3I_2-6(I_1+I_2)&=0\ \Rightarrow\ 6I_1+9I_2=6.
+\end{align*}
+\step{3}{Solve.} From the first, $I_1=\dfrac{12-6I_2}{8}$. Substituting: $\dfrac{6(12-6I_2)}{8}+9I_2=6\Rightarrow9-4.5I_2+9I_2=6\Rightarrow I_2=-\tfrac23\,\mathrm{A}=\SI{-0.667}{\ampere}$. Then $I_1=\SI{2.00}{\ampere}$ and $I_3=\SI{1.33}{\ampere}$.
+
+\step{4}{Interpretation and check.} $I_2<0$: the $\SI{6}{\volt}$ battery is \emph{being charged}. Power check: sources $\emf_1I_1=24\ \mathrm{W}$ delivered, $\emf_2\abs{I_2}=4\ \mathrm{W}$ absorbed, so $20\ \mathrm{W}$ net; dissipated: $I_1^2R_1+I_2^2R_2+I_3^2R_3=8+1.33+10.67=20\ \mathrm{W}$ \checkmark.
+\end{solution}
+
+\begin{example}[Balanced bridge (Wheatstone)]\label{ex:bridge}
+Two series branches are connected across a source: $R_1$ in series with $R_2$ (midpoint $B$), and $R_3$ in series with $R_4$ (midpoint $D$). A galvanometer connects $B$ and $D$. Show that no current flows through it when $R_1/R_2=R_3/R_4$ and find $R_4$ if $R_1=\SI{100}{\ohm}$, $R_2=\SI{200}{\ohm}$, $R_3=\SI{150}{\ohm}$.
+\end{example}
+\begin{solution}
+With no galvanometer current, the potentials of the midpoints (measured from the negative side) are $V_B=\emf\dfrac{R_2}{R_1+R_2}$ and $V_D=\emf\dfrac{R_4}{R_3+R_4}$. They are equal if $R_2(R_3+R_4)=R_4(R_1+R_2)$, i.e.\ $R_2R_3=R_1R_4$, i.e.\ $\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}$.
+Then $R_4=\dfrac{R_2R_3}{R_1}=\dfrac{(200)(150)}{100}=\SI{300}{\ohm}$.
+\end{solution}
