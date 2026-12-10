@@ -1,0 +1,41 @@
+% =====================================================================
+%  PHYSICS 82.1 -- Moving Exam Reviewer
+%  Answers to every review problem in "82.1 Moving exam guidelines.pdf"
+%  plus two extra 20-station practice rounds.
+%  Build: latexmk -pdf -outdir=build moving-exam.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{4}
+\newcommand{\NotesKind}{82.1 Moving Exam Reviewer}
+\newcommand{\NotesShortTitle}{Lab 82.1 Moving Exam}
+\newcommand{\NotesPdfTitle}{PHYSICS 82.1 Moving Exam Reviewer -- Answers and Station Practice}
+\input{../../src/shared/preamble.tex}
+
+\DeclareSIUnit\calorie{cal}
+
+% short answer block that follows each question
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{Answer.}\ #1\par}
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Moving Exam Reviewer}
+  {Answers to Every Review Problem \& Two Extra Station Rounds}
+  {Physics 82.1 -- Laboratory Moving Exam}
+  {\textbf{How the exam works.} There are 20 stations covering all lab activities from the beginning of class, one short question set per station, and \textbf{2--3 minutes} per station. When the bell rings, move to the next station. Only calculators and pens are allowed. Write your name on the answer sheet: no name means no score.\par\medskip
+   \textbf{How to use this reviewer.} Every question is copied first and its answer follows right after it. Cover the answer, give yourself about two minutes, then check. Chapter~1 is the formula sheet, Chapter~2 answers the review problems of the guidelines, and Chapters~3 and~4 are two extra 20-station practice rounds that follow the same experiments.\par\medskip
+   \textbf{Constants (as in the guidelines).} $k=\SI{9.0e9}{\newton\meter\squared\per\coulomb\squared}$;\quad
+   $J=\SI{4.186}{\joule\per\calorie}$;\quad $c_{\text{water}}=\SI{1.00}{\calorie\per\gram\per\degreeCelsius}$.\par\medskip
+   Every numerical answer has been checked by \texttt{verify\_all.py}.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/00-formula-sheet}
+\input{sections/01-review-problems}
+\input{sections/02-station-round-a}
+\input{sections/03-station-round-b}
+
+\end{document}
