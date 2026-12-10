@@ -1,0 +1,65 @@
+% =====================================================================
+\section{Experiments and Formula Sheet}\label{me:formulas}
+% =====================================================================
+\textit{The eight lab experiments covered by the moving exam, with what to know and the key formulas, as given in the 82.1 guidelines.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\small
+\begin{longtable}{@{}p{2.6cm}p{6.1cm}p{5.6cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{What to know} & \textbf{Key formulas}\\
+\midrule
+\endhead
+1. Thermal expansion &
+Expansion depends on the temperature change, not the heat input. The slope of $\Delta L$ vs $\Delta T$ equals $\alpha L_0$. Identify a metal by comparing $\alpha$ with accepted values. &
+$\Delta L=\alpha L_0\Delta T$, so $\alpha=\dfrac{\Delta L}{L_0\Delta T}$ in $/^\circ$C.\newline
+Area $\beta=2\alpha$; volume $\gamma=3\alpha$.\\
+2. Calorimetry &
+Mixing two samples: the colder one gains heat and the hotter one loses the same amount. Equal masses of water end at the average temperature. &
+$Q=mc\Delta T$.\newline Heat lost $=$ heat gained. Include the calorimeter cup if its heat capacity is not negligible.\\
+3. Electric field &
+Equipotentials around a point charge are concentric circles (spheres in 3D), perpendicular to the field lines. $V$ falls as $1/r$ and $E$ as $1/r^2$. Field lines start on $+$, end on $-$, and never cross. &
+$V=\dfrac{kq}{r}$,\quad $E=\dfrac{kq}{r^2}$.\\
+4. Heating effect &
+Electrical energy $E=VIt$ turns into heat $Q=mc\Delta T$, with $E=JQ$. At constant power, $\Delta T$ is proportional to time. &
+$P=VI=I^2R$,\quad $E=VIt$,\newline $Q=mc\Delta T$,\quad $E=JQ$.\\
+5. Series and parallel &
+Series: same current, voltages add. Parallel: same voltage, currents add. Reduce in steps: parallel pair first, then add the series part. &
+Series: $R_{\text{eq}}=\sum R$.\newline Parallel: $\dfrac{1}{R_{\text{eq}}}=\sum\dfrac1R$.\\
+6. Multimeters and resistors &
+Read four bands as digit, digit, multiplier, tolerance. A reading inside the tolerance range is correct. Ohm setting for resistance, DC volts across a component, amps in series. &
+Ammeter in series; voltmeter in parallel. Continuity beeps when the path is closed.\\
+7. Ohm's law &
+Constant $V$: $I\propto1/R$. Constant $I$: $V\propto R$. Constant $R$: $I\propto V$ (the slope of $V$ vs $I$ is $R$). &
+$V=IR$.\\
+8. Magnetism &
+Field lines leave N, enter S, never cross, and are closest where the field is strongest. More loops or more current give a stronger field; reversing the battery reverses it. Poles come in pairs. &
+Breaking a magnet gives two magnets, not isolated poles.\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Percent error and percent difference}
+\[
+\%\ \text{error}=\frac{\abs{\text{experimental}-\text{accepted}}}{\text{accepted}}\times100,
+\qquad
+\%\ \text{difference}=\frac{\abs{A-B}}{(A+B)/2}\times100.
+\]
+Use percent \emph{error} when one value is accepted (e.g.\ $\alpha$ of copper); use percent \emph{difference} when comparing two measured or computed values.
+
+\subsection{Reference values}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lc@{\qquad}lc@{}}
+\toprule
+\textbf{Metal} & $\alpha$ ($\times10^{-6}/^\circ$C) & \textbf{Band colour} & \textbf{Digit}\\
+\midrule
+Copper & 17.6 & black, brown, red, orange, yellow & 0, 1, 2, 3, 4\\
+Steel & 12.4 & green, blue, violet, grey, white & 5, 6, 7, 8, 9\\
+Aluminum & 23.4 & gold / silver (4th band) & $\pm5\%$ / $\pm10\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third band is the multiplier: $\times10^{\text{digit}}$ (red $=\times10^2$, orange $=\times10^3$).
+Unit conversions: $\SI{1}{\calorie}=\SI{4.186}{\joule}$; $\SI{1}{\nano\coulomb}=\SI{1e-9}{\coulomb}$; $\SI{1}{\kilo\ohm}=\SI{1000}{\ohm}$; $\SI{1}{\milli\meter}=\SI{1e-3}{\meter}$.

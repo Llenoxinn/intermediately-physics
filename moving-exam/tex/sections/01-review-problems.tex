@@ -1,0 +1,311 @@
+% =====================================================================
+\section{Review Problems from the Guidelines}\label{me:review}
+% =====================================================================
+\textit{Every review problem of \emph{82.1 Moving exam guidelines.pdf}, copied as given, with the answer right after it. The guidelines number the problems 1--20 but skip Problem~5, so there are 19 here.}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 1: Thermal Expansion}
+% ---------------------------------------------------------------------
+
+\begin{problem}[1: Thermal Expansion]\label{me:r1}
+A hollow rod has $L_0=\SI{400.0}{\milli\meter}$. It is heated from $\SI{25}{\degreeCelsius}$ to $\SI{100}{\degreeCelsius}$, and the dial gauge shows an expansion of $\SI{0.37}{\milli\meter}$. Accepted $\alpha$ ($\times10^{-6}/^\circ$C): copper 17.6, steel 12.4, aluminum 23.4.
+\begin{enumerate}[label=\alph*.]
+\item Compute $\alpha$.
+\item Identify the metal.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $\Delta T=100-25=\SI{75}{\degreeCelsius}$. Keep $\Delta L$ and $L_0$ in the same unit (mm):
+\[
+\alpha=\frac{\Delta L}{L_0\Delta T}=\frac{0.37}{(400.0)(75)}=\boxed{\SI{1.23e-5}{\per\degreeCelsius}}=12.3\times10^{-6}/^\circ\text{C}.
+\]
+\stepx{b.} The closest accepted value is steel ($12.4\times10^{-6}/^\circ$C): the rod is \textbf{steel}.
+Percent error $=\dfrac{\abs{12.33-12.4}}{12.4}\times100=0.54\%$.
+\end{solution}
+
+\begin{problem}[2: Thermal Expansion (graph interpretation)]\label{me:r2}
+The graph shows the elongation $\Delta L$ of a $\SI{3.0}{\meter}$ metal rod for different temperature changes $\Delta T$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=5.2cm,xmin=0,xmax=60,ymin=0,ymax=5,
+  xlabel={Temperature change $\Delta T$ ($^\circ$C)},ylabel={Elongation $\Delta L$ (mm)},
+  grid=major,grid style={black!12},tick label style={font=\small},
+  title={\small Elongation of a 3.0 m metal rod versus temperature change}]
+\addplot[only marks,mark=*,mark size=2.2pt] coordinates {(10,0.72)(20,1.44)(30,2.16)(40,2.88)(50,3.60)};
+\addplot[dashed,black!55,domain=0:57] {0.072*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[label=\alph*.]
+\item What relationship between $\Delta L$ and $\Delta T$ does the graph show, and is it consistent with $\Delta L=\alpha L_0\Delta T$?
+\item Determine the slope of the best-fit line and use it to compute $\alpha$.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} The points lie on a straight line through the origin, so $\Delta L$ is \textbf{directly proportional} to $\Delta T$. This is exactly what $\Delta L=\alpha L_0\Delta T$ predicts: a straight line through $(0,0)$ with slope $\alpha L_0$. Yes, it is consistent.
+
+\stepx{b.} Using two points on the line, $(10,\,0.72)$ and $(50,\,3.60)$:
+\[
+\text{slope}=\frac{3.60-0.72}{50-10}=\SI{0.072}{\milli\meter\per\degreeCelsius}=\SI{7.2e-5}{\meter\per\degreeCelsius}.
+\]
+Since slope $=\alpha L_0$,
+\[
+\alpha=\frac{\text{slope}}{L_0}=\frac{\SI{7.2e-5}{\meter\per\degreeCelsius}}{\SI{3.0}{\meter}}=\boxed{\SI{2.4e-5}{\per\degreeCelsius}},
+\]
+closest to aluminum ($23.4\times10^{-6}/^\circ$C, percent error $2.6\%$).
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 2: Calorimetry}
+% ---------------------------------------------------------------------
+
+\begin{problem}[3: Calorimetry]\label{me:r3}
+Equal masses of water at $\SI{50}{\degreeCelsius}$ and $\SI{20}{\degreeCelsius}$ are mixed in an ideal calorimeter.
+\begin{enumerate}[label=\alph*.]
+\item What is the final temperature?
+\item Which sample gained heat, and how does its temperature change compare with the other sample's?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} Heat lost $=$ heat gained: $mc(50-T)=mc(T-20)$, so $T=\dfrac{50+20}{2}=\boxed{\SI{35}{\degreeCelsius}}$ (equal masses of water end at the average).
+
+\stepx{b.} The \textbf{colder} ($\SI{20}{\degreeCelsius}$) sample gained heat. Its temperature rose by $\SI{15}{\degreeCelsius}$, the \textbf{same size} as the $\SI{15}{\degreeCelsius}$ drop of the hotter sample, because the masses and specific heats are equal.
+\end{solution}
+
+\begin{problem}[4: Calorimetry]\label{me:r4}
+A $\SI{100.0}{\gram}$ metal sample at $\SI{100.0}{\degreeCelsius}$ is placed in $\SI{150.0}{\gram}$ of water at $\SI{20.0}{\degreeCelsius}$. The final equilibrium temperature is $\SI{30.0}{\degreeCelsius}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the heat gained by the water.
+\item Compute the specific heat of the metal.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $Q_w=m_wc_w\Delta T_w=(150.0)(1.00)(30.0-20.0)=\boxed{\SI{1500}{\calorie}}$ ($=\SI{6279}{\joule}$).
+
+\stepx{b.} The metal loses the same heat while cooling from $100.0$ to $\SI{30.0}{\degreeCelsius}$:
+\[
+c_m=\frac{Q_w}{m_m\Delta T_m}=\frac{1500}{(100.0)(70.0)}=\boxed{\SI{0.214}{\calorie\per\gram\per\degreeCelsius}}
+\ (=\SI{0.897}{\joule\per\gram\per\degreeCelsius}),
+\]
+which matches aluminum.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 3: Electric Field}
+% ---------------------------------------------------------------------
+
+\begin{problem}[6: Electric Field (single charge)]\label{me:r6}
+A $+\SI{1}{\nano\coulomb}$ charge is placed in the simulation.
+\begin{enumerate}[label=\alph*.]
+\item What is the shape of its equipotential surfaces?
+\item How are they oriented relative to the electric field lines?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} \textbf{Concentric circles} centred on the charge in the 2D simulation (concentric \textbf{spheres} in 3D), because $V=kq/r$ depends only on the distance $r$.
+
+\stepx{b.} They are \textbf{perpendicular} to the field lines everywhere. The field lines point radially outward from the $+$ charge, and they cross every circle at a right angle.
+\end{solution}
+
+\begin{problem}[7: Electric Field (calculation)]\label{me:r7}
+Consider a point $\SI{0.50}{\meter}$ from a $+\SI{1.0}{\nano\coulomb}$ charge.
+\begin{enumerate}[label=\alph*.]
+\item Compute the potential $V=kq/r$.
+\item Compute the field magnitude $E=kq/r^2$.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $V=\dfrac{kq}{r}=\dfrac{(9.0\times10^9)(1.0\times10^{-9})}{0.50}=\boxed{\SI{18}{\volt}}$.
+
+\stepx{b.} $E=\dfrac{kq}{r^2}=\dfrac{(9.0\times10^9)(1.0\times10^{-9})}{(0.50)^2}=\boxed{\SI{36}{\newton\per\coulomb}}$ ($=\SI{36}{\volt\per\meter}$), directed away from the charge.
+\end{solution}
+
+\begin{problem}[8: Electric Field (dipole)]\label{me:r8}
+A $+\SI{1}{\nano\coulomb}$ and a $-\SI{1}{\nano\coulomb}$ charge are placed in the simulation.
+\begin{enumerate}[label=\alph*.]
+\item Where do the field lines start and end?
+\item What does a negative voltage near the negative charge mean?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} They \textbf{start on the $+$ charge and end on the $-$ charge}, and they never cross.
+
+\stepx{b.} The potential there is \textbf{lower than the zero reference} (zero far away, $V=0$ at infinity), because the $-$ charge is closer and its negative $kq/r$ term dominates. A positive test charge would have negative potential energy there and would be pulled toward the negative charge.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 4: Heating Effect}
+% ---------------------------------------------------------------------
+
+\begin{problem}[9: Heating Effect (energy)]\label{me:r9}
+A resistor carries $\SI{2.0}{\ampere}$ at $\SI{12}{\volt}$ for $\SI{300}{\second}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the electrical energy delivered, in joules.
+\item Convert it to calories.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $E=VIt=(12)(2.0)(300)=\boxed{\SI{7200}{\joule}}$.
+
+\stepx{b.} $Q=\dfrac{E}{J}=\dfrac{7200}{4.186}=\boxed{\SI{1720}{\calorie}}$.
+\end{solution}
+
+\begin{problem}[10: Heating Effect (temperature)]\label{me:r10}
+The heat from Station 9 (about $\SI{1720}{\calorie}$) is absorbed by $\SI{500}{\gram}$ of water.
+\begin{enumerate}[label=\alph*.]
+\item Compute the temperature rise $\Delta T$.
+\item If the time is doubled at the same power, what happens to $\Delta T$?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $\Delta T=\dfrac{Q}{mc}=\dfrac{1720}{(500)(1.00)}=\boxed{\SI{3.44}{\degreeCelsius}}$.
+
+\stepx{b.} At constant power $E=Pt$, so doubling $t$ doubles the heat and \textbf{doubles $\Delta T$}, to about $\SI{6.88}{\degreeCelsius}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 5: Series and Parallel Circuits}
+% ---------------------------------------------------------------------
+
+\begin{problem}[11: Series Circuit]\label{me:r11}
+Resistors of $\SI{10}{\ohm}$, $\SI{20}{\ohm}$ and $\SI{30}{\ohm}$ are connected in series across $\SI{9.0}{\volt}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the equivalent resistance.
+\item Compute the voltage across the $\SI{20}{\ohm}$ resistor.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $R_{\text{eq}}=10+20+30=\boxed{\SI{60}{\ohm}}$.
+
+\stepx{b.} $I=V/R_{\text{eq}}=9.0/60=\SI{0.15}{\ampere}$ (the same in every series resistor), so $V_{20}=IR=(0.15)(20)=\boxed{\SI{3.0}{\volt}}$.
+\end{solution}
+
+\begin{problem}[12: Parallel Circuit]\label{me:r12}
+Resistors of $\SI{10}{\ohm}$, $\SI{20}{\ohm}$ and $\SI{30}{\ohm}$ are connected in parallel across $\SI{6.0}{\volt}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the equivalent resistance.
+\item Compute the total current.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $\dfrac{1}{R_{\text{eq}}}=\dfrac1{10}+\dfrac1{20}+\dfrac1{30}=\dfrac{6+3+2}{60}=\dfrac{11}{60}$, so $R_{\text{eq}}=\dfrac{60}{11}=\boxed{\SI{5.45}{\ohm}}$ (smaller than the smallest, $\SI{10}{\ohm}$).
+
+\stepx{b.} $I=\dfrac{V}{R_{\text{eq}}}=\dfrac{6.0}{5.45}=\boxed{\SI{1.1}{\ampere}}$.
+Check: $0.60+0.30+0.20=\SI{1.1}{\ampere}$ \checkmark.
+\end{solution}
+
+\begin{problem}[13: Series-Parallel Circuit]\label{me:r13}
+$R_1=\SI{20}{\ohm}$ is in series with $R_2=\SI{30}{\ohm}$ in parallel with $R_3=\SI{60}{\ohm}$, across $\SI{6.0}{\volt}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the equivalent resistance.
+\item Compute the current through $R_2$.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} Parallel pair first: $R_{23}=\dfrac{(30)(60)}{30+60}=\SI{20}{\ohm}$. Then add the series part:
+$R_{\text{eq}}=20+20=\boxed{\SI{40}{\ohm}}$.
+
+\stepx{b.} Total current $I=6.0/40=\SI{0.15}{\ampere}$. Voltage across the pair: $V_{23}=(0.15)(20)=\SI{3.0}{\volt}$.
+So $I_2=\dfrac{V_{23}}{R_2}=\dfrac{3.0}{30}=\boxed{\SI{0.10}{\ampere}}$ (and $I_3=\SI{0.05}{\ampere}$; $0.10+0.05=0.15$ \checkmark).
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 6: Multimeters and Resistors}
+% ---------------------------------------------------------------------
+
+\begin{problem}[14: Resistor Color Code]\label{me:r14}
+A 4-band resistor has the bands yellow, violet, red, gold. (Yellow $=4$, violet $=7$, red $=2$, gold $=\pm5\%$.)
+\begin{enumerate}[label=\alph*.]
+\item State the resistance and tolerance.
+\item State the allowed range of resistance.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} Digit, digit, multiplier: $47\times10^2=\boxed{\SI{4700}{\ohm}=\SI{4.7}{\kilo\ohm}}$, tolerance $\boxed{\pm5\%}$.
+
+\stepx{b.} $5\%$ of $4700$ is $\SI{235}{\ohm}$, so the range is $\boxed{\SI{4465}{\ohm}\text{ to }\SI{4935}{\ohm}}$.
+\end{solution}
+
+\begin{problem}[15: Resistors and Continuity]\label{me:r15}
+(Color digits: red $=2$, brown $=1$; gold $=\pm5\%$.)
+\begin{enumerate}[label=\alph*.]
+\item List the four band colors of a $\SI{220}{\ohm}$ $\pm5\%$ resistor.
+\item A multimeter on the continuity setting has its probes touching the ends of a broken light bulb. What do you observe, and why?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $220=22\times10^1$: \textbf{red, red, brown, gold}.
+
+\stepx{b.} The meter does \textbf{not beep} (it reads open circuit). The filament of a broken bulb is broken, so there is no closed path for current between the probes; the continuity setting beeps only when the path is closed.
+\end{solution}
+
+\begin{problem}[16: Multimeter Current]\label{me:r16}
+A $\SI{1.5}{\volt}$ dry cell is connected to a $\SI{50}{\kilo\ohm}$ resistor.
+\begin{enumerate}[label=\alph*.]
+\item What current flows?
+\item Why must an ammeter be connected in series?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $I=\dfrac{V}{R}=\dfrac{1.5}{50\,000}=\boxed{\SI{3.0e-5}{\ampere}=\SI{30}{\micro\ampere}}$.
+
+\stepx{b.} An ammeter measures the current \textbf{through} a component, so the same current must pass through the meter: it goes in series, in the path of the current. It has a very small resistance, so connecting it in parallel would short the component and draw a large current that can blow the meter's fuse.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 7: Ohm's Law}
+% ---------------------------------------------------------------------
+
+\begin{problem}[17: Ohm's Law (constant voltage)]\label{me:r17}
+The voltage is constant at $V=\SI{3.0}{\volt}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the current for $R=\SI{10}{\ohm}$.
+\item Compute the current for $R=\SI{30}{\ohm}$.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $I=V/R=3.0/10=\boxed{\SI{0.30}{\ampere}}$.
+
+\stepx{b.} $I=3.0/30=\boxed{\SI{0.10}{\ampere}}$. Tripling $R$ at constant $V$ cuts $I$ to one third ($I\propto1/R$).
+\end{solution}
+
+\begin{problem}[18: Ohm's Law (comparison)]\label{me:r18}
+The computed current is $\SI{0.15}{\ampere}$ and the measured current is $\SI{0.14}{\ampere}$.
+\begin{enumerate}[label=\alph*.]
+\item Compute the percent difference.
+\item Battery A has twice the voltage of battery B but half the current. How does circuit A's resistance compare to circuit B's?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} $\%\ \text{diff}=\dfrac{\abs{0.15-0.14}}{(0.15+0.14)/2}\times100=\dfrac{0.01}{0.145}\times100=\boxed{6.9\%}$.
+
+\stepx{b.} $R_A=\dfrac{V_A}{I_A}=\dfrac{2V_B}{I_B/2}=4\dfrac{V_B}{I_B}$, so $\boxed{R_A=4R_B}$: circuit A has \textbf{four times} the resistance.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Experiment 8: Magnetism}
+% ---------------------------------------------------------------------
+
+\begin{problem}[19: Magnetism (bar magnet)]\label{me:r19}
+\begin{enumerate}[label=\alph*.]
+\item Describe the direction of the magnetic field lines outside a bar magnet.
+\item What results when a bar magnet is broken in two?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} Outside the magnet the lines \textbf{leave the N pole and enter the S pole} (inside they run S to N, closing the loops). They never cross and are closest together near the poles, where the field is strongest.
+
+\stepx{b.} \textbf{Two smaller magnets}, each with its own N and S pole. Magnetic poles always come in pairs; you cannot isolate a single pole.
+\end{solution}
+
+\begin{problem}[20: Magnetism (electromagnet)]\label{me:r20}
+\begin{enumerate}[label=\alph*.]
+\item How do more loops and a higher voltage affect the field strength?
+\item What happens to the field direction when the battery is flipped?
+\end{enumerate}
+\end{problem}
+\begin{solution}
+\stepx{a.} Both make the field \textbf{stronger}: more loops add the fields of more turns, and a higher voltage drives more current through the coil.
+
+\stepx{b.} The current reverses, so the field \textbf{reverses direction}: the N and S ends of the electromagnet swap (a compass needle flips).
+\end{solution}
