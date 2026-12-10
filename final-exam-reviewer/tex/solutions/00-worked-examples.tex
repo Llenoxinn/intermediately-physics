@@ -11,9 +11,13 @@
 A proton is released from rest at the positive plate of a capacitor with a $\SI{200}{\volt}$ difference. Find its speed at the negative plate.
 \end{problem}
 \begin{solution}
-Energy conservation: the potential energy the proton loses becomes kinetic energy,
+From the positive plate to the negative plate the potential drops, so $\DV = V_B - V_A = -\SI{200}{\volt}$, and
 \[
-\tfrac12 m v^2 = e\,\Delta V = (\SI{1.60e-19}{\coulomb})(\SI{200}{\volt}) = \SI{3.20e-17}{\joule}.
+\DPE = q\DV = (\SI{1.60e-19}{\coulomb})(-\SI{200}{\volt}) = -\SI{3.20e-17}{\joule}.
+\]
+Conservation of energy, $\Delta KE + \DPE = 0$, with the proton starting from rest:
+\[
+\tfrac12 m v^2 - 0 = -\DPE = \SI{3.20e-17}{\joule}.
 \]
 Solving for $v$:
 \[
@@ -31,16 +35,16 @@ $\emf = \SI{24.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{2.00}{\ohm}$ and $R
 \end{problem}
 \begin{solution}
 \step{1}{Combine the parallel pair.}
-$R_p = \dfrac{(6)(3)}{6+3} = \SI{2.00}{\ohm}$.
+$R_{\parallel} = \dfrac{(6)(3)}{6+3} = \SI{2.00}{\ohm}$.
 
 \step{2}{Add the series resistances, including $r$.}
-$R_{\text{total}} = 1 + 2 + 2 + 3 = \SI{8.00}{\ohm}$.
+$R_T = 1 + 2 + 2 + 3 = \SI{8.00}{\ohm}$.
 
 \step{3}{Total current.}
-$I = \dfrac{\emf}{R_{\text{total}}} = \dfrac{24.0}{8.00} = \boxed{\SI{3.00}{\ampere}}$.
+$I = \dfrac{\emf}{R_T} = \dfrac{24.0}{8.00} = \boxed{\SI{3.00}{\ampere}}$.
 
 \step{4}{Work backward to the branches.}
-The parallel pair has $\Delta V = I R_p = (3.00)(2.00) = \SI{6.00}{\volt}$, so
+The parallel pair has $\Delta V = I R_{\parallel} = (3.00)(2.00) = \SI{6.00}{\volt}$, so
 \[
 I_2 = \frac{6.00}{6.00} = \boxed{\SI{1.00}{\ampere}},\qquad I_3 = \frac{6.00}{3.00} = \boxed{\SI{2.00}{\ampere}}
 \]

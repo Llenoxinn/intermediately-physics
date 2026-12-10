@@ -23,7 +23,7 @@ A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{
   % Bottom battery rail: f=(-0.7,-1.0) to e=(5.1,-1.0)
   \draw (-0.7,2.2) -- (0,2.2);
   \draw (-0.7,2.2) -- (-0.7,-1.0);
-  \draw (-0.7,-1.0) to[battery1,l_=$E\;\;12\,\text{V}$,invert] (5.1,-1.0);
+  \draw (-0.7,-1.0) to[battery1,l_=$\emf\;\;12\,\text{V}$,invert] (5.1,-1.0);
   \node[above] at (1.75,-0.75) {$+$};
   \node[above] at (2.65,-0.75) {$-$};
   \draw (5.1,-1.0) -- (5.1,2.2) -- (4.4,2.2);
@@ -50,7 +50,7 @@ A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{
   \draw[-{Stealth[length=2.1mm]}, thick, BrickRed] (0.72,2.12) -- (1.42,1.55)
     node[right, xshift=1pt, BrickRed] {$I_2$};
 \end{circuitikz}
-\caption{Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $E$.}
+\caption{Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $\emf$.}
 \end{figure}
 
 \begin{solution}
@@ -59,7 +59,7 @@ At junction $a$, the total current $I$ splits into $I_1$ (upper arm $a\text{--}b
 \[
 I = I_1 + I_2.
 \]
-\emph{Upper loop $f\text{--}a\text{--}b\text{--}d\text{--}e\text{--}f$} (clockwise, going $-$ to $+$ through $E$ gives $+12$):
+\emph{Upper loop $f\text{--}a\text{--}b\text{--}d\text{--}e\text{--}f$} (clockwise, going $-$ to $+$ through $\emf$ gives $+12$):
 \[
 0 = -I_1 R_1 - I_1 R_2 + 12 = -I_1(60 + 90) + 12 = -150 I_1 + 12 \implies \boxed{I_1 = \frac{12}{150} = \frac{2}{25}\,\text{A} = \SI{0.08}{\ampere}}.
 \]
@@ -77,18 +77,18 @@ I = I_1 + I_2 = \frac{2}{25} + \frac{1}{25} = \frac{3}{25}\,\text{A} = \boxed{\S
 V_1 &= I_1 R_1 = \left(\frac{2}{25}\,\text{A}\right)(\SI{60}{\ohm}) = \boxed{\SI{4.8}{\volt}},\\
 V_2 &= I_1 R_2 = \left(\frac{2}{25}\,\text{A}\right)(\SI{90}{\ohm}) = \boxed{\SI{7.2}{\volt}}.
 \end{align*}
-(Check: $V_1 + V_2 = 4.8 + 7.2 = \SI{12.0}{\volt} = E$\checkok.)
+(Check: $V_1 + V_2 = 4.8 + 7.2 = \SI{12.0}{\volt} = \emf$\checkok.)
 
 \step{3}{(c) Power of the battery (and resistor power check).}
 The battery has no internal resistance, so it dissipates nothing itself; the question means the power the battery \emph{delivers}, which the resistors then dissipate.
 \[
-P = E I = (\SI{12}{\volt})(\SI{0.12}{\ampere}) = \boxed{\SI{1.44}{\watt}}.
+P = \emf I = (\SI{12}{\volt})(\SI{0.12}{\ampere}) = \boxed{\SI{1.44}{\watt}}.
 \]
 \emph{Check via resistors:} $P_{\text{top}} = I_1^2(R_1+R_2) = (0.08)^2(150) = \SI{0.96}{\watt}$; $P_{\text{bot}} = I_2^2(R_3+R_4) = (0.04)^2(300) = \SI{0.48}{\watt}$; total $= 0.96 + 0.48 = \SI{1.44}{\watt}$\checkok.
 \end{solution}
 
 \begin{strategy}{Pattern Takeaway \#1: The Decoupled Diamond}
-Even though the circuit is drawn as a diamond, without a middle bridge resistor between $b$ and $c$ it is simply \textbf{two series pairs in parallel across a single battery}. Choosing one loop per arm through the battery decouples $I_1$ and $I_2$ immediately --- no simultaneous equations needed! Watch out on exams if an internal resistance $r$ is added in series with $E$: then $r$ carries $I = I_1 + I_2$, which couples the two loops (see Drill~K1.2 in Document~2).
+Even though the circuit is drawn as a diamond, without a middle bridge resistor between $b$ and $c$ it is simply \textbf{two series pairs in parallel across a single battery}. Choosing one loop per arm through the battery decouples $I_1$ and $I_2$ immediately --- no simultaneous equations needed! Watch out on exams if an internal resistance $r$ is added in series with $\emf$: then $r$ carries $I = I_1 + I_2$, which couples the two loops (see Drill~K1.2 in Document~2).
 \end{strategy}
 
 % ---------------------------------------------------------------------
