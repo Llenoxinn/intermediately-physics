@@ -148,32 +148,32 @@ A battery with $\emf = \SI{20.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ is in series 
 We follow the five-step series--parallel reduction strategy from the reviewer:
 
 \step{1}{(a) Reduce the parallel pair and find total resistance.}
-Because $R_2$ and $R_3$ share the same top and bottom nodes, their equivalent parallel resistance $R_p$ is:
+Because $R_2$ and $R_3$ share the same top and bottom nodes, their equivalent parallel resistance $R_{\parallel}$ is:
 \[
-R_p = \frac{R_2 R_3}{R_2 + R_3} = \frac{(6.00)(6.00)}{6.00 + 6.00} = \frac{36.0}{12.0} = \SI{3.00}{\ohm}.
+R_{\parallel} = \frac{R_2 R_3}{R_2 + R_3} = \frac{(6.00)(6.00)}{6.00 + 6.00} = \frac{36.0}{12.0} = \SI{3.00}{\ohm}.
 \]
-(Shortcut: two equal resistors $R$ in parallel always have $R_p = R/2$.)
+(Shortcut: two equal resistors $R$ in parallel always have $R_{\parallel} = R/2$.)
 Next, add the external series resistors and the internal resistance $r$:
 \begin{align*}
-R_{\text{ext}} &= R_1 + R_p + R_4 = 4.00 + 3.00 + 2.00 = \SI{9.00}{\ohm},\\
-R_{\text{total}} &= r + R_{\text{ext}} = 1.00 + 9.00 = \boxed{\SI{10.0}{\ohm}}.
+R_{\text{ext}} &= R_1 + R_{\parallel} + R_4 = 4.00 + 3.00 + 2.00 = \SI{9.00}{\ohm},\\
+R_T &= r + R_{\text{ext}} = 1.00 + 9.00 = \boxed{\SI{10.0}{\ohm}}.
 \end{align*}
 
 \step{2}{(b) Find the current delivered by the battery.}
 \[
-I = \frac{\emf}{R_{\text{total}}} = \frac{\SI{20.0}{\volt}}{\SI{10.0}{\ohm}} = \boxed{\SI{2.00}{\ampere}}.
+I = \frac{\emf}{R_T} = \frac{\SI{20.0}{\volt}}{\SI{10.0}{\ohm}} = \boxed{\SI{2.00}{\ampere}}.
 \]
-(Note: the battery's terminal voltage is $\Delta V_{\text{term}} = \emf - Ir = 20.0 - (2.00)(1.00) = \SI{18.0}{\volt}$, which matches $I R_{\text{ext}} = (2.00)(9.00) = \SI{18.0}{\volt}$.)
+(Note: the battery's terminal voltage is $V_{ab} = \emf - Ir = 20.0 - (2.00)(1.00) = \SI{18.0}{\volt}$, which matches $I R_{\text{ext}} = (2.00)(9.00) = \SI{18.0}{\volt}$.)
 
 \step{3}{(c) Work backward: potential difference across and currents in $R_2$ and $R_3$.}
-The full battery current $I = \SI{2.00}{\ampere}$ enters the parallel pair of equivalent resistance $R_p = \SI{3.00}{\ohm}$, so the shared voltage across both $R_2$ and $R_3$ is:
+The full battery current $I = \SI{2.00}{\ampere}$ enters the parallel pair of equivalent resistance $R_{\parallel} = \SI{3.00}{\ohm}$, so the shared voltage across both $R_2$ and $R_3$ is:
 \[
-\Delta V_2 = \Delta V_3 = I R_p = (\SI{2.00}{\ampere})(\SI{3.00}{\ohm}) = \boxed{\SI{6.00}{\volt}}.
+V_2 = V_3 = I R_{\parallel} = (\SI{2.00}{\ampere})(\SI{3.00}{\ohm}) = \boxed{\SI{6.00}{\volt}}.
 \]
 Now use Ohm's law on each parallel branch:
 \[
-I_2 = \frac{\Delta V_2}{R_2} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}},\qquad
-I_3 = \frac{\Delta V_3}{R_3} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}}.
+I_2 = \frac{V_2}{R_2} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}},\qquad
+I_3 = \frac{V_3}{R_3} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}}.
 \]
 Check junction rule: $I_2 + I_3 = 1.00 + 1.00 = \SI{2.00}{\ampere} = I$\checkok. Also check loop voltages: $V_r + V_1 + V_p + V_4 = 2.00 + 8.00 + 6.00 + 4.00 = \SI{20.0}{\volt} = \emf$\checkok.
 
@@ -182,7 +182,7 @@ The total power supplied by the battery's EMF is:
 \[
 P_{\text{total}} = \emf I = (\SI{20.0}{\volt})(\SI{2.00}{\ampere}) = \boxed{\SI{40.0}{\watt}}.
 \]
-(Out of this $\SI{40.0}{\watt}$, internal resistance wastes $I^2 r = (2.00)^2(1.00) = \SI{4.00}{\watt}$, leaving net power $(\Delta V_{\text{term}})I = (18.0)(2.00) = \SI{36.0}{\watt}$ for the external circuit.)
+(Out of this $\SI{40.0}{\watt}$, internal resistance wastes $I^2 r = (2.00)^2(1.00) = \SI{4.00}{\watt}$, leaving net power $(V_{ab})I = (18.0)(2.00) = \SI{36.0}{\watt}$ for the external circuit.)
 
 \emph{Step~5 check (sum of all $I^2 R$):}
 \begin{align*}
@@ -192,5 +192,5 @@ P_r + P_1 + P_2 + P_3 + P_4
 &= 4.00 + 16.0 + 6.00 + 6.00 + 8.00 = \SI{40.0}{\watt} = \emf I\checkok.
 \end{align*}
 
-\finalans{(a) $R_{\text{total}} = \SI{10.0}{\ohm}$ ($R_{\text{ext}} = \SI{9.00}{\ohm}$); (b) $I = \SI{2.00}{\ampere}$; (c) $\Delta V_2 = \Delta V_3 = \SI{6.00}{\volt}$, $I_2 = I_3 = \SI{1.00}{\ampere}$; (d) $P_{\text{total}} = \SI{40.0}{\watt}$.}
+\finalans{(a) $R_T = \SI{10.0}{\ohm}$ ($R_{\text{ext}} = \SI{9.00}{\ohm}$); (b) $I = \SI{2.00}{\ampere}$; (c) $V_2 = V_3 = \SI{6.00}{\volt}$, $I_2 = I_3 = \SI{1.00}{\ampere}$; (d) $P_{\text{total}} = \SI{40.0}{\watt}$.}
 \end{solution}
