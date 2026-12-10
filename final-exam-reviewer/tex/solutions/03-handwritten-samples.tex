@@ -8,10 +8,12 @@
 % ---------------------------------------------------------------------
 
 \begin{problem}[Handwritten Sample 1 -- Diamond Bridge without Cross-Branch]
-A $\SI{12}{\volt}$ battery ($E = \SI{12}{\volt}$) is connected across terminals $a$ and $d$, with $R_1 = \SI{60}{\ohm}$, $R_2 = \SI{90}{\ohm}$, $R_3 = \SI{120}{\ohm}$, and $R_4 = \SI{180}{\ohm}$ arranged in a diamond as shown.
-(a) Use Kirchhoff's laws to find $I_1$, $I_2$, and the total current $I$.
-(b) Find the voltage across $R_1$ and $R_2$.
-(c) Find the power supplied by the battery (labeled ``power dissipated by the battery'' on the sheet).
+A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{\ohm}$, $R_2 = \SI{90}{\ohm}$, $R_3 = \SI{120}{\ohm}$ and $R_4 = \SI{180}{\ohm}$.
+\begin{enumerate}[label=\alph*)]
+\item Use Kirchhoff's laws to find $I_1$, $I_2$, and the total current $I$.
+\item Find the voltage across $R_1$ and $R_2$.
+\item Find the power dissipated by the battery.
+\end{enumerate}
 \end{problem}
 
 \begin{figure}[H]
@@ -77,7 +79,8 @@ V_2 &= I_1 R_2 = \left(\frac{2}{25}\,\text{A}\right)(\SI{90}{\ohm}) = \boxed{\SI
 \end{align*}
 (Check: $V_1 + V_2 = 4.8 + 7.2 = \SI{12.0}{\volt} = E$\checkok.)
 
-\step{3}{(c) Power supplied by the battery (and resistor power check).}
+\step{3}{(c) Power of the battery (and resistor power check).}
+The battery has no internal resistance, so it dissipates nothing itself; the question means the power the battery \emph{delivers}, which the resistors then dissipate.
 \[
 P = E I = (\SI{12}{\volt})(\SI{0.12}{\ampere}) = \boxed{\SI{1.44}{\watt}}.
 \]
@@ -93,9 +96,11 @@ Even though the circuit is drawn as a diamond, without a middle bridge resistor 
 % ---------------------------------------------------------------------
 
 \begin{problem}[Handwritten Sample 2 -- Four-Branch Ladder with Two Batteries]
-In the four-branch circuit below, $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 = \SI{20}{\volt}$, and $\emf_2 = \SI{16}{\volt}$ (both $+$ terminals up).
-(a) Find $I_1$, $I_2$, $I_4$, and $I_6$.
-(b) Find the power supplied by each battery.
+$R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 = \SI{20}{\volt}$, $\emf_2 = \SI{16}{\volt}$ (circuit below; both $+$ terminals up).
+\begin{enumerate}[label=\alph*)]
+\item Find $I_1$, $I_2$, $I_4$, $I_6$.
+\item Find the power supplied by each battery.
+\end{enumerate}
 \end{problem}
 
 \begin{figure}[H]
