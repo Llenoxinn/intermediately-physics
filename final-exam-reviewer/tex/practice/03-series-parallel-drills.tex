@@ -1,0 +1,125 @@
+% =====================================================================
+\section{Series--Parallel and Power Drills (SP1--SP6)}\label{prac:sp}
+% =====================================================================
+\textit{Six circuit-reduction problems matching Reviewer Section~5 and Practice Problem~B. For every problem, follow the 5-step method: (1) reduce parallel banks, (2) sum series resistances including $r$, (3) find battery current $I$, (4) work backward for $\Delta V$ and branch currents, and (5) check $\emf I = \sum I^2 R$.}
+
+\begin{problem}[SP1 -- Direct Clone of Practice Problem B (Equal Parallel Pair)]\label{sp1}
+In the circuit below, $\emf = \SI{18.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{3.00}{\ohm}$, $R_4 = \SI{1.00}{\ohm}$, and $R_2 = R_3 = \SI{8.00}{\ohm}$.
+Find: (a) the external resistance $R_{\text{ext}}$ and total resistance $R_{\text{total}}$; (b) the current $I$ and terminal voltage $\Delta V_{\text{term}}$; (c) the potential difference across and current in $R_2$ and $R_3$; (d) the total power $\emf I$ and verify $\sum I^2 R$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.00\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;18.0\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.8,3.4) to[R=$R_1\;\;3.00\,\Omega$] (3.6,3.4) -- (6.6,3.4);
+  \draw (4.4,3.4) to[R=$R_2\;\;8.00\,\Omega$,*-*] (4.4,0);
+  \draw (6.6,3.4) to[R=$R_3\;\;8.00\,\Omega$] (6.6,0);
+  \draw (6.6,0) -- (3.6,0) to[R=$R_4\;\;1.00\,\Omega$] (0.8,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+
+\begin{problem}[SP2 -- Unequal Parallel Pair (Section~5 Worked-Example Pattern)]\label{sp2}
+For the circuit below with $\emf = \SI{30.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{2.00}{\ohm}$, $R_2 = \SI{12.0}{\ohm}$, $R_3 = \SI{6.00}{\ohm}$, and $R_4 = \SI{3.00}{\ohm}$, find:
+(a) $R_{\text{ext}}$ and $R_{\text{total}}$;
+(b) battery current $I$ and terminal voltage $\Delta V_{\text{term}}$;
+(c) potential difference $\Delta V_p$ and branch currents $I_2$, $I_3$;
+(d) total EMF power $\emf I$ and verify $\sum I^2 R$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.00\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;30.0\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.8,3.4) to[R=$R_1\;\;2.00\,\Omega$] (3.6,3.4) -- (6.6,3.4);
+  \draw (4.4,3.4) to[R=$R_2\;\;12.0\,\Omega$,*-*] (4.4,0);
+  \draw (6.6,3.4) to[R=$R_3\;\;6.00\,\Omega$] (6.6,0);
+  \draw (6.6,0) -- (3.6,0) to[R=$R_4\;\;3.00\,\Omega$] (0.8,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+
+\begin{problem}[SP3 -- Three-Branch Parallel Group]\label{sp3}
+In the circuit below, $\emf = \SI{24.0}{\volt}$, $r = \SI{0.50}{\ohm}$, $R_1 = \SI{3.50}{\ohm}$, $R_5 = \SI{2.00}{\ohm}$, and three parallel resistors $R_2 = \SI{6.00}{\ohm}$, $R_3 = \SI{4.00}{\ohm}$, $R_4 = \SI{12.0}{\ohm}$.
+Find: (a) $R_p$ and $R_{\text{total}}$; (b) battery current $I$ and terminal voltage $\Delta V_{\text{term}}$; (c) voltage $\Delta V_p$ and currents $I_2, I_3, I_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;0.50\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;24.0\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.7,3.4) to[R=$R_1\;\;3.50\,\Omega$] (3.4,3.4) -- (8.2,3.4);
+  \draw (4.2,3.4) to[R=$R_2\;\;6\,\Omega$,*-*] (4.2,0);
+  \draw (6.2,3.4) to[R=$R_3\;\;4\,\Omega$,*-*] (6.2,0);
+  \draw (8.2,3.4) to[R=$R_4\;\;12\,\Omega$] (8.2,0);
+  \draw (8.2,0) -- (3.4,0) to[R=$R_5\;\;2.00\,\Omega$] (0.7,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+
+\begin{problem}[SP4 -- Two Separate Parallel Banks in Series]\label{sp4}
+A battery with $\emf = \SI{27.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ feeds Pair~A ($R_1 = \SI{6.00}{\ohm} \parallel R_2 = \SI{3.00}{\ohm}$), a middle series resistor $R_3 = \SI{1.00}{\ohm}$, Pair~B ($R_4 = \SI{6.00}{\ohm} \parallel R_5 = \SI{12.0}{\ohm}$), and a return resistor $R_6 = \SI{1.00}{\ohm}$, all connected in series as shown.
+Find: (a) $R_A$, $R_B$, and $R_{\text{total}}$; (b) battery current $I$; (c) voltages $\Delta V_A$, $\Delta V_B$ and branch currents $I_1, I_2, I_4, I_5$; (d) power $\emf I$ and verify $\sum I^2 R$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.0\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;27.0\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  % Pair A horizontal between x=1.0 and x=4.0
+  \draw (0,3.4) -- (1.0,3.4) to[short,-*] (1.0,3.4);
+  \draw (1.0,3.4) -- (1.0,4.1) to[R=$R_1\;\;6\,\Omega$] (4.0,4.1) -- (4.0,3.4);
+  \draw (1.0,3.4) -- (1.0,2.7) to[R,l_=$R_2\;\;3\,\Omega$] (4.0,2.7) -- (4.0,3.4);
+  % Middle resistor R3
+  \draw (4.0,3.4) to[R=$R_3\;\;1\,\Omega$,*-] (6.8,3.4) -- (8.8,3.4);
+  % Pair B vertical at x=6.8 and x=8.8
+  \draw (6.8,3.4) to[R=$R_4\;\;6\,\Omega$,*-*] (6.8,0);
+  \draw (8.8,3.4) to[R=$R_5\;\;12\,\Omega$] (8.8,0);
+  % Bottom return R6
+  \draw (8.8,0) -- (5.0,0) to[R=$R_6\;\;1\,\Omega$] (1.2,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+
+\begin{problem}[SP5 -- Nested Series-Inside-Parallel Network]\label{sp5}
+In the circuit below, $\emf = \SI{24.0}{\volt}$, $r = \SI{0.50}{\ohm}$, $R_1 = \SI{2.50}{\ohm}$, $R_5 = \SI{1.00}{\ohm}$, and the parallel group consists of $R_2 = \SI{12.0}{\ohm}$ in parallel with the series pair $(R_3 = \SI{4.00}{\ohm} + R_4 = \SI{2.00}{\ohm})$.
+Find: (a) $R_{\text{total}}$; (b) battery current $I$; (c) $\Delta V_p$, $I_2$, $I_{34}$, $V_3$, and $V_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;0.50\,\Omega$] (0,1.9)
+              to[battery1,l=$\emf\;\;24.0\,\text{V}$] (0,3.8);
+  \node[right] at (0.28,3.15) {$+$};
+  \node[right] at (0.28,2.5) {$-$};
+  \draw (0,3.8) -- (0.8,3.8) to[R=$R_1\;\;2.50\,\Omega$] (3.6,3.8) -- (7.0,3.8);
+  \draw (4.4,3.8) to[R=$R_2\;\;12.0\,\Omega$,*-*] (4.4,0);
+  \draw (7.0,3.8) to[R=$R_3\;\;4.00\,\Omega$] (7.0,1.9)
+                  to[R=$R_4\;\;2.00\,\Omega$] (7.0,0);
+  \draw (7.0,0) -- (3.6,0) to[R=$R_5\;\;1.00\,\Omega$] (0.8,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+
+\begin{problem}[SP6 -- Working Backward to Find an Unknown Resistor]\label{sp6}
+A battery with $\emf = \SI{24.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ is connected in series with $R_1 = \SI{3.00}{\ohm}$ and a parallel pair consisting of $R_2 = \SI{12.0}{\ohm}$ and an unknown resistor $R_x$. An ammeter in series with the battery reads $I = \SI{3.00}{\ampere}$.
+Find: (a) $R_{\text{total}}$, $R_p$, and the unknown resistance $R_x$; (b) the battery's terminal voltage $\Delta V_{\text{term}}$ and the voltage $\Delta V_p$ across the parallel pair; (c) the currents $I_2$ and $I_x$; (d) the power dissipated in $R_x$ and verify total power balance.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.00\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;24.0\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) to[ammeter,l=$3.00\,\text{A}$] (1.8,3.4)
+                to[R=$R_1\;\;3.00\,\Omega$] (4.4,3.4) -- (7.0,3.4);
+  \draw (4.8,3.4) to[R,l_=$R_2\;\;12.0\,\Omega$,*-*] (4.8,0);
+  \draw (7.0,3.4) to[R=$R_x$] (7.0,0);
+  \draw (7.0,0) -- (0,0);
+\end{circuitikz}
+\end{figure}

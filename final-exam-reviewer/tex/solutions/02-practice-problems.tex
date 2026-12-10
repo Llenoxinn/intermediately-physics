@@ -1,0 +1,195 @@
+% =====================================================================
+\section{Practice Problems A and B (Page 5 of Reviewer)}\label{sol:ab}
+% =====================================================================
+\textit{Full worked solutions to the two long problems on page~5 of \emph{Physics 82 Final Exam Reviewer.pdf}. Both circuits are redrawn with the exact polarities and assumed current arrows from the reviewer.}
+
+% ---------------------------------------------------------------------
+\subsection{Practice Problem A (Kirchhoff's Rules)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Practice Problem A -- Kirchhoff]
+Find the currents $I_1$, $I_2$, and $I_3$ in the two-loop circuit shown below, using the exact assumed arrow directions given on the diagram. Also determine the physical current directions and verify the full energy balance.
+\end{problem}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  % Left branch: B1 = 28 V (+ on top)
+  \draw (0,0) to[battery1,l=$B_1\;\;28\,\text{V}$] (0,3.2);
+  \node[left] at (-0.28,2.05) {$+$};
+  \node[left] at (-0.28,1.15) {$-$};
+  % Top-left: R1 = 4 Ohm
+  \draw (0,3.2) to[R=$R_1\;\;4\,\Omega$] (2.6,3.2) -- (3.8,3.2);
+  % Middle branch: R2 = 2 Ohm (label on right so I2 arrow on left is clear)
+  \draw (3.8,0) to[R,l_=$R_2\;\;2\,\Omega$,*-*] (3.8,3.2);
+  % Top-right: R3 = 1 Ohm
+  \draw (3.8,3.2) -- (5.0,3.2) to[R=$R_3\;\;1\,\Omega$] (7.6,3.2);
+  % Right branch: B2 = 7 V (+ on top)
+  \draw (7.6,0) to[battery1,l_=$B_2\;\;7\,\text{V}$] (7.6,3.2);
+  \node[right] at (7.88,2.05) {$+$};
+  \node[right] at (7.88,1.15) {$-$};
+  % Bottom rail
+  \draw (0,0) -- (7.6,0);
+  % Labels for junctions
+  \node[above] at (3.8,3.3) {$a$};
+  \node[below] at (3.8,-0.1) {$b$};
+  % Exact assumed current arrows from reviewer page 5:
+  % I2 points UP into junction a; I1 points LEFT out of a; I3 points RIGHT out of a
+  \draw[-{Stealth[length=2.2mm]}, thick, BrickRed] (3.45,1.0) -- (3.45,2.35)
+    node[midway, left, BrickRed] {$I_2$};
+  \draw[-{Stealth[length=2.2mm]}, thick, BrickRed] (3.45,2.92) -- (2.45,2.92)
+    node[midway, below, BrickRed] {$I_1$};
+  \draw[-{Stealth[length=2.2mm]}, thick, BrickRed] (4.15,2.92) -- (5.15,2.92)
+    node[midway, below, BrickRed] {$I_3$};
+\end{circuitikz}
+\caption{Circuit of Practice Problem~A with the exact arrow directions from the reviewer: $I_2$ enters top junction $a$ upward, while $I_1$ leaves left and $I_3$ leaves right.}
+\end{figure}
+
+\begin{solution}
+\step{1}{Junction rule at node $a$.}
+$I_2$ enters junction $a$ from below, while $I_1$ and $I_3$ leave junction $a$ to the left and right:
+\begin{equation*}
+I_2 = I_1 + I_3.
+\end{equation*}
+
+\step{2}{Loop rule on the left loop (travelling counterclockwise: up $R_2$, left through $R_1$, down $B_1$, right along the bottom).}
+\begin{itemize}
+\item Up through $R_2=\SI{2}{\ohm}$ \emph{with} $I_2$: $-2I_2$.
+\item Left through $R_1=\SI{4}{\ohm}$ \emph{with} $I_1$: $-4I_1$.
+\item Down through $B_1=\SI{28}{\volt}$ from $+$ to $-$: $-\SI{28}{\volt}$.
+\end{itemize}
+Summing potential changes to zero:
+\begin{equation*}
+-2I_2 - 4I_1 - 28 = 0 \implies 4I_1 = -28 - 2I_2 \implies I_1 = -7 - \frac{1}{2}I_2.
+\end{equation*}
+
+\step{3}{Loop rule on the right loop (travelling clockwise: up $R_2$, right through $R_3$, down $B_2$, left along the bottom).}
+\begin{itemize}
+\item Up through $R_2=\SI{2}{\ohm}$ \emph{with} $I_2$: $-2I_2$.
+\item Right through $R_3=\SI{1}{\ohm}$ \emph{with} $I_3$: $-1\,I_3$.
+\item Down through $B_2=\SI{7}{\volt}$ from $+$ to $-$: $-\SI{7}{\volt}$.
+\end{itemize}
+Summing potential changes to zero:
+\begin{equation*}
+-2I_2 - I_3 - 7 = 0 \implies I_3 = -7 - 2I_2.
+\end{equation*}
+
+\step{4}{Substitute into the junction rule and solve.}
+\begin{align*}
+I_2 &= \left(-7 - \frac{1}{2}I_2\right) + (-7 - 2I_2) = -14 - \frac{5}{2}I_2 \\
+I_2 + \frac{5}{2}I_2 &= -14 \implies \frac{7}{2}I_2 = -14 \implies \boxed{I_2 = \SI{-4}{\ampere}}.
+\end{align*}
+Now substitute $I_2 = -4$ into the expressions for $I_1$ and $I_3$:
+\begin{align*}
+I_1 &= -7 - \frac{1}{2}(-4) = -7 + 2 = \boxed{\SI{-5}{\ampere}},\\
+I_3 &= -7 - 2(-4) = -7 + 8 = \boxed{\SI{+1}{\ampere}}.
+\end{align*}
+
+\begin{keybox}{Physical Interpretation of the Signs}
+\begin{itemize}
+\item $I_1 = -\SI{5}{\ampere}$: actual current has magnitude $\SI{5}{\ampere}$ and flows \textbf{rightward} (opposite to the arrow), out of the $+$ terminal of $B_1$.
+\item $I_2 = -\SI{4}{\ampere}$: actual current has magnitude $\SI{4}{\ampere}$ and flows \textbf{downward} (opposite to the arrow) through $R_2$.
+\item $I_3 = +\SI{1}{\ampere}$: actual current has magnitude $\SI{1}{\ampere}$ and flows \textbf{rightward} (same as the arrow), entering the $+$ terminal of $B_2$ --- so the stronger $\SI{28}{\volt}$ battery is \textbf{charging} the $\SI{7}{\volt}$ battery!
+\end{itemize}
+\end{keybox}
+
+\step{5}{Verification (outer loop, node voltage, and power balance).}
+\begin{itemize}
+\item \emph{Outer loop} (clockwise: up $B_1$, right through $R_1$ and $R_3$, down $B_2$):
+  \[
+  +28 + 4I_1 - 1I_3 - 7 = 28 + 4(-5) - (1)(1) - 7 = 28 - 20 - 1 - 7 = 0\checkok
+  \]
+\item \emph{Node voltage $V_{ab} = V_a - V_b$:} Across $R_2$, current $\SI{4}{\ampere}$ flows down from $a$ to $b$, so $V_{ab} = (4)(2) = \SI{8}{\volt}$. Left branch: $28 - 5(4) = \SI{8}{\volt}$. Right branch: $7 + 1(1) = \SI{8}{\volt}$\checkok.
+\item \emph{Power balance:}
+  \begin{align*}
+  P_{B_1\text{ (supplied)}} &= (28\,\text{V})(5\,\text{A}) = \SI{140}{\watt},\\
+  P_{B_2\text{ (absorbed / charging)}} &= (7\,\text{V})(1\,\text{A}) = \SI{7}{\watt},\\
+  P_{\text{resistors}} &= (5)^2(4) + (4)^2(2) + (1)^2(1) = 100 + 32 + 1 = \SI{133}{\watt}.
+  \end{align*}
+  Net power delivered by sources $= 140 - 7 = \SI{133}{\watt} = P_{\text{resistors}}$\checkok.
+\end{itemize}
+
+\finalans{$I_1 = \SI{-5}{\ampere}$ ($\SI{5}{\ampere}$ rightward), $I_2 = \SI{-4}{\ampere}$ ($\SI{4}{\ampere}$ downward), $I_3 = \SI{+1}{\ampere}$ ($\SI{1}{\ampere}$ rightward).}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Practice Problem B (Series--Parallel and Power)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Practice Problem B -- Series--Parallel and Power]
+A battery with $\emf = \SI{20.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ is in series with $R_1 = \SI{4.00}{\ohm}$ and $R_4 = \SI{2.00}{\ohm}$, and with the parallel pair $R_2 = \SI{6.00}{\ohm}$ and $R_3 = \SI{6.00}{\ohm}$.
+(a) Find the total resistance.
+(b) Find the current delivered by the battery.
+(c) Find the potential difference across and the current in $R_2$ and $R_3$.
+(d) Find the total power delivered by the battery.
+\end{problem}
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  % Left branch: r at bottom, emf at top (+ on top)
+  \draw (0,0) to[R=$r\;\;1.00\,\Omega$] (0,1.9)
+              to[battery1,l=$\emf\;\;20.0\,\text{V}$] (0,3.8);
+  \node[right] at (0.28,3.15) {$+$};
+  \node[right] at (0.28,2.50) {$-$};
+  % Top rail: R1 = 4.00 Ohm
+  \draw (0,3.8) -- (1.0,3.8) to[R=$R_1\;\;4.00\,\Omega$] (4.0,3.8) -- (7.0,3.8);
+  % Parallel pair: R2 = 6.00 Ohm, R3 = 6.00 Ohm
+  \draw (4.8,3.8) to[R=$R_2\;\;6.00\,\Omega$,*-*] (4.8,0);
+  \draw (7.0,3.8) to[R=$R_3\;\;6.00\,\Omega$] (7.0,0);
+  % Bottom rail: R4 = 2.00 Ohm
+  \draw (7.0,0) -- (4.0,0) to[R=$R_4\;\;2.00\,\Omega$] (1.0,0) -- (0,0);
+\end{circuitikz}
+\caption{Series--parallel circuit of Practice Problem~B.}
+\end{figure}
+
+\begin{solution}
+We follow the five-step series--parallel reduction strategy from the reviewer:
+
+\step{1}{(a) Reduce the parallel pair and find total resistance.}
+Because $R_2$ and $R_3$ share the same top and bottom nodes, their equivalent parallel resistance $R_p$ is:
+\[
+R_p = \frac{R_2 R_3}{R_2 + R_3} = \frac{(6.00)(6.00)}{6.00 + 6.00} = \frac{36.0}{12.0} = \SI{3.00}{\ohm}.
+\]
+(Shortcut: two equal resistors $R$ in parallel always have $R_p = R/2$.)
+Next, add the external series resistors and the internal resistance $r$:
+\begin{align*}
+R_{\text{ext}} &= R_1 + R_p + R_4 = 4.00 + 3.00 + 2.00 = \SI{9.00}{\ohm},\\
+R_{\text{total}} &= r + R_{\text{ext}} = 1.00 + 9.00 = \boxed{\SI{10.0}{\ohm}}.
+\end{align*}
+
+\step{2}{(b) Find the current delivered by the battery.}
+\[
+I = \frac{\emf}{R_{\text{total}}} = \frac{\SI{20.0}{\volt}}{\SI{10.0}{\ohm}} = \boxed{\SI{2.00}{\ampere}}.
+\]
+(Note: the battery's terminal voltage is $\Delta V_{\text{term}} = \emf - Ir = 20.0 - (2.00)(1.00) = \SI{18.0}{\volt}$, which matches $I R_{\text{ext}} = (2.00)(9.00) = \SI{18.0}{\volt}$.)
+
+\step{3}{(c) Work backward: potential difference across and currents in $R_2$ and $R_3$.}
+The full battery current $I = \SI{2.00}{\ampere}$ enters the parallel pair of equivalent resistance $R_p = \SI{3.00}{\ohm}$, so the shared voltage across both $R_2$ and $R_3$ is:
+\[
+\Delta V_2 = \Delta V_3 = I R_p = (\SI{2.00}{\ampere})(\SI{3.00}{\ohm}) = \boxed{\SI{6.00}{\volt}}.
+\]
+Now use Ohm's law on each parallel branch:
+\[
+I_2 = \frac{\Delta V_2}{R_2} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}},\qquad
+I_3 = \frac{\Delta V_3}{R_3} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}}.
+\]
+Check junction rule: $I_2 + I_3 = 1.00 + 1.00 = \SI{2.00}{\ampere} = I$\checkok. Also check loop voltages: $V_r + V_1 + V_p + V_4 = 2.00 + 8.00 + 6.00 + 4.00 = \SI{20.0}{\volt} = \emf$\checkok.
+
+\step{4}{(d) Total power delivered by the battery and energy-balance check.}
+The total power supplied by the battery's EMF is:
+\[
+P_{\text{total}} = \emf I = (\SI{20.0}{\volt})(\SI{2.00}{\ampere}) = \boxed{\SI{40.0}{\watt}}.
+\]
+(Out of this $\SI{40.0}{\watt}$, internal resistance wastes $I^2 r = (2.00)^2(1.00) = \SI{4.00}{\watt}$, leaving net power $(\Delta V_{\text{term}})I = (18.0)(2.00) = \SI{36.0}{\watt}$ for the external circuit.)
+
+\emph{Step~5 check (sum of all $I^2 R$):}
+\begin{align*}
+P_r + P_1 + P_2 + P_3 + P_4
+&= (2.00)^2(1.00) + (2.00)^2(4.00) + (1.00)^2(6.00) \\
+&\quad + (1.00)^2(6.00) + (2.00)^2(2.00) \\
+&= 4.00 + 16.0 + 6.00 + 6.00 + 8.00 = \SI{40.0}{\watt} = \emf I\checkok.
+\end{align*}
+
+\finalans{(a) $R_{\text{total}} = \SI{10.0}{\ohm}$ ($R_{\text{ext}} = \SI{9.00}{\ohm}$); (b) $I = \SI{2.00}{\ampere}$; (c) $\Delta V_2 = \Delta V_3 = \SI{6.00}{\volt}$, $I_2 = I_3 = \SI{1.00}{\ampere}$; (d) $P_{\text{total}} = \SI{40.0}{\watt}$.}
+\end{solution}

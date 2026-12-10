@@ -1,0 +1,36 @@
+% =====================================================================
+%  PHYSICS 82A -- Final Exam Reviewer: Complete Solutions
+%  Covers every question in Physics 82 Final Exam Reviewer.pdf plus
+%  both handwritten Kirchhoff sample sheets.
+%  Build: latexmk -pdf -outdir=build reviewer-solutions.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\newcommand{\NotesNumber}{3}
+\newcommand{\NotesKind}{Final Exam Reviewer -- Solutions}
+\newcommand{\NotesShortTitle}{Reviewer Solutions}
+\newcommand{\NotesPdfTitle}{PHYSICS 82A Final Exam Reviewer -- Complete Solutions}
+\input{../../src/shared/preamble.tex}
+
+\begin{document}
+\pagenumbering{roman}
+
+\makenotestitle{Final Exam Reviewer}
+  {Complete Verified Solutions \& Pattern Breakdown}
+  {Physics 82A -- Final Examination}
+  {\textbf{About this volume.} This document contains full, step-by-step solutions to every item in \emph{Physics 82 Final Exam Reviewer.pdf} (Section~8 Multiple-Choice Questions~1--20, Practice Problem~A, and Practice Problem~B) together with verified, annotated transcriptions and strategy breakdowns for both handwritten Kirchhoff sample sheets.\par\medskip
+   \textbf{Companion practice workbook.} After studying these solutions, work through \emph{02-Pattern-Practice-Sets.pdf}, which provides two full 20-question conceptual drills, 8 worked-example quantitative drills, 6 series--parallel drills, 9 Kirchhoff drills across all four circuit topologies, and a 50-point timed mini-final exam.\par\medskip
+   \textbf{Constants.} $\ke=\kval$;\par
+   $\eps_0=\eoval$;\par
+   $e=\eC$,\quad $m_e=\SI{9.11e-31}{\kilo\gram}$,\quad $m_p=\SI{1.67e-27}{\kilo\gram}$.\par\medskip
+   Every numerical result and energy balance has been verified by \texttt{verify\_all.py}.}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{solutions/01-mcq-solutions}
+\input{solutions/02-practice-problems}
+\input{solutions/03-handwritten-samples}
+
+\end{document}
