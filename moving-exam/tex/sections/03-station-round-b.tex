@@ -1,0 +1,202 @@
+% =====================================================================
+\section{Practice Station Round B}\label{me:roundB}
+% =====================================================================
+\textit{A second set of twenty stations with different twists: working backward to an unknown, checking a value against its tolerance or accepted value, and comparing two cases. Each answer follows its question.}
+
+% ---------------------------------------------------------------------
+\subsection{Thermal Expansion (Stations B1--B3)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B1: Predict the expansion]\label{me:b1}
+An aluminum rod ($\alpha=23.4\times10^{-6}/^\circ$C) is $\SI{1.50}{\meter}$ long. Its temperature rises by $\SI{60}{\degreeCelsius}$. Find $\Delta L$ in millimetres.
+\end{problem}
+\begin{solution}
+$\Delta L=\alpha L_0\Delta T=(23.4\times10^{-6})(1.50)(60)=\SI{2.11e-3}{\meter}=\boxed{\SI{2.11}{\milli\meter}}$.
+\end{solution}
+
+\begin{problem}[Station B2: Percent error]\label{me:b2}
+A student measures $\alpha=18.5\times10^{-6}/^\circ$C for a copper rod (accepted $17.6\times10^{-6}/^\circ$C). Compute the percent error.
+\end{problem}
+\begin{solution}
+$\%\ \text{error}=\dfrac{\abs{18.5-17.6}}{17.6}\times100=\boxed{5.1\%}$.
+\end{solution}
+
+\begin{problem}[Station B3: Heat versus temperature change]\label{me:b3}
+Two identical steel rods start at the same temperature. Rod A receives twice as much heat as rod B, but both end up $\SI{50}{\degreeCelsius}$ warmer (rod A lost more heat to the air). Which rod expands more?
+\end{problem}
+\begin{solution}
+\textbf{They expand equally.} $\Delta L=\alpha L_0\Delta T$ depends on the temperature change, not on the heat input; same metal, same $L_0$, same $\Delta T$ means the same $\Delta L$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Calorimetry (Stations B4--B6)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B4: Unequal masses]\label{me:b4}
+$\SI{300}{\gram}$ of water at $\SI{90}{\degreeCelsius}$ is mixed with $\SI{100}{\gram}$ of water at $\SI{10}{\degreeCelsius}$.
+(a) Find the final temperature. (b) Show that heat lost equals heat gained.
+\end{problem}
+\begin{solution}
+(a) $T=\dfrac{(300)(90)+(100)(10)}{400}=\boxed{\SI{70}{\degreeCelsius}}$.
+(b) Lost: $(300)(1.00)(90-70)=\SI{6000}{\calorie}$. Gained: $(100)(1.00)(70-10)=\SI{6000}{\calorie}$ \checkmark.
+\end{solution}
+
+\begin{problem}[Station B5: Unknown mass]\label{me:b5}
+Hot water at $\SI{60}{\degreeCelsius}$ is added to $\SI{200}{\gram}$ of water at $\SI{20}{\degreeCelsius}$. The mixture ends at $\SI{30}{\degreeCelsius}$. How much hot water was added?
+\end{problem}
+\begin{solution}
+$m(60-30)=200(30-20)\Rightarrow m=\dfrac{2000}{30}=\boxed{\SI{66.7}{\gram}}$.
+\end{solution}
+
+\begin{problem}[Station B6: Hot copper into water]\label{me:b6}
+A $\SI{50}{\gram}$ copper block ($c=\SI{0.092}{\calorie\per\gram\per\degreeCelsius}$) at $\SI{200}{\degreeCelsius}$ is dropped into $\SI{100}{\gram}$ of water at $\SI{20}{\degreeCelsius}$. Find the final temperature.
+\end{problem}
+\begin{solution}
+$50(0.092)(200-T)=100(1.00)(T-20)\Rightarrow 920-4.6T=100T-2000\Rightarrow T=\dfrac{2920}{104.6}=\boxed{\SI{27.9}{\degreeCelsius}}$.
+The water warms only a little because copper's specific heat is much smaller than water's.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Electric Field (Stations B7--B9)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B7: Find the charge]\label{me:b7}
+The potential $\SI{0.20}{\meter}$ from a point charge is $\SI{45}{\volt}$.
+(a) Find the charge. (b) Find the field magnitude at that point.
+\end{problem}
+\begin{solution}
+(a) $q=\dfrac{Vr}{k}=\dfrac{(45)(0.20)}{9.0\times10^9}=\boxed{\SI{1.0e-9}{\coulomb}=+\SI{1.0}{\nano\coulomb}}$.
+(b) $E=\dfrac{kq}{r^2}=\dfrac{V}{r}=\dfrac{45}{0.20}=\boxed{\SI{225}{\newton\per\coulomb}}$.
+\end{solution}
+
+\begin{problem}[Station B8: Find the distance]\label{me:b8}
+Around a $+\SI{4.0}{\nano\coulomb}$ charge, at what distance is $E=\SI{100}{\newton\per\coulomb}$? What is $V$ there?
+\end{problem}
+\begin{solution}
+$r=\sqrt{\dfrac{kq}{E}}=\sqrt{\dfrac{36}{100}}=\boxed{\SI{0.60}{\meter}}$; $V=\dfrac{kq}{r}=\dfrac{36}{0.60}=\boxed{\SI{60}{\volt}}$.
+\end{solution}
+
+\begin{problem}[Station B9: Two like charges]\label{me:b9}
+Two $+\SI{1.0}{\nano\coulomb}$ charges are $\SI{0.40}{\meter}$ apart.
+(a) Find $E$ and $V$ at the midpoint. (b) Do any field lines connect the two charges?
+\end{problem}
+\begin{solution}
+(a) The two fields are equal and opposite: $\boxed{E=0}$. The potentials add as numbers: $V=2\dfrac{kq}{r}=2\dfrac{9.0}{0.20}=\boxed{\SI{90}{\volt}}$. So $E=0$ does not mean $V=0$.
+(b) \textbf{No}: lines start on each $+$ charge and bend away from each other, ending far away (on negative charges elsewhere).
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Heating Effect (Stations B10--B11)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B10: Measuring $J$]\label{me:b10}
+A heater at $\SI{5.0}{\volt}$ and $\SI{2.0}{\ampere}$ runs for $\SI{420}{\second}$ and warms $\SI{250}{\gram}$ of water by $\SI{4.0}{\degreeCelsius}$.
+(a) Compute the experimental $J$. (b) Compute the percent error against $\SI{4.186}{\joule\per\calorie}$.
+\end{problem}
+\begin{solution}
+(a) $E=VIt=(5.0)(2.0)(420)=\SI{4200}{\joule}$; $Q=mc\Delta T=(250)(1.00)(4.0)=\SI{1000}{\calorie}$; $J=E/Q=\boxed{\SI{4.20}{\joule\per\calorie}}$.
+(b) $\dfrac{\abs{4.20-4.186}}{4.186}\times100=\boxed{0.33\%}$.
+\end{solution}
+
+\begin{problem}[Station B11: How long to heat?]\label{me:b11}
+A current of $\SI{3.0}{\ampere}$ flows through a $\SI{5.0}{\ohm}$ heater placed in $\SI{400}{\gram}$ of water. How long does it take to warm the water from $\SI{25}{\degreeCelsius}$ to $\SI{35}{\degreeCelsius}$? (Assume no heat loss.)
+\end{problem}
+\begin{solution}
+$P=I^2R=(3.0)^2(5.0)=\SI{45}{\watt}$. Heat needed: $Q=(400)(1.00)(10)=\SI{4000}{\calorie}=\SI{16744}{\joule}$.
+$t=\dfrac{E}{P}=\dfrac{16744}{45}=\boxed{\SI{372}{\second}}$ (about $\SI{6.2}{\minute}$).
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Series and Parallel Circuits (Stations B12--B14)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B12: Unknown series resistor]\label{me:b12}
+A $\SI{9.0}{\volt}$ source drives $\SI{0.30}{\ampere}$ through $R_1=\SI{10}{\ohm}$ in series with an unknown $R_2$.
+(a) Find $R_2$. (b) Find the voltage across $R_2$.
+\end{problem}
+\begin{solution}
+(a) $R_{\text{eq}}=9.0/0.30=\SI{30}{\ohm}$, so $R_2=30-10=\boxed{\SI{20}{\ohm}}$.
+(b) $V_2=(0.30)(20)=\boxed{\SI{6.0}{\volt}}$.
+\end{solution}
+
+\begin{problem}[Station B13: Adding a parallel branch]\label{me:b13}
+Two $\SI{30}{\ohm}$ resistors are in parallel across $\SI{6.0}{\volt}$. A third $\SI{30}{\ohm}$ resistor is then added in parallel.
+(a) Find $R_{\text{eq}}$ and the total current before and after. (b) Does the current in each original resistor change?
+\end{problem}
+\begin{solution}
+(a) Before: $R_{\text{eq}}=\SI{15}{\ohm}$, $I=\SI{0.40}{\ampere}$. After: $R_{\text{eq}}=\boxed{\SI{10}{\ohm}}$, $I=\boxed{\SI{0.60}{\ampere}}$.
+(b) \textbf{No}: each branch still has the full $\SI{6.0}{\volt}$, so each carries $6.0/30=\SI{0.20}{\ampere}$. The total rises because there is one more path.
+\end{solution}
+
+\begin{problem}[Station B14: Series-parallel, both branch currents]\label{me:b14}
+$R_1=\SI{12}{\ohm}$ is in series with $R_2=\SI{20}{\ohm}$ in parallel with $R_3=\SI{30}{\ohm}$, across $\SI{12}{\volt}$.
+(a) Compute $R_{\text{eq}}$ and the total current. (b) Compute the currents in $R_2$ and $R_3$.
+\end{problem}
+\begin{solution}
+(a) $R_{23}=\dfrac{(20)(30)}{50}=\SI{12}{\ohm}$; $R_{\text{eq}}=12+12=\boxed{\SI{24}{\ohm}}$; $I=12/24=\boxed{\SI{0.50}{\ampere}}$.
+(b) $V_{23}=(0.50)(12)=\SI{6.0}{\volt}$: $I_2=6.0/20=\boxed{\SI{0.30}{\ampere}}$, $I_3=6.0/30=\boxed{\SI{0.20}{\ampere}}$ ($0.30+0.20=0.50$ \checkmark).
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Multimeters and Resistors (Stations B15--B17)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B15: Silver band]\label{me:b15}
+A resistor has the bands green, blue, red, silver. (Green $=5$, blue $=6$, red $=2$, silver $=\pm10\%$.)
+(a) State the resistance and tolerance. (b) State the allowed range.
+\end{problem}
+\begin{solution}
+(a) $56\times10^2=\boxed{\SI{5600}{\ohm}=\SI{5.6}{\kilo\ohm}}$, $\boxed{\pm10\%}$.
+(b) $\boxed{\SI{5040}{\ohm}\text{ to }\SI{6160}{\ohm}}$.
+\end{solution}
+
+\begin{problem}[Station B16: Write the bands]\label{me:b16}
+(a) Give the four bands of a $\SI{4.7}{\kilo\ohm}$ $\pm5\%$ resistor and of a $\SI{100}{\ohm}$ $\pm5\%$ resistor.
+(b) A multimeter on continuity touches both ends of a good fuse. What do you observe?
+\end{problem}
+\begin{solution}
+(a) $4700=47\times10^2$: \textbf{yellow, violet, red, gold}. $100=10\times10^1$: \textbf{brown, black, brown, gold}.
+(b) The meter \textbf{beeps}: a good fuse is a closed path.
+\end{solution}
+
+\begin{problem}[Station B17: Meter settings]\label{me:b17}
+(a) State the setting and connection for measuring (i) the current through a lamp, (ii) the voltage across it, (iii) the resistance of a resistor.
+(b) What current flows when a $\SI{9.0}{\volt}$ battery is connected to an $\SI{18}{\kilo\ohm}$ resistor?
+\end{problem}
+\begin{solution}
+(a) (i) \textbf{Amps}, in \textbf{series}; (ii) \textbf{DC volts}, in \textbf{parallel} across the lamp; (iii) \textbf{ohms}, with the resistor out of the circuit (no power applied).
+(b) $I=9.0/18\,000=\boxed{\SI{5.0e-4}{\ampere}=\SI{0.50}{\milli\ampere}}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Ohm's Law (Stations B18--B19)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B18: Constant current]\label{me:b18}
+The current is held at $\SI{0.050}{\ampere}$ while $R$ takes the values $20$, $40$ and $\SI{60}{\ohm}$. Find the voltage for each and state the relationship.
+\end{problem}
+\begin{solution}
+$V=IR$: $\boxed{\SI{1.0}{\volt}}$, $\boxed{\SI{2.0}{\volt}}$, $\boxed{\SI{3.0}{\volt}}$. At constant $I$, $V$ is \textbf{directly proportional} to $R$.
+\end{solution}
+
+\begin{problem}[Station B19: Compare two circuits]\label{me:b19}
+(a) The computed current is $\SI{25.0}{\milli\ampere}$ and the measured current is $\SI{24.0}{\milli\ampere}$. Find the percent difference.
+(b) Battery A has half the voltage of battery B but drives twice the current. Compare the resistances.
+\end{problem}
+\begin{solution}
+(a) $\dfrac{\abs{25.0-24.0}}{24.5}\times100=\boxed{4.1\%}$.
+(b) $R_A=\dfrac{V_B/2}{2I_B}=\dfrac14\dfrac{V_B}{I_B}$, so $\boxed{R_A=\tfrac14R_B}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Magnetism (Station B20)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station B20: Broken magnet and crossing lines]\label{me:b20}
+(a) A bar magnet is cut into three pieces. How many N poles are there now?
+(b) Why can two magnetic field lines never cross?
+\end{problem}
+\begin{solution}
+(a) \textbf{Three}: each piece is a complete magnet with its own N and S pole.
+(b) The field has a single direction at each point (the way a compass points there); crossing lines would give two directions at one point.
+\end{solution}
