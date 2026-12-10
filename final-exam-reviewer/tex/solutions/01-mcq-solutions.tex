@@ -1,7 +1,221 @@
 % =====================================================================
 \section{Section 8 Multiple-Choice Solutions (Q1--Q20)}\label{sol:mcq}
 % =====================================================================
-\textit{Complete answers, governing laws, and classic exam traps for all 20 multiple-choice questions in \emph{Physics 82 Final Exam Reviewer.pdf}.}
+\textit{All 20 multiple-choice questions of \emph{Physics 82 Final Exam Reviewer.pdf}, copied in full with their four choices. The answer, explanation and exam trap come right after each question. Cover the answer, choose, then check. A quick answer key is at the end of this section.}
+
+\subsection{Questions and Answers}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=7pt]
+\item Two opposite point charges are slowly pulled farther apart. What happens to the electric potential energy of the pair?
+  \\ (A) It decreases, because the attractive force becomes weaker.
+  \\ (B) It stays the same, because the magnitudes of the charges do not change.
+  \\ (C) It increases, because work is done against the attractive force.
+  \\ (D) It increases, because the force between the charges becomes stronger.
+
+  \textbf{Answer: (C) It increases, because work is done against the attractive force.}
+
+  \textbf{Explanation.} For opposite charges ($q_1 q_2 < 0$), $U = \ke q_1 q_2 / r$ is \emph{negative}. As $r$ increases, the magnitude $\abs{U}$ becomes smaller, meaning $U$ becomes \emph{less negative} (closer to zero) --- therefore $U$ \textbf{increases}. Physically, you must pull against their mutual attraction, doing positive external work $\Delta U = W_{\text{ext}} > 0$.
+
+  \emph{Exam trap:} Confusing ``smaller magnitude'' with ``smaller value.'' Going from $-\SI{10}{\joule}$ to $-\SI{4}{\joule}$ is an \emph{increase} of $+\SI{6}{\joule}$!
+
+\item An electron is released from rest in an electric field. Which statement is correct?
+  \\ (A) It moves toward higher potential, and its potential energy decreases.
+  \\ (B) It moves toward higher potential, and its potential energy increases.
+  \\ (C) It moves toward lower potential, and its potential energy decreases.
+  \\ (D) It moves toward lower potential, and its potential energy increases.
+
+  \textbf{Answer: (A) It moves toward higher potential, and its potential energy decreases.}
+
+  \textbf{Explanation.} Any charge released from rest accelerates in the direction that lowers its potential energy ($\Delta U < 0$, converting $U$ into kinetic energy $K$). Because $\Delta U = q\,\Delta V$ and an electron has $q = -e < 0$, getting $\Delta U < 0$ requires $\Delta V > 0$ (higher potential). (Equivalently, $\vF = -e\vE$ pushes the electron opposite to $\vE$, and moving opposite to $\vE$ goes toward higher $V$.)
+
+  \emph{Exam trap:} Assuming every charge moves toward lower $V$. Only \emph{positive} charges naturally move toward lower $V$; \emph{negative} charges spontaneously move toward \emph{higher} $V$.
+
+\item Which statement about equipotential surfaces is correct?
+  \\ (A) The electric field is tangent to the surface at every point.
+  \\ (B) The potential changes steadily along the surface.
+  \\ (C) The electric field is zero everywhere on the surface.
+  \\ (D) No work is needed to move a charge along the surface, and the field is perpendicular to it.
+
+  \textbf{Answer: (D) No work is needed to move a charge along the surface, and the field is perpendicular to it.}
+
+  \textbf{Explanation.} Along an equipotential surface, $\Delta V = 0$ everywhere, so $W = q\,\Delta V = 0$. If $\vE$ had any component parallel to the surface, moving a charge along that direction would require work ($\vF\cdot\dd\mathbf{s} \neq 0$), contradicting $\Delta V = 0$. Hence $\vE \perp$ equipotential surfaces everywhere.
+
+\item A solid conductor is in electrostatic equilibrium. Which statement is correct?
+  \\ (A) Excess charge is spread evenly throughout its volume.
+  \\ (B) The electric field inside is zero, and any excess charge sits on its surface.
+  \\ (C) The electric field just outside the surface is zero as well.
+  \\ (D) The electric field just outside the surface is parallel to it.
+
+  \textbf{Answer: (B) The electric field inside is zero, and any excess charge sits on its surface.}
+
+  \textbf{Explanation.} In electrostatic equilibrium, free charges have finished moving so $\vE = \vzero$ everywhere inside the conducting material; by Gauss's law, any net excess charge must reside entirely on the outer surface, and just outside the surface $\vE$ is perpendicular to the surface (not zero and not parallel).
+
+\item The plate separation of an air-filled parallel-plate capacitor is doubled while everything else stays the same. Its capacitance:
+  \\ (A) is halved, because $C$ is inversely proportional to $d$.
+  \\ (B) doubles, because the plates have more room between them.
+  \\ (C) is quartered, because the field depends on $d^2$.
+  \\ (D) stays the same, because the plate area is unchanged.
+
+  \textbf{Answer: (A) is halved, because $C$ is inversely proportional to $d$.}
+
+  \textbf{Explanation.} For a parallel-plate capacitor, $C = \eps_0 A / d$. Keeping $A$ and $\eps_0$ constant while replacing $d \to 2d$ gives $C' = \eps_0 A / (2d) = \tfrac12 C$.
+
+\item A capacitor stays connected to a battery while its plates are pulled apart. The stored energy:
+  \\ (A) increases, because work is done pulling the plates apart.
+  \\ (B) increases, because more charge flows onto the plates.
+  \\ (C) decreases, because the capacitance falls while the voltage stays fixed.
+  \\ (D) stays the same, because the battery voltage is fixed.
+
+  \textbf{Answer: (C) decreases, because the capacitance falls while the voltage stays fixed.}
+
+  \textbf{Explanation.} Because the battery stays connected, $\Delta V$ is fixed. Pulling the plates apart doubles/increases $d$, so $C = \eps_0 A/d$ decreases. Using $U = \tfrac12 C(\Delta V)^2$ (the formula with the constant quantity $\Delta V$!), $U$ decreases in direct proportion to $C$.
+
+  \emph{Exam trap:} Using $U = Q^2/(2C)$ blindly and claiming ``$C$ drops so $U$ rises.'' Here $Q = C\,\Delta V$ is \emph{not} constant because charge flows back into the battery! Always check first: \textbf{connected $\Rightarrow \Delta V$ fixed}; \textbf{disconnected $\Rightarrow Q$ fixed}.
+
+\item Compared with its individual members, the equivalent capacitance of capacitors connected in series is:
+  \\ (A) the sum of the capacitances.
+  \\ (B) larger than the largest capacitance.
+  \\ (C) between the smallest and the largest capacitance.
+  \\ (D) smaller than the smallest capacitance.
+
+  \textbf{Answer: (D) smaller than the smallest capacitance.}
+
+  \textbf{Explanation.} For series capacitors, $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots > \dfrac{1}{C_{\min}}$, so $C_{\text{eq}} < C_{\min}$ (physically, series connection acts like adding plate separations, reducing capacitance).
+
+\item The length and the diameter of a wire are both doubled (same material). Its resistance:
+  \\ (A) doubles.
+  \\ (B) is halved.
+  \\ (C) stays the same.
+  \\ (D) is quartered.
+
+  \textbf{Answer: (B) is halved.}
+
+  \textbf{Explanation.} Resistance is $R = \rho L / A$ with $A = \pi (D/2)^2 \propto D^2$. Doubling $L$ ($L' = 2L$) and doubling $D$ ($D' = 2D \Rightarrow A' = 4A$) gives:
+  \[
+  R' = \rho\frac{2L}{4A} = \frac12\left(\rho\frac{L}{A}\right) = \frac12 R.
+  \]
+  \emph{Exam trap:} Thinking ``double $L$, double diameter, they cancel!'' Area scales with $D^2$ ($4\times$), not $D$ ($2\times$).
+
+\item As the temperature of a metal wire increases, its resistivity:
+  \\ (A) decreases, because more free electrons are released.
+  \\ (B) stays the same, because it is a property of the material.
+  \\ (C) increases, because the wire becomes longer.
+  \\ (D) increases, because stronger atomic vibrations scatter the charge carriers more.
+
+  \textbf{Answer: (D) increases, because stronger atomic vibrations scatter the charge carriers more.}
+
+  \textbf{Explanation.} In metals, higher temperature increases the amplitude of lattice ion vibrations, causing more frequent collisions with conduction electrons and raising $\rho$ according to $\rho(T) \approx \rho_0(1 + \alpha\,\Delta T)$ ($\alpha > 0$). (Option C names geometric expansion, which changes $R$ slightly via $L/A$, not the material resistivity $\rho$.)
+
+\item Which expression does NOT give the power dissipated in a resistor $R$ carrying current $I$ with potential difference $V$ across it?
+  \\ (A) $IR^2$
+  \\ (B) $IV$
+  \\ (C) $I^2R$
+  \\ (D) $V^2/R$
+
+  \textbf{Answer: (A) $IR^2$.}
+
+  \textbf{Explanation.} Starting from $P = IV$ and Ohm's law $V = IR$, the three valid expressions are $P = IV = I^2 R = V^2/R$. Checking units of (A): $\mathrm{A}\cdot\Omega^2 = \mathrm{V}\cdot\Omega \neq \mathrm{W}$.
+
+\item A heater of fixed resistance is connected to twice the voltage. The power it dissipates becomes:
+  \\ (A) four times as large.
+  \\ (B) twice as large.
+  \\ (C) the same.
+  \\ (D) half as large.
+
+  \textbf{Answer: (A) four times as large.}
+
+  \textbf{Explanation.} With $R$ fixed and $V$ doubled, use $P = V^2/R$: $P' = (2V)^2/R = 4(V^2/R) = 4P$.
+
+\item A battery with internal resistance supplies a larger and larger current. Its terminal voltage:
+  \\ (A) rises above the emf.
+  \\ (B) falls further below the emf, because more voltage is lost across the internal resistance.
+  \\ (C) stays equal to the emf.
+  \\ (D) falls to zero as soon as any current flows.
+
+  \textbf{Answer: (B) falls further below the emf, because more voltage is lost across the internal resistance.}
+
+  \textbf{Explanation.} For a discharging battery, $\Delta V = \emf - Ir$. As $I$ increases, the internal drop $Ir$ grows, so the terminal voltage $\Delta V$ drops further below $\emf$.
+
+\item Another resistor is connected in parallel with a resistor that is already connected to a battery. The total resistance of the circuit:
+  \\ (A) increases, because there is more material for the current to cross.
+  \\ (B) increases only if the new resistor is larger than the old one.
+  \\ (C) stays the same, because the battery voltage is unchanged.
+  \\ (D) decreases, because the current has an additional path.
+
+  \textbf{Answer: (D) decreases, because the current has an additional path.}
+
+  \textbf{Explanation.} Adding a resistor in parallel adds another conducting path between the same two terminals: $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} > \dfrac{1}{R_1}$, so $R_{\text{eq}} < R_1$.
+
+\item Three identical bulbs are connected in parallel to a battery, and one bulb burns out. The other two bulbs:
+  \\ (A) go out as well, because the circuit is broken.
+  \\ (B) keep their brightness, because each still has the full battery voltage.
+  \\ (C) glow dimmer, because there is less total current.
+  \\ (D) glow brighter, because the current is shared by fewer bulbs.
+
+  \textbf{Answer: (B) keep their brightness, because each still has the full battery voltage.}
+
+  \textbf{Explanation.} Each bulb in parallel is connected directly across the ideal battery terminals ($\Delta V = \emf$), independently of the other branches. When one branch opens, each remaining bulb still receives $\Delta V = \emf$, so its current $I = \emf/R$ and power $P = \emf^2/R$ are unchanged (only the total current from the battery decreases).
+
+\item In the loop rule, the potential change when going through a resistor opposite to the assumed current direction is:
+  \\ (A) $-IR$, because the potential always drops across a resistor.
+  \\ (B) zero, because resistors only limit the current.
+  \\ (C) $+\emf$, because the loop passes a source.
+  \\ (D) $+IR$, because the potential rises when going against the current.
+
+  \textbf{Answer: (D) $+IR$, because the potential rises when going against the current.}
+
+  \textbf{Explanation.} Conventional current flows from higher potential to lower potential through a resistor (a drop of $-IR$ when moving \emph{with} $I$). Travelling \emph{opposite} to $I$ moves from the downstream (lower-$V$) side to the upstream (higher-$V$) side, giving a potential rise of $+IR$.
+
+\item Solving Kirchhoff's equations gives a negative value for one branch current. This means:
+  \\ (A) the junction rule was violated.
+  \\ (B) the current actually flows opposite to the assumed arrow.
+  \\ (C) the loop equations are inconsistent.
+  \\ (D) that branch carries no current.
+
+  \textbf{Answer: (B) the current actually flows opposite to the assumed arrow.}
+
+  \textbf{Explanation.} Your assumed arrows simply set the sign convention for the algebra. A negative numerical result means the magnitude $\abs{I}$ is exact, and the true physical current flows in the direction opposite to your arrow. (We will see this directly in Practice Problem~A!)
+
+\item What does electrostatic screening by water and mobile ions do to the electric field of a charged biomolecule such as DNA?
+  \\ (A) It weakens and shortens the range of the field, keeping interactions local and specific.
+  \\ (B) It strengthens the field and extends its range.
+  \\ (C) It cancels the charge of the molecule completely.
+  \\ (D) It makes the field uniform around the molecule.
+
+  \textbf{Answer: (A) It weakens and shortens the range of the field, keeping interactions local and specific.}
+
+  \textbf{Explanation.} Polar water molecules orient and mobile counter-ions cluster around the charged phosphate backbone of DNA, partially neutralizing its field at a distance and restricting electrostatic interactions to short, specific ranges.
+
+\item The two pads of a defibrillator behave most like:
+  \\ (A) two point charges with a radial field.
+  \\ (B) a magnet whose field lines loop around the chest.
+  \\ (C) capacitor plates, with a nearly uniform field between them and current following the field lines.
+  \\ (D) a single charged sphere whose field falls off as $1/r^2$.
+
+  \textbf{Answer: (C) capacitor plates, with a nearly uniform field between them and current following the field lines.}
+
+  \textbf{Explanation.} Placed on opposite sides of the chest, the two conducting pads act like parallel capacitor plates creating a nearly uniform electric field through the torso; current follows those field lines through the heart muscle to depolarize cells simultaneously.
+
+\item During recovery (repolarization) of a heart cell:
+  \\ (A) $\text{Na}^+$ rushes in faster than before.
+  \\ (B) $\text{Cl}^-$ leaves the cell.
+  \\ (C) the large negative molecules leave the cell.
+  \\ (D) the $\text{Na}^+$ gate closes and $\text{K}^+$ flows out, returning the inside to about $-\SI{90}{\milli\volt}$.
+
+  \textbf{Answer: (D) the $\text{Na}^+$ gate closes and $\text{K}^+$ flows out, returning the inside to about $-\SI{90}{\milli\volt}$.}
+
+  \textbf{Explanation.} At rest, the inside is $-\SI{90}{\milli\volt}$. During firing (depolarization), $\text{Na}^+$ rushes \emph{in} ($+\SI{20}{\milli\volt}$). During recovery (repolarization), the $\text{Na}^+$ gate closes, $\text{K}^+$ channels open, and $\text{K}^+$ flows \emph{out}, restoring the $-\SI{90}{\milli\volt}$ resting state. $\text{Cl}^-$ and large intracellular negative molecules do not move.
+
+\item During depolarization, the dipole moment of the heart points:
+  \\ (A) from the resting ($+$) region toward the fired ($-$) region.
+  \\ (B) perpendicular to the direction the wave travels.
+  \\ (C) from the fired ($-$) region toward the resting ($+$) region, along the direction the wave travels.
+  \\ (D) nowhere, because the net charge is zero so there is no dipole.
+
+  \textbf{Answer: (C) from the fired ($-$) region toward the resting ($+$) region, along the direction the wave travels.}
+
+  \textbf{Explanation.} When part of the tissue fires, its outer surface becomes negative ($-$) relative to the still-resting ($+$) region ahead of the wave. In physics, the electric dipole vector points from $-$ to $+$, which matches the forward direction of propagation of the depolarization wave.
+\end{enumerate}
 
 \subsection{Quick Answer Key (Q1--Q20)}
 
@@ -18,139 +232,6 @@
 \end{tabular}
 \end{center}
 
-\subsection{Detailed Solutions with Exam Traps}
-
-\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=7pt]
-\item \textit{Two opposite point charges are slowly pulled farther apart. What happens to the electric potential energy of the pair?}
-
-  \textbf{Answer: (C) It increases, because work is done against the attractive force.}
-
-  \textbf{Explanation.} For opposite charges ($q_1 q_2 < 0$), $U = \ke q_1 q_2 / r$ is \emph{negative}. As $r$ increases, the magnitude $\abs{U}$ becomes smaller, meaning $U$ becomes \emph{less negative} (closer to zero) --- therefore $U$ \textbf{increases}. Physically, you must pull against their mutual attraction, doing positive external work $\Delta U = W_{\text{ext}} > 0$.
-
-  \emph{Exam trap:} Confusing ``smaller magnitude'' with ``smaller value.'' Going from $-\SI{10}{\joule}$ to $-\SI{4}{\joule}$ is an \emph{increase} of $+\SI{6}{\joule}$!
-
-\item \textit{An electron is released from rest in an electric field. Which statement is correct?}
-
-  \textbf{Answer: (A) It moves toward higher potential, and its potential energy decreases.}
-
-  \textbf{Explanation.} Any charge released from rest accelerates in the direction that lowers its potential energy ($\Delta U < 0$, converting $U$ into kinetic energy $K$). Because $\Delta U = q\,\Delta V$ and an electron has $q = -e < 0$, getting $\Delta U < 0$ requires $\Delta V > 0$ (higher potential). (Equivalently, $\vF = -e\vE$ pushes the electron opposite to $\vE$, and moving opposite to $\vE$ goes toward higher $V$.)
-
-  \emph{Exam trap:} Assuming every charge moves toward lower $V$. Only \emph{positive} charges naturally move toward lower $V$; \emph{negative} charges spontaneously move toward \emph{higher} $V$.
-
-\item \textit{Which statement about equipotential surfaces is correct?}
-
-  \textbf{Answer: (D) No work is needed to move a charge along the surface, and the field is perpendicular to it.}
-
-  \textbf{Explanation.} Along an equipotential surface, $\Delta V = 0$ everywhere, so $W = q\,\Delta V = 0$. If $\vE$ had any component parallel to the surface, moving a charge along that direction would require work ($\vF\cdot\dd\mathbf{s} \neq 0$), contradicting $\Delta V = 0$. Hence $\vE \perp$ equipotential surfaces everywhere.
-
-\item \textit{A solid conductor is in electrostatic equilibrium. Which statement is correct?}
-
-  \textbf{Answer: (B) The electric field inside is zero, and any excess charge sits on its surface.}
-
-  \textbf{Explanation.} In electrostatic equilibrium, free charges have finished moving so $\vE = \vzero$ everywhere inside the conducting material; by Gauss's law, any net excess charge must reside entirely on the outer surface, and just outside the surface $\vE$ is perpendicular to the surface (not zero and not parallel).
-
-\item \textit{The plate separation of an air-filled parallel-plate capacitor is doubled while everything else stays the same. Its capacitance:}
-
-  \textbf{Answer: (A) is halved, because $C$ is inversely proportional to $d$.}
-
-  \textbf{Explanation.} For a parallel-plate capacitor, $C = \eps_0 A / d$. Keeping $A$ and $\eps_0$ constant while replacing $d \to 2d$ gives $C' = \eps_0 A / (2d) = \tfrac12 C$.
-
-\item \textit{A capacitor stays connected to a battery while its plates are pulled apart. The stored energy:}
-
-  \textbf{Answer: (C) decreases, because the capacitance falls while the voltage stays fixed.}
-
-  \textbf{Explanation.} Because the battery stays connected, $\Delta V$ is fixed. Pulling the plates apart doubles/increases $d$, so $C = \eps_0 A/d$ decreases. Using $U = \tfrac12 C(\Delta V)^2$ (the formula with the constant quantity $\Delta V$!), $U$ decreases in direct proportion to $C$.
-
-  \emph{Exam trap:} Using $U = Q^2/(2C)$ blindly and claiming ``$C$ drops so $U$ rises.'' Here $Q = C\,\Delta V$ is \emph{not} constant because charge flows back into the battery! Always check first: \textbf{connected $\Rightarrow \Delta V$ fixed}; \textbf{disconnected $\Rightarrow Q$ fixed}.
-
-\item \textit{Compared with its individual members, the equivalent capacitance of capacitors connected in series is:}
-
-  \textbf{Answer: (D) smaller than the smallest capacitance.}
-
-  \textbf{Explanation.} For series capacitors, $\dfrac{1}{C_{\text{eq}}} = \dfrac{1}{C_1} + \dfrac{1}{C_2} + \dots > \dfrac{1}{C_{\min}}$, so $C_{\text{eq}} < C_{\min}$ (physically, series connection acts like adding plate separations, reducing capacitance).
-
-\item \textit{The length and the diameter of a wire are both doubled (same material). Its resistance:}
-
-  \textbf{Answer: (B) is halved.}
-
-  \textbf{Explanation.} Resistance is $R = \rho L / A$ with $A = \pi (D/2)^2 \propto D^2$. Doubling $L$ ($L' = 2L$) and doubling $D$ ($D' = 2D \Rightarrow A' = 4A$) gives:
-  \[
-  R' = \rho\frac{2L}{4A} = \frac12\left(\rho\frac{L}{A}\right) = \frac12 R.
-  \]
-  \emph{Exam trap:} Thinking ``double $L$, double diameter, they cancel!'' Area scales with $D^2$ ($4\times$), not $D$ ($2\times$).
-
-\item \textit{As the temperature of a metal wire increases, its resistivity:}
-
-  \textbf{Answer: (D) increases, because stronger atomic vibrations scatter the charge carriers more.}
-
-  \textbf{Explanation.} In metals, higher temperature increases the amplitude of lattice ion vibrations, causing more frequent collisions with conduction electrons and raising $\rho$ according to $\rho(T) \approx \rho_0(1 + \alpha\,\Delta T)$ ($\alpha > 0$). (Option C names geometric expansion, which changes $R$ slightly via $L/A$, not the material resistivity $\rho$.)
-
-\item \textit{Which expression does NOT give the power dissipated in a resistor $R$ carrying current $I$ with potential difference $V$ across it?}
-
-  \textbf{Answer: (A) $IR^2$.}
-
-  \textbf{Explanation.} Starting from $P = IV$ and Ohm's law $V = IR$, the three valid expressions are $P = IV = I^2 R = V^2/R$. Checking units of (A): $\mathrm{A}\cdot\Omega^2 = \mathrm{V}\cdot\Omega \neq \mathrm{W}$.
-
-\item \textit{A heater of fixed resistance is connected to twice the voltage. The power it dissipates becomes:}
-
-  \textbf{Answer: (A) four times as large.}
-
-  \textbf{Explanation.} With $R$ fixed and $V$ doubled, use $P = V^2/R$: $P' = (2V)^2/R = 4(V^2/R) = 4P$.
-
-\item \textit{A battery with internal resistance supplies a larger and larger current. Its terminal voltage:}
-
-  \textbf{Answer: (B) falls further below the emf, because more voltage is lost across the internal resistance.}
-
-  \textbf{Explanation.} For a discharging battery, $\Delta V = \emf - Ir$. As $I$ increases, the internal drop $Ir$ grows, so the terminal voltage $\Delta V$ drops further below $\emf$.
-
-\item \textit{Another resistor is connected in parallel with a resistor that is already connected to a battery. The total resistance of the circuit:}
-
-  \textbf{Answer: (D) decreases, because the current has an additional path.}
-
-  \textbf{Explanation.} Adding a resistor in parallel adds another conducting path between the same two terminals: $\dfrac{1}{R_{\text{eq}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} > \dfrac{1}{R_1}$, so $R_{\text{eq}} < R_1$.
-
-\item \textit{Three identical bulbs are connected in parallel to a battery, and one bulb burns out. The other two bulbs:}
-
-  \textbf{Answer: (B) keep their brightness, because each still has the full battery voltage.}
-
-  \textbf{Explanation.} Each bulb in parallel is connected directly across the ideal battery terminals ($\Delta V = \emf$), independently of the other branches. When one branch opens, each remaining bulb still receives $\Delta V = \emf$, so its current $I = \emf/R$ and power $P = \emf^2/R$ are unchanged (only the total current from the battery decreases).
-
-\item \textit{In the loop rule, the potential change when going through a resistor opposite to the assumed current direction is:}
-
-  \textbf{Answer: (D) $+IR$, because the potential rises when going against the current.}
-
-  \textbf{Explanation.} Conventional current flows from higher potential to lower potential through a resistor (a drop of $-IR$ when moving \emph{with} $I$). Travelling \emph{opposite} to $I$ moves from the downstream (lower-$V$) side to the upstream (higher-$V$) side, giving a potential rise of $+IR$.
-
-\item \textit{Solving Kirchhoff's equations gives a negative value for one branch current. This means:}
-
-  \textbf{Answer: (B) the current actually flows opposite to the assumed arrow.}
-
-  \textbf{Explanation.} Your assumed arrows simply set the sign convention for the algebra. A negative numerical result means the magnitude $\abs{I}$ is exact, and the true physical current flows in the direction opposite to your arrow. (We will see this directly in Practice Problem~A!)
-
-\item \textit{What does electrostatic screening by water and mobile ions do to the electric field of a charged biomolecule such as DNA?}
-
-  \textbf{Answer: (A) It weakens and shortens the range of the field, keeping interactions local and specific.}
-
-  \textbf{Explanation.} Polar water molecules orient and mobile counter-ions cluster around the charged phosphate backbone of DNA, partially neutralizing its field at a distance and restricting electrostatic interactions to short, specific ranges.
-
-\item \textit{The two pads of a defibrillator behave most like:}
-
-  \textbf{Answer: (C) capacitor plates, with a nearly uniform field between them and current following the field lines.}
-
-  \textbf{Explanation.} Placed on opposite sides of the chest, the two conducting pads act like parallel capacitor plates creating a nearly uniform electric field through the torso; current follows those field lines through the heart muscle to depolarize cells simultaneously.
-
-\item \textit{During recovery (repolarization) of a heart cell:}
-
-  \textbf{Answer: (D) the $\text{Na}^+$ gate closes and $\text{K}^+$ flows out, returning the inside to about $-\SI{90}{\milli\volt}$.}
-
-  \textbf{Explanation.} At rest, the inside is $-\SI{90}{\milli\volt}$. During firing (depolarization), $\text{Na}^+$ rushes \emph{in} ($+\SI{20}{\milli\volt}$). During recovery (repolarization), the $\text{Na}^+$ gate closes, $\text{K}^+$ channels open, and $\text{K}^+$ flows \emph{out}, restoring the $-\SI{90}{\milli\volt}$ resting state. $\text{Cl}^-$ and large intracellular negative molecules do not move.
-
-\item \textit{During depolarization, the dipole moment of the heart points:}
-
-  \textbf{Answer: (C) from the fired ($-$) region toward the resting ($+$) region, along the direction the wave travels.}
-
-  \textbf{Explanation.} When part of the tissue fires, its outer surface becomes negative ($-$) relative to the still-resting ($+$) region ahead of the wave. In physics, the electric dipole vector points from $-$ to $+$, which matches the forward direction of propagation of the depolarization wave.
-\end{enumerate}
 
 \subsection{Study Pattern Cross-Reference}
 
