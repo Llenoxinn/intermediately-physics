@@ -1,0 +1,224 @@
+% =====================================================================
+\section{Practice Station Round A}\label{me:roundA}
+% =====================================================================
+\textit{Twenty new stations in the same style as the moving exam, following the eight experiments in order. Give yourself about two minutes per station, then check the answer that follows each question.}
+
+% ---------------------------------------------------------------------
+\subsection{Thermal Expansion (Stations A1--A3)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A1: Identify the metal]\label{me:a1}
+A rod has $L_0=\SI{500.0}{\milli\meter}$. It is heated from $\SI{20}{\degreeCelsius}$ to $\SI{90}{\degreeCelsius}$ and expands by $\SI{0.60}{\milli\meter}$.
+(a) Compute $\alpha$. (b) Identify the metal and compute the percent error.
+\end{problem}
+\begin{solution}
+(a) $\alpha=\dfrac{\Delta L}{L_0\Delta T}=\dfrac{0.60}{(500.0)(70)}=\boxed{\SI{1.71e-5}{\per\degreeCelsius}}$.
+(b) Closest to \textbf{copper} ($17.6\times10^{-6}$): $\%\ \text{error}=\dfrac{\abs{17.14-17.6}}{17.6}\times100=\boxed{2.6\%}$.
+\end{solution}
+
+\begin{problem}[Station A2: Slope from data]\label{me:a2}
+A $\SI{2.0}{\meter}$ rod gives these readings:
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$\Delta T$ ($^\circ$C) & 10 & 20 & 30 & 40\\
+$\Delta L$ (mm) & 0.25 & 0.50 & 0.75 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+(a) Find the slope of $\Delta L$ vs $\Delta T$. (b) Compute $\alpha$ and identify the metal.
+\end{problem}
+\begin{solution}
+(a) Slope $=\dfrac{1.00-0.25}{40-10}=\boxed{\SI{0.025}{\milli\meter\per\degreeCelsius}}=\SI{2.5e-5}{\meter\per\degreeCelsius}$.
+(b) $\alpha=\dfrac{\text{slope}}{L_0}=\dfrac{2.5\times10^{-5}}{2.0}=\boxed{\SI{1.25e-5}{\per\degreeCelsius}}$: \textbf{steel} (percent error $0.81\%$).
+\end{solution}
+
+\begin{problem}[Station A3: Area and volume coefficients]\label{me:a3}
+Aluminum has $\alpha=23.4\times10^{-6}/^\circ$C.
+(a) Find $\beta$ and $\gamma$. (b) An aluminum sheet of area $\SI{0.50}{\meter\squared}$ is warmed by $\SI{40}{\degreeCelsius}$. Find its increase in area.
+\end{problem}
+\begin{solution}
+(a) $\beta=2\alpha=\boxed{46.8\times10^{-6}/^\circ\text{C}}$; $\gamma=3\alpha=\boxed{70.2\times10^{-6}/^\circ\text{C}}$.
+(b) $\Delta A=\beta A_0\Delta T=(46.8\times10^{-6})(0.50)(40)=\boxed{\SI{9.36e-4}{\meter\squared}}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Calorimetry (Stations A4--A6)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A4: Mixing water]\label{me:a4}
+(a) Equal masses of water at $\SI{80}{\degreeCelsius}$ and $\SI{30}{\degreeCelsius}$ are mixed. Find the final temperature.
+(b) Instead, $\SI{200}{\gram}$ of water at $\SI{80}{\degreeCelsius}$ is mixed with $\SI{100}{\gram}$ at $\SI{20}{\degreeCelsius}$. Find the final temperature.
+\end{problem}
+\begin{solution}
+(a) Equal masses end at the average: $T=\dfrac{80+30}{2}=\boxed{\SI{55}{\degreeCelsius}}$.
+(b) $200(80-T)=100(T-20)\Rightarrow T=\dfrac{(200)(80)+(100)(20)}{300}=\boxed{\SI{60}{\degreeCelsius}}$, closer to the larger, hotter sample.
+\end{solution}
+
+\begin{problem}[Station A5: Specific heat of a metal]\label{me:a5}
+A $\SI{200.0}{\gram}$ metal sample at $\SI{95.0}{\degreeCelsius}$ is dropped into $\SI{250.0}{\gram}$ of water at $\SI{22.0}{\degreeCelsius}$. The final temperature is $\SI{28.0}{\degreeCelsius}$.
+(a) Compute the heat gained by the water. (b) Compute the specific heat of the metal.
+\end{problem}
+\begin{solution}
+(a) $Q_w=(250.0)(1.00)(28.0-22.0)=\boxed{\SI{1500}{\calorie}}$.
+(b) $c_m=\dfrac{1500}{(200.0)(95.0-28.0)}=\boxed{\SI{0.112}{\calorie\per\gram\per\degreeCelsius}}$ (about the value for iron/steel).
+\end{solution}
+
+\begin{problem}[Station A6: Including the cup]\label{me:a6}
+An aluminum cup ($\SI{50}{\gram}$, $c=\SI{0.215}{\calorie\per\gram\per\degreeCelsius}$) holds $\SI{100}{\gram}$ of water, both at $\SI{20}{\degreeCelsius}$. You pour in $\SI{50}{\gram}$ of water at $\SI{80}{\degreeCelsius}$.
+(a) Find the final temperature. (b) What would you get if you ignored the cup?
+\end{problem}
+\begin{solution}
+(a) Heat lost by hot water $=$ heat gained by cold water and cup:
+$50(80-T)=\bigl[100(1.00)+50(0.215)\bigr](T-20)=110.75(T-20)$, so $T=\dfrac{4000+2215}{160.75}=\boxed{\SI{38.7}{\degreeCelsius}}$.
+(b) Without the cup: $50(80-T)=100(T-20)\Rightarrow T=\boxed{\SI{40.0}{\degreeCelsius}}$. Ignoring the cup overestimates $T$, because the cup also absorbs heat.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Electric Field (Stations A7--A9)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A7: $V$ and $E$ of a point charge]\label{me:a7}
+A point is $\SI{0.30}{\meter}$ from a $+\SI{2.0}{\nano\coulomb}$ charge.
+(a) Compute $V$. (b) Compute $E$.
+\end{problem}
+\begin{solution}
+(a) $V=\dfrac{kq}{r}=\dfrac{(9.0\times10^9)(2.0\times10^{-9})}{0.30}=\boxed{\SI{60}{\volt}}$.
+(b) $E=\dfrac{kq}{r^2}=\dfrac{18}{(0.30)^2}=\boxed{\SI{200}{\newton\per\coulomb}}$, pointing away from the charge.
+\end{solution}
+
+\begin{problem}[Station A8: Equipotential circles]\label{me:a8}
+(a) If you move twice as far from a point charge, by what factor do $V$ and $E$ change?
+(b) For a $+\SI{1.0}{\nano\coulomb}$ charge, find the radii of the $\SI{90}{\volt}$, $\SI{45}{\volt}$ and $\SI{30}{\volt}$ equipotentials.
+\end{problem}
+\begin{solution}
+(a) $V\propto1/r$ is \textbf{halved}; $E\propto1/r^2$ becomes \textbf{one quarter}.
+(b) $r=\dfrac{kq}{V}=\dfrac{9.0}{V}$: $\boxed{\SI{0.10}{\meter}}$, $\boxed{\SI{0.20}{\meter}}$ and $\boxed{\SI{0.30}{\meter}}$. They are concentric circles, and they spread farther apart as $V$ drops.
+\end{solution}
+
+\begin{problem}[Station A9: Dipole midpoint]\label{me:a9}
+Charges $+\SI{1}{\nano\coulomb}$ and $-\SI{1}{\nano\coulomb}$ are placed a short distance apart.
+(a) What is the potential at the midpoint? (b) Which way does the field point at the midpoint? (c) Can two field lines cross?
+\end{problem}
+\begin{solution}
+(a) $V=\dfrac{kq}{r}+\dfrac{k(-q)}{r}=\boxed{\SI{0}{\volt}}$.
+(b) From the $+$ charge \textbf{toward the $-$ charge} (both charges push/pull a positive test charge that way), so $E\neq0$ even though $V=0$.
+(c) \textbf{No}: the field has one direction at each point.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Heating Effect (Stations A10--A11)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A10: Energy into calories]\label{me:a10}
+A heating coil runs at $\SI{6.0}{\volt}$ and $\SI{1.5}{\ampere}$ for $\SI{10}{\minute}$.
+(a) Compute the electrical energy in joules. (b) Convert it to calories.
+\end{problem}
+\begin{solution}
+(a) $t=\SI{600}{\second}$: $E=VIt=(6.0)(1.5)(600)=\boxed{\SI{5400}{\joule}}$.
+(b) $Q=E/J=5400/4.186=\boxed{\SI{1290}{\calorie}}$.
+\end{solution}
+
+\begin{problem}[Station A11: Temperature rise]\label{me:a11}
+The heat from Station A10 is absorbed by $\SI{300}{\gram}$ of water.
+(a) Compute $\Delta T$. (b) If the current is doubled through the same coil for the same time, what is $\Delta T$?
+\end{problem}
+\begin{solution}
+(a) $\Delta T=\dfrac{Q}{mc}=\dfrac{1290}{(300)(1.00)}=\boxed{\SI{4.30}{\degreeCelsius}}$.
+(b) $P=I^2R$: doubling $I$ makes the power \textbf{four times} larger, so $\Delta T=4(4.30)=\boxed{\SI{17.2}{\degreeCelsius}}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Series and Parallel Circuits (Stations A12--A14)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A12: Series]\label{me:a12}
+Resistors of $\SI{5}{\ohm}$, $\SI{15}{\ohm}$ and $\SI{25}{\ohm}$ are in series across $\SI{12}{\volt}$.
+(a) Compute $R_{\text{eq}}$ and the current. (b) Compute the voltage across the $\SI{15}{\ohm}$ resistor.
+\end{problem}
+\begin{solution}
+(a) $R_{\text{eq}}=5+15+25=\boxed{\SI{45}{\ohm}}$; $I=12/45=\boxed{\SI{0.267}{\ampere}}$.
+(b) $V_{15}=IR=(0.267)(15)=\boxed{\SI{4.0}{\volt}}$ (check: $1.33+4.0+6.67=12$ \checkmark).
+\end{solution}
+
+\begin{problem}[Station A13: Parallel]\label{me:a13}
+Resistors of $\SI{12}{\ohm}$ and $\SI{24}{\ohm}$ are in parallel across $\SI{12}{\volt}$.
+(a) Compute $R_{\text{eq}}$ and the total current. (b) Compute the current in each resistor.
+\end{problem}
+\begin{solution}
+(a) $R_{\text{eq}}=\dfrac{(12)(24)}{12+24}=\boxed{\SI{8.0}{\ohm}}$; $I=12/8.0=\boxed{\SI{1.5}{\ampere}}$.
+(b) Same $\SI{12}{\volt}$ across each: $I_{12}=12/12=\boxed{\SI{1.0}{\ampere}}$, $I_{24}=12/24=\boxed{\SI{0.50}{\ampere}}$ ($1.0+0.50=1.5$ \checkmark).
+\end{solution}
+
+\begin{problem}[Station A14: Series-parallel]\label{me:a14}
+$R_1=\SI{10}{\ohm}$ is in series with two $\SI{40}{\ohm}$ resistors in parallel, across $\SI{9.0}{\volt}$.
+(a) Compute $R_{\text{eq}}$. (b) Compute the current in each $\SI{40}{\ohm}$ resistor and the voltage across $R_1$.
+\end{problem}
+\begin{solution}
+(a) Parallel pair: $40/2=\SI{20}{\ohm}$; $R_{\text{eq}}=10+20=\boxed{\SI{30}{\ohm}}$.
+(b) $I=9.0/30=\SI{0.30}{\ampere}$, which splits equally: $\boxed{\SI{0.15}{\ampere}}$ in each $\SI{40}{\ohm}$. $V_1=(0.30)(10)=\boxed{\SI{3.0}{\volt}}$.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Multimeters and Resistors (Stations A15--A16)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A15: Read the bands]\label{me:a15}
+A resistor has the bands brown, black, orange, gold. (Brown $=1$, black $=0$, orange $=3$, gold $=\pm5\%$.)
+(a) State the resistance and tolerance. (b) State the allowed range.
+\end{problem}
+\begin{solution}
+(a) $10\times10^3=\boxed{\SI{10}{\kilo\ohm}}$, $\boxed{\pm5\%}$.
+(b) $\boxed{\SI{9.5}{\kilo\ohm}\text{ to }\SI{10.5}{\kilo\ohm}}$.
+\end{solution}
+
+\begin{problem}[Station A16: Is the reading correct?]\label{me:a16}
+A resistor is labelled orange, orange, brown, gold (orange $=3$, brown $=1$). The ohmmeter reads $\SI{342}{\ohm}$.
+(a) Is the resistor within tolerance? (b) Which setting and connection would you use to measure the voltage across it in a circuit?
+\end{problem}
+\begin{solution}
+(a) Nominal $33\times10^1=\SI{330}{\ohm}\pm5\%$: range $\SI{313.5}{\ohm}$ to $\SI{346.5}{\ohm}$. $\SI{342}{\ohm}$ is inside, so \textbf{yes, it is correct}.
+(b) The \textbf{DC volts} setting, with the probes connected \textbf{across} (in parallel with) the resistor.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Ohm's Law (Stations A17--A18)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A17: Resistance from a graph]\label{me:a17}
+At constant resistance a student records $V=1.0,\ 2.0,\ 3.0,\ \SI{4.0}{\volt}$ with $I=0.05,\ 0.10,\ 0.15,\ \SI{0.20}{\ampere}$.
+(a) Find $R$ from the slope of $V$ vs $I$. (b) Keeping $I=\SI{0.10}{\ampere}$, the resistance is changed from $\SI{10}{\ohm}$ to $\SI{40}{\ohm}$. How does $V$ change?
+\end{problem}
+\begin{solution}
+(a) Slope $=\dfrac{4.0-1.0}{0.20-0.05}=\boxed{\SI{20}{\ohm}}=R$.
+(b) At constant $I$, $V\propto R$: $V$ goes from $\SI{1.0}{\volt}$ to $\boxed{\SI{4.0}{\volt}}$ (four times larger).
+\end{solution}
+
+\begin{problem}[Station A18: Percent difference]\label{me:a18}
+(a) The computed resistance is $\SI{100}{\ohm}$ and the measured value is $\SI{96}{\ohm}$. Find the percent difference.
+(b) At constant voltage the resistance is halved. What happens to the current?
+\end{problem}
+\begin{solution}
+(a) $\dfrac{\abs{100-96}}{(100+96)/2}\times100=\dfrac{4}{98}\times100=\boxed{4.1\%}$.
+(b) $I\propto1/R$: the current \textbf{doubles}.
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{Magnetism (Stations A19--A20)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[Station A19: Compass around a bar magnet]\label{me:a19}
+(a) A compass is placed just beyond the N pole of a bar magnet, on its axis. Which way does the compass's N end point?
+(b) Where is the field of a bar magnet strongest, and how can you tell from a field-line drawing?
+\end{problem}
+\begin{solution}
+(a) \textbf{Away from the magnet}: the compass follows the field, and the lines leave the N pole.
+(b) \textbf{At the poles}, where the field lines are drawn closest together.
+\end{solution}
+
+\begin{problem}[Station A20: Strongest electromagnet]\label{me:a20}
+Which electromagnet is strongest: (i) 20 loops at $\SI{1.5}{\volt}$, (ii) 40 loops at $\SI{1.5}{\volt}$, (iii) 40 loops at $\SI{3.0}{\volt}$? Same wire and core in each. Explain.
+\end{problem}
+\begin{solution}
+\textbf{(iii)}: it has the most loops \emph{and} the highest voltage, which drives the most current. Both more loops and more current make the field stronger.
+\end{solution}
