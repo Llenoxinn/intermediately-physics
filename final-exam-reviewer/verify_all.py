@@ -476,7 +476,72 @@ def main():
     # Say Mock MCQ #7: 24 V battery with r=2.0 Ohm connected to R=10.0 Ohm -> V_term = 24 - 2*2 = 20 V
     assert_close(24.0 - (24.0 / 12.0) * 2.0, 20.0, 1e-12, "Mock MCQ terminal V")
 
+    verify_sp_extra()
+
     print("\nALL VERIFICATIONS PASSED!")
+
+
+def par(*rs):
+    return 1 / sum(1 / r for r in rs)
+
+
+def verify_sp_extra():
+    """SP7-SP12: the extra series-parallel drills."""
+    print("\n=== 3b. EXTRA SERIES-PARALLEL DRILLS (SP7-SP12) ===")
+    # SP7: two 6-ohm bulbs on an ideal 12 V battery, series vs parallel
+    I_s = 12 / (6 + 6)
+    assert_close(I_s, 1.0, label="SP7 series I")
+    assert_close(I_s**2 * 6, 6.0, label="SP7 series P per bulb")
+    assert_close(12 / par(6, 6), 4.0, label="SP7 parallel total I")
+    assert_close(12**2 / 6, 24.0, label="SP7 parallel P per bulb")
+    print("PASS SP7: series 1 A, 6 W/bulb; parallel 4 A total, 24 W/bulb (4x)")
+    # SP8: 9 V divider 2k + 1k, then 1k load across the 1k
+    assert_close(9 / 3000, 3.0e-3, label="SP8 I")
+    assert_close(9 / 3000 * 1000, 3.0, label="SP8 V2")
+    I8 = 9 / (2000 + par(1000, 1000))
+    assert_close(I8, 3.6e-3, label="SP8 I loaded")
+    assert_close(I8 * par(1000, 1000), 1.8, label="SP8 V2 loaded")
+    print("PASS SP8: V2 = 3.0 V unloaded, 1.8 V loaded, I = 3.6 mA")
+    # SP9: 12 V, r=1, R1=3, R2=12, then R3=12 added in parallel with R2
+    assert_close(12 / 16, 0.75, label="SP9 I before")
+    assert_close(12 - 0.75 * 1, 11.25, label="SP9 Vab before")
+    assert_close(0.75 * 12, 9.0, label="SP9 V2 before")
+    I9 = 12 / (1 + 3 + par(12, 12))
+    assert_close(I9, 1.2, label="SP9 I after")
+    assert_close(12 - I9 * 1, 10.8, label="SP9 Vab after")
+    assert_close(I9 * 6, 7.2, label="SP9 V23 after")
+    assert_close(7.2 / 12, 0.6, label="SP9 I2 after")
+    print("PASS SP9: I 0.75 -> 1.2 A, Vab 11.25 -> 10.8 V, V2 9.0 -> 7.2 V")
+    # SP10: ideal 12 V, R1=2 + [R2=6 || (R3=1 + (R4=4 || R5=4))]
+    R45 = par(4, 4)
+    R345 = 1 + R45
+    R2345 = par(6, R345)
+    RT10 = 2 + R2345
+    assert_close(RT10, 4.0, label="SP10 RT")
+    I10 = 12 / RT10
+    assert_close(I10, 3.0, label="SP10 I")
+    Vb = I10 * R2345
+    assert_close(Vb, 6.0, label="SP10 V block")
+    assert_close(Vb / 6, 1.0, label="SP10 I2")
+    assert_close(Vb / R345, 2.0, label="SP10 I345")
+    assert_close(2.0 * R45, 4.0, label="SP10 V45")
+    assert_close(2**2 * 0 + 3**2 * 2 + 1**2 * 6 + 2**2 * 1 + 1**2 * 4 * 2, 36.0, label="SP10 power")
+    print("PASS SP10: RT = 4 Ohm, I = 3 A, I2 = 1 A, I345 = 2 A, I4 = I5 = 1 A, P = 36 W")
+    # SP11: voltmeter reads 8.0 V across R1 = 4.0; r = 0.5, R2 = R3 = 4.0 in parallel
+    I11 = 8.0 / 4.0
+    E11 = I11 * (0.5 + 4.0 + par(4.0, 4.0))
+    assert_close(E11, 13.0, label="SP11 emf")
+    assert_close(E11 - I11 * 0.5, 12.0, label="SP11 Vab")
+    assert_close(E11 * I11, 26.0, label="SP11 P")
+    print("PASS SP11: I = 2.0 A, emf = 13.0 V, Vab = 12.0 V, P = 26 W")
+    # SP12: 12 V, r=1, R1=2, R2=3; switch shorts R2
+    assert_close(12 / 6, 2.0, label="SP12 I open")
+    assert_close(2.0 * 3, 6.0, label="SP12 V2 open")
+    assert_close(2.0**2 * 2, 8.0, label="SP12 P1 open")
+    assert_close(12 / 3, 4.0, label="SP12 I closed")
+    assert_close(4.0**2 * 2, 32.0, label="SP12 P1 closed")
+    assert_close(12 - 4.0 * 1, 8.0, label="SP12 Vab closed")
+    print("PASS SP12: open I = 2 A (V2 = 6 V); closed I = 4 A, V2 = 0, P1 8 -> 32 W")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,8 @@
 \newcommand{\loopccw}[4]{%
   \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(30:#3)$) arc[start angle=30,end angle=330,radius=#3];
   \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
+% a "why" note in a fixed-width column that wraps (for align rows with long notes)
+\newcommand{\whyw}[1]{\text{\parbox[t]{4.3cm}{\raggedright\color{black!75}\footnotesize$\leftarrow$\ #1}}}
 % a "why" note that wraps (for use in running text, not inside equations)
 \newcommand{\whyp}[1]{{\color{black!75}\footnotesize$\leftarrow$\ #1}}
 % box that never splits across pages (junction how-to)
