@@ -1,11 +1,25 @@
 % =====================================================================
-\section{Series--Parallel and Power Drills (SP1--SP6)}\label{prac:sp}
+\section{Series--Parallel and Power Drills (SP1--SP12)}\label{prac:sp}
 % =====================================================================
-\textit{Six circuit-reduction problems matching Reviewer Section~5 and Practice Problem~B. For every problem, follow the 5-step method: (1) reduce parallel banks, (2) sum series resistances including $r$, (3) find battery current $I$, (4) work backward for $\Delta V$ and branch currents, and (5) check $\emf I = \sum I^2 R$.}
+\textit{Twelve circuit problems in the style of Reviewer Section~5 and Practice Problem~B. Each problem is followed right away by its full solution, one calculation per line with a short ``$\leftarrow$'' note on where each step comes from.}
+
+\begin{keybox}{The 5-step method (used in every solution)}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Parallel first:} resistors that share \emph{both} end points are in parallel. Two of them: $R_{12}=\dfrac{R_1R_2}{R_1+R_2}$; more: $\dfrac1{R}=\dfrac1{R_1}+\dfrac1{R_2}+\dots$
+\item \textbf{Then series:} everything on the one path around the loop adds up, \textbf{including $r$}: $R_T=r+R_1+\dots$
+\item \textbf{Total current:} $I=\emf/R_T$. This is the current through the battery and every series resistor.
+\item \textbf{Work backward:} voltage across a parallel block $=I\times$(its resistance); each branch current $=$ that voltage $\div$ its own $R$.
+\item \textbf{Check:} branch currents add back to $I$, and $\emf I=\sum I^2R$.
+\end{enumerate}
+\end{keybox}
+
+% ---------------------------------------------------------------------
+\subsection{Core drills (SP1--SP6)}
+% ---------------------------------------------------------------------
 
 \begin{problem}[SP1 -- Direct Clone of Practice Problem B (Equal Parallel Pair)]\label{sp1}
 In the circuit below, $\emf = \SI{18.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{3.00}{\ohm}$, $R_4 = \SI{1.00}{\ohm}$, and $R_2 = R_3 = \SI{8.00}{\ohm}$.
-Find: (a) the external resistance $R_{\text{ext}}$ and total resistance $R_T$; (b) the current $I$ and terminal voltage $V_{ab}$; (c) the potential difference across and current in $R_2$ and $R_3$; (d) the total power $\emf I$ and verify $\sum I^2 R$.
+Find: (a) the total resistance $R_T$; (b) the current $I$ and terminal voltage $V_{ab}$; (c) the potential difference across and current in $R_2$ and $R_3$; (d) the total power $\emf I$ and verify $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -21,20 +35,34 @@ Find: (a) the external resistance $R_{\text{ext}}$ and total resistance $R_T$; (
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP1]
-(a) $R_{\parallel} = \dfrac{(8.00)(8.00)}{8.00+8.00} = \SI{4.00}{\ohm}$.
-$R_{\text{ext}} = R_1 + R_{\parallel} + R_4 = 3.00 + 4.00 + 1.00 = \boxed{\SI{8.00}{\ohm}}$;
-$R_T = r + R_{\text{ext}} = 1.00 + 8.00 = \boxed{\SI{9.00}{\ohm}}$.
-\\(b) $I = \dfrac{18.0}{9.00} = \boxed{\SI{2.00}{\ampere}}$; $V_{ab} = 18.0 - (2.00)(1.00) = \boxed{\SI{16.0}{\volt}}$.
-\\(c) $V_2 = V_3 = I R_{\parallel} = (2.00)(4.00) = \boxed{\SI{8.00}{\volt}}$; $I_2 = I_3 = 8.00/8.00 = \boxed{\SI{1.00}{\ampere}}$ ($1+1=2\text{ A}$\checkok).
-\\(d) $P = \emf I = (18.0)(2.00) = \boxed{\SI{36.0}{\watt}}$. Check: $2^2(1) + 2^2(3) + 1^2(8) + 1^2(8) + 2^2(1) = 4 + 12 + 8 + 8 + 4 = \SI{36.0}{\watt}$\checkok.
+\stepx{(a)}
+\begin{align*}
+R_{23}&=\frac{R_2R_3}{R_2+R_3}=\frac{(8.00)(8.00)}{8.00+8.00}=\SI{4.00}{\ohm} && \whyw{$R_2$, $R_3$ share both ends $\Rightarrow$ parallel}\\
+R_T&=r+R_1+R_{23}+R_4=1.00+3.00+4.00+1.00=\boxed{\SI{9.00}{\ohm}} && \whyw{one path $\Rightarrow$ series; include $r$}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{\emf}{R_T}=\frac{18.0}{9.00}=\boxed{\SI{2.00}{\ampere}} && \whyw{$V=IR$ for the whole loop}\\
+V_{ab}&=\emf-Ir=18.0-(2.00)(1.00)=\boxed{\SI{16.0}{\volt}} && \whyw{$r$ uses up $Ir$ inside the battery}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_{23}&=IR_{23}=(2.00)(4.00)=\boxed{\SI{8.00}{\volt}} && \whyw{all of $I$ goes through the parallel block}\\
+I_2&=I_3=\frac{8.00}{8.00}=\boxed{\SI{1.00}{\ampere}} && \whyw{same $V$ across each; equal $R$ $\Rightarrow$ equal split}\\
+I_2+I_3&=2.00=I\checkok && \whyw{junction rule}
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=\emf I=(18.0)(2.00)=\boxed{\SI{36.0}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{2^2(1)}_{r}+\underbrace{2^2(3)}_{R_1}+\underbrace{1^2(8)}_{R_2}+\underbrace{1^2(8)}_{R_3}+\underbrace{2^2(1)}_{R_4}\\
+&=4+12+8+8+4=\SI{36.0}{\watt}\checkok
+\end{align*}
+\finalans{$R_T=\SI{9.00}{\ohm}$; $I=\SI{2.00}{\ampere}$, $V_{ab}=\SI{16.0}{\volt}$; $V_2=V_3=\SI{8.00}{\volt}$, $I_2=I_3=\SI{1.00}{\ampere}$; $P=\SI{36.0}{\watt}$.}
 \end{solution}
 
 \begin{problem}[SP2 -- Unequal Parallel Pair (Section~5 Worked-Example Pattern)]\label{sp2}
 For the circuit below with $\emf = \SI{30.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{2.00}{\ohm}$, $R_2 = \SI{12.0}{\ohm}$, $R_3 = \SI{6.00}{\ohm}$, and $R_4 = \SI{3.00}{\ohm}$, find:
-(a) $R_{\text{ext}}$ and $R_T$;
-(b) battery current $I$ and terminal voltage $V_{ab}$;
-(c) potential difference $V_{\parallel}$ and branch currents $I_2$, $I_3$;
-(d) total EMF power $\emf I$ and verify $\sum I^2 R$.
+(a) $R_T$; (b) battery current $I$ and terminal voltage $V_{ab}$; (c) the voltage across the parallel pair and the branch currents $I_2$, $I_3$; (d) total EMF power $\emf I$ and verify $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -50,16 +78,33 @@ For the circuit below with $\emf = \SI{30.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP2]
-(a) $R_{\parallel} = \dfrac{(12.0)(6.00)}{12.0+6.00} = \SI{4.00}{\ohm}$.
-$R_{\text{ext}} = 2.00 + 4.00 + 3.00 = \boxed{\SI{9.00}{\ohm}}$; $R_T = 1.00 + 9.00 = \boxed{\SI{10.0}{\ohm}}$.
-\\(b) $I = \dfrac{30.0}{10.0} = \boxed{\SI{3.00}{\ampere}}$; $V_{ab} = 30.0 - (3.00)(1.00) = \boxed{\SI{27.0}{\volt}}$.
-\\(c) $V_{\parallel} = I R_{\parallel} = (3.00)(4.00) = \boxed{\SI{12.0}{\volt}}$; $I_2 = 12.0/12.0 = \boxed{\SI{1.00}{\ampere}}$, $I_3 = 12.0/6.00 = \boxed{\SI{2.00}{\ampere}}$ ($1+2=3\text{ A}$\checkok).
-\\(d) $P = (30.0)(3.00) = \boxed{\SI{90.0}{\watt}}$. Check: $3^2(1) + 3^2(2) + 1^2(12) + 2^2(6) + 3^2(3) = 9 + 18 + 12 + 24 + 27 = \SI{90.0}{\watt}$\checkok.
+\stepx{(a)}
+\begin{align*}
+R_{23}&=\frac{(12.0)(6.00)}{12.0+6.00}=\frac{72.0}{18.0}=\SI{4.00}{\ohm} && \whyw{parallel pair (smaller than $\SI{6}{\ohm}$, as it must be)}\\
+R_T&=1.00+2.00+4.00+3.00=\boxed{\SI{10.0}{\ohm}} && \whyw{$r+R_1+R_{23}+R_4$}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{30.0}{10.0}=\boxed{\SI{3.00}{\ampere}}, \qquad V_{ab}=30.0-(3.00)(1.00)=\boxed{\SI{27.0}{\volt}}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_{23}&=IR_{23}=(3.00)(4.00)=\boxed{\SI{12.0}{\volt}} && \whyw{same voltage across both branches}\\
+I_2&=\frac{12.0}{12.0}=\boxed{\SI{1.00}{\ampere}},\qquad I_3=\frac{12.0}{6.00}=\boxed{\SI{2.00}{\ampere}} && \whyw{smaller $R$ gets more current}\\
+I_2+I_3&=3.00=I\checkok
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=\emf I=(30.0)(3.00)=\boxed{\SI{90.0}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{3^2(1)}_{r}+\underbrace{3^2(2)}_{R_1}+\underbrace{1^2(12)}_{R_2}+\underbrace{2^2(6)}_{R_3}+\underbrace{3^2(3)}_{R_4}\\
+&=9+18+12+24+27=\SI{90.0}{\watt}\checkok
+\end{align*}
+\finalans{$R_T=\SI{10.0}{\ohm}$; $I=\SI{3.00}{\ampere}$, $V_{ab}=\SI{27.0}{\volt}$; $V_{23}=\SI{12.0}{\volt}$, $I_2=\SI{1.00}{\ampere}$, $I_3=\SI{2.00}{\ampere}$; $P=\SI{90.0}{\watt}$.}
 \end{solution}
 
 \begin{problem}[SP3 -- Three-Branch Parallel Group]\label{sp3}
 In the circuit below, $\emf = \SI{24.0}{\volt}$, $r = \SI{0.50}{\ohm}$, $R_1 = \SI{3.50}{\ohm}$, $R_5 = \SI{2.00}{\ohm}$, and three parallel resistors $R_2 = \SI{6.00}{\ohm}$, $R_3 = \SI{4.00}{\ohm}$, $R_4 = \SI{12.0}{\ohm}$.
-Find: (a) $R_{\parallel}$ and $R_T$; (b) battery current $I$ and terminal voltage $V_{ab}$; (c) voltage $V_{\parallel}$ and currents $I_2, I_3, I_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
+Find: (a) the parallel resistance $R_{234}$ and $R_T$; (b) battery current $I$ and terminal voltage $V_{ab}$; (c) the voltage across the parallel group and the currents $I_2, I_3, I_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -76,16 +121,36 @@ Find: (a) $R_{\parallel}$ and $R_T$; (b) battery current $I$ and terminal voltag
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP3]
-(a) $\dfrac{1}{R_{\parallel}} = \dfrac{1}{6} + \dfrac{1}{4} + \dfrac{1}{12} = \dfrac{2+3+1}{12} = \dfrac{1}{2} \implies R_{\parallel} = \boxed{\SI{2.00}{\ohm}}$.
-$R_T = 0.50 + 3.50 + 2.00 + 2.00 = \boxed{\SI{8.00}{\ohm}}$.
-\\(b) $I = \dfrac{24.0}{8.00} = \boxed{\SI{3.00}{\ampere}}$; $V_{ab} = 24.0 - (3.00)(0.50) = \boxed{\SI{22.5}{\volt}}$.
-\\(c) $V_{\parallel} = (3.00)(2.00) = \boxed{\SI{6.00}{\volt}}$; $I_2 = 6/6 = \boxed{\SI{1.00}{\ampere}}$, $I_3 = 6/4 = \boxed{\SI{1.50}{\ampere}}$, $I_4 = 6/12 = \boxed{\SI{0.50}{\ampere}}$ ($1+1.5+0.5=3\text{ A}$\checkok).
-\\(d) $P = (24.0)(3.00) = \boxed{\SI{72.0}{\watt}}$. Check: $3^2(0.5+3.5+2.0) + 1^2(6) + (1.5)^2(4) + (0.5)^2(12) = 54 + 6 + 9 + 3 = \SI{72.0}{\watt}$\checkok.
+\stepx{(a)}
+\begin{align*}
+\frac1{R_{234}}&=\frac16+\frac14+\frac1{12} && \whyw{three resistors in parallel: add the reciprocals}\\
+&=\frac{2+3+1}{12}=\frac{6}{12}=\frac12 && \whyw{common denominator 12}\\
+R_{234}&=\boxed{\SI{2.00}{\ohm}} && \whyw{flip the fraction (do not forget!)}\\
+R_T&=0.50+3.50+2.00+2.00=\boxed{\SI{8.00}{\ohm}} && \whyw{$r+R_1+R_{234}+R_5$}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{24.0}{8.00}=\boxed{\SI{3.00}{\ampere}},\qquad V_{ab}=24.0-(3.00)(0.50)=\boxed{\SI{22.5}{\volt}}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_{234}&=IR_{234}=(3.00)(2.00)=\boxed{\SI{6.00}{\volt}} && \whyw{all three branches get this same $\SI{6}{\volt}$}\\
+I_2&=\tfrac{6}{6}=\boxed{\SI{1.00}{\ampere}},\quad I_3=\tfrac64=\boxed{\SI{1.50}{\ampere}} && \whyw{each branch: $\SI{6}{\volt}\div$ its own $R$}\\
+I_4&=\tfrac6{12}=\boxed{\SI{0.50}{\ampere}}\\
+I_2+I_3+I_4&=1+1.5+0.5=3.00=I\checkok
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=(24.0)(3.00)=\boxed{\SI{72.0}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{3^2(0.5+3.5+2.0)}_{r,\,R_1,\,R_5\ \text{(all carry $I$)}}+\underbrace{1^2(6)}_{R_2}+\underbrace{1.5^2(4)}_{R_3}+\underbrace{0.5^2(12)}_{R_4}\\
+&=54+6+9+3=\SI{72.0}{\watt}\checkok
+\end{align*}
+\finalans{$R_{234}=\SI{2.00}{\ohm}$, $R_T=\SI{8.00}{\ohm}$; $I=\SI{3.00}{\ampere}$, $V_{ab}=\SI{22.5}{\volt}$; $\SI{6.00}{\volt}$ across the group, $I_2=\SI{1.00}{\ampere}$, $I_3=\SI{1.50}{\ampere}$, $I_4=\SI{0.50}{\ampere}$; $P=\SI{72.0}{\watt}$.}
 \end{solution}
 
 \begin{problem}[SP4 -- Two Separate Parallel Banks in Series]\label{sp4}
 A battery with $\emf = \SI{27.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ feeds Pair~A ($R_1 = \SI{6.00}{\ohm} \parallel R_2 = \SI{3.00}{\ohm}$), a middle series resistor $R_3 = \SI{1.00}{\ohm}$, Pair~B ($R_4 = \SI{6.00}{\ohm} \parallel R_5 = \SI{12.0}{\ohm}$), and a return resistor $R_6 = \SI{1.00}{\ohm}$, all connected in series as shown.
-Find: (a) $R_A$, $R_B$, and $R_T$; (b) battery current $I$; (c) voltages $\Delta V_A$, $\Delta V_B$ and branch currents $I_1, I_2, I_4, I_5$; (d) power $\emf I$ and verify $\sum I^2 R$.
+Find: (a) $R_A$, $R_B$, and $R_T$; (b) battery current $I$; (c) voltages $V_A$, $V_B$ and branch currents $I_1, I_2, I_4, I_5$; (d) power $\emf I$ and verify $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -94,31 +159,44 @@ Find: (a) $R_A$, $R_B$, and $R_T$; (b) battery current $I$; (c) voltages $\Delta
               to[battery1,l=$\emf\;\;27.0\,\text{V}$] (0,3.4);
   \node[right] at (0.28,2.85) {$+$};
   \node[right] at (0.28,2.2) {$-$};
-  % Pair A horizontal between x=1.0 and x=4.0
   \draw (0,3.4) -- (1.0,3.4) to[short,-*] (1.0,3.4);
   \draw (1.0,3.4) -- (1.0,4.1) to[R=$R_1\;\;6\,\Omega$] (4.0,4.1) -- (4.0,3.4);
   \draw (1.0,3.4) -- (1.0,2.7) to[R,l_=$R_2\;\;3\,\Omega$] (4.0,2.7) -- (4.0,3.4);
-  % Middle resistor R3
   \draw (4.0,3.4) to[R=$R_3\;\;1\,\Omega$,*-] (6.8,3.4) -- (8.8,3.4);
-  % Pair B vertical at x=6.8 and x=8.8
   \draw (6.8,3.4) to[R=$R_4\;\;6\,\Omega$,*-*] (6.8,0);
   \draw (8.8,3.4) to[R=$R_5\;\;12\,\Omega$] (8.8,0);
-  % Bottom return R6
   \draw (8.8,0) -- (5.0,0) to[R=$R_6\;\;1\,\Omega$] (1.2,0) -- (0,0);
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP4]
-(a) $R_A = \dfrac{(6)(3)}{6+3} = \boxed{\SI{2.00}{\ohm}}$; $R_B = \dfrac{(6)(12)}{6+12} = \boxed{\SI{4.00}{\ohm}}$.
-$R_T = r + R_A + R_3 + R_B + R_6 = 1 + 2 + 1 + 4 + 1 = \boxed{\SI{9.00}{\ohm}}$.
-\\(b) $I = \dfrac{27.0}{9.00} = \boxed{\SI{3.00}{\ampere}}$.
-\\(c) $\Delta V_A = I R_A = (3)(2) = \boxed{\SI{6.00}{\volt}} \Rightarrow I_1 = 6/6 = \boxed{\SI{1.00}{\ampere}}, I_2 = 6/3 = \boxed{\SI{2.00}{\ampere}}$.
-$\Delta V_B = I R_B = (3)(4) = \boxed{\SI{12.0}{\volt}} \Rightarrow I_4 = 12/6 = \boxed{\SI{2.00}{\ampere}}, I_5 = 12/12 = \boxed{\SI{1.00}{\ampere}}$.
-\\(d) $P = (27.0)(3.00) = \boxed{\SI{81.0}{\watt}}$. Check: $3^2(1+1+1) + 1^2(6) + 2^2(3) + 2^2(6) + 1^2(12) = 27 + 6 + 12 + 24 + 12 = \SI{81.0}{\watt}$\checkok.
+\stepx{(a)}
+\begin{align*}
+R_A&=\frac{(6)(3)}{6+3}=\boxed{\SI{2.00}{\ohm}} && \whyw{Pair A: $R_1$, $R_2$ share both ends}\\
+R_B&=\frac{(6)(12)}{6+12}=\boxed{\SI{4.00}{\ohm}} && \whyw{Pair B: $R_4$, $R_5$ share both ends}\\
+R_T&=r+R_A+R_3+R_B+R_6=1+2+1+4+1=\boxed{\SI{9.00}{\ohm}} && \whyw{each bank now acts like one resistor in the single loop}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{27.0}{9.00}=\boxed{\SI{3.00}{\ampere}} && \whyw{flows through both banks in turn}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_A&=IR_A=(3)(2)=\boxed{\SI{6.00}{\volt}} &\Rightarrow\ I_1&=\tfrac66=\boxed{\SI{1.00}{\ampere}},\ I_2=\tfrac63=\boxed{\SI{2.00}{\ampere}}\\
+V_B&=IR_B=(3)(4)=\boxed{\SI{12.0}{\volt}} &\Rightarrow\ I_4&=\tfrac{12}6=\boxed{\SI{2.00}{\ampere}},\ I_5=\tfrac{12}{12}=\boxed{\SI{1.00}{\ampere}}
+\end{align*}
+\whyp{each pair splits the same $\SI{3}{\ampere}$: $1+2=3$ and $2+1=3$}\checkok
+\stepx{(d)}
+\begin{align*}
+P&=(27.0)(3.00)=\boxed{\SI{81.0}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{3^2(1+1+1)}_{r,\,R_3,\,R_6}+\underbrace{1^2(6)}_{R_1}+\underbrace{2^2(3)}_{R_2}+\underbrace{2^2(6)}_{R_4}+\underbrace{1^2(12)}_{R_5}\\
+&=27+6+12+24+12=\SI{81.0}{\watt}\checkok
+\end{align*}
+\finalans{$R_A=\SI{2.00}{\ohm}$, $R_B=\SI{4.00}{\ohm}$, $R_T=\SI{9.00}{\ohm}$; $I=\SI{3.00}{\ampere}$; $V_A=\SI{6.00}{\volt}$, $V_B=\SI{12.0}{\volt}$; $I_1=1$, $I_2=2$, $I_4=2$, $I_5=\SI{1}{\ampere}$; $P=\SI{81.0}{\watt}$.}
 \end{solution}
 
 \begin{problem}[SP5 -- Nested Series-Inside-Parallel Network]\label{sp5}
 In the circuit below, $\emf = \SI{24.0}{\volt}$, $r = \SI{0.50}{\ohm}$, $R_1 = \SI{2.50}{\ohm}$, $R_5 = \SI{1.00}{\ohm}$, and the parallel group consists of $R_2 = \SI{12.0}{\ohm}$ in parallel with the series pair $(R_3 = \SI{4.00}{\ohm} + R_4 = \SI{2.00}{\ohm})$.
-Find: (a) $R_T$; (b) battery current $I$; (c) $V_{\parallel}$, $I_2$, $I_{34}$, $V_3$, and $V_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
+Find: (a) $R_T$; (b) battery current $I$; (c) the voltage across the group, $I_2$, $I_{34}$, $V_3$, and $V_4$; (d) power $\emf I$ and verify $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -135,19 +213,36 @@ Find: (a) $R_T$; (b) battery current $I$; (c) $V_{\parallel}$, $I_2$, $I_{34}$, 
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP5]
-(a) Combine the right series branch first: $R_{34} = R_3 + R_4 = 4.00 + 2.00 = \SI{6.00}{\ohm}$.
-Then parallel with $R_2 = \SI{12.0}{\ohm}$: $R_{\parallel} = \dfrac{(12.0)(6.00)}{12.0 + 6.00} = \SI{4.00}{\ohm}$.
-$R_T = r + R_1 + R_{\parallel} + R_5 = 0.50 + 2.50 + 4.00 + 1.00 = \boxed{\SI{8.00}{\ohm}}$.
-\\(b) $I = \dfrac{24.0}{8.00} = \boxed{\SI{3.00}{\ampere}}$.
-\\(c) $V_{\parallel} = I R_{\parallel} = (3.00)(4.00) = \boxed{\SI{12.0}{\volt}}$;
-$I_2 = 12.0/12.0 = \boxed{\SI{1.00}{\ampere}}$; $I_{34} = 12.0/6.00 = \boxed{\SI{2.00}{\ampere}}$.
-Hence $V_3 = (2.00)(4.00) = \boxed{\SI{8.00}{\volt}}$ and $V_4 = (2.00)(2.00) = \boxed{\SI{4.00}{\volt}}$ ($8+4=12\text{ V}$\checkok).
-\\(d) $P = (24.0)(3.00) = \boxed{\SI{72.0}{\watt}}$. Check: $3^2(0.5+2.5+1.0) + 1^2(12) + 2^2(4+2) = 36 + 12 + 24 = \SI{72.0}{\watt}$\checkok.
+\stepx{(a)} Work from the inside out:
+\begin{align*}
+R_{34}&=R_3+R_4=4.00+2.00=\SI{6.00}{\ohm} && \whyw{$R_3$, $R_4$ are on one wire, no branch between them $\Rightarrow$ series}\\
+R_{234}&=\frac{(12.0)(6.00)}{12.0+6.00}=\SI{4.00}{\ohm} && \whyw{$R_2$ is parallel to the whole $R_{34}$ branch}\\
+R_T&=0.50+2.50+4.00+1.00=\boxed{\SI{8.00}{\ohm}} && \whyw{$r+R_1+R_{234}+R_5$}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{24.0}{8.00}=\boxed{\SI{3.00}{\ampere}}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_{234}&=IR_{234}=(3.00)(4.00)=\boxed{\SI{12.0}{\volt}} && \whyw{across $R_2$ \emph{and} across the whole $R_3+R_4$ branch}\\
+I_2&=\frac{12.0}{12.0}=\boxed{\SI{1.00}{\ampere}}\\
+I_{34}&=\frac{12.0}{6.00}=\boxed{\SI{2.00}{\ampere}} && \whyw{branch current uses the branch's total $R$}\\
+V_3&=I_{34}R_3=(2.00)(4.00)=\boxed{\SI{8.00}{\volt}} && \whyw{series: same $I_{34}$ through $R_3$ and $R_4$}\\
+V_4&=I_{34}R_4=(2.00)(2.00)=\boxed{\SI{4.00}{\volt}} && \whyw{voltages add: $8+4=12$\checkok}
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=(24.0)(3.00)=\boxed{\SI{72.0}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{3^2(0.5+2.5+1.0)}_{r,\,R_1,\,R_5}+\underbrace{1^2(12)}_{R_2}+\underbrace{2^2(4+2)}_{R_3,\,R_4}\\
+&=36+12+24=\SI{72.0}{\watt}\checkok
+\end{align*}
+\finalans{$R_T=\SI{8.00}{\ohm}$; $I=\SI{3.00}{\ampere}$; $\SI{12.0}{\volt}$ across the group, $I_2=\SI{1.00}{\ampere}$, $I_{34}=\SI{2.00}{\ampere}$, $V_3=\SI{8.00}{\volt}$, $V_4=\SI{4.00}{\volt}$; $P=\SI{72.0}{\watt}$.}
 \end{solution}
 
 \begin{problem}[SP6 -- Working Backward to Find an Unknown Resistor]\label{sp6}
 A battery with $\emf = \SI{24.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ is connected in series with $R_1 = \SI{3.00}{\ohm}$ and a parallel pair consisting of $R_2 = \SI{12.0}{\ohm}$ and an unknown resistor $R_x$. An ammeter in series with the battery reads $I = \SI{3.00}{\ampere}$.
-Find: (a) $R_T$, $R_{\parallel}$, and the unknown resistance $R_x$; (b) the battery's terminal voltage $V_{ab}$ and the voltage $V_{\parallel}$ across the parallel pair; (c) the currents $I_2$ and $I_x$; (d) the power dissipated in $R_x$ and verify total power balance.
+Find: (a) $R_T$, the parallel resistance $R_{2x}$, and the unknown resistance $R_x$; (b) the battery's terminal voltage $V_{ab}$ and the voltage across the parallel pair; (c) the currents $I_2$ and $I_x$; (d) the power dissipated in $R_x$ and verify total power balance.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -164,15 +259,254 @@ Find: (a) $R_T$, $R_{\parallel}$, and the unknown resistance $R_x$; (b) the batt
 \end{circuitikz}
 \end{figure}
 \begin{solution}[SP6]
-(a) From the ammeter reading $I = \SI{3.00}{\ampere}$, total resistance is:
-\[
-R_T = \frac{\emf}{I} = \frac{24.0}{3.00} = \boxed{\SI{8.00}{\ohm}}.
-\]
-Subtracting $r$ and $R_1$ gives $R_{\parallel} = 8.00 - 1.00 - 3.00 = \boxed{\SI{4.00}{\ohm}}$. Now solve for $R_x$:
-\[
-\frac{1}{R_x} = \frac{1}{R_{\parallel}} - \frac{1}{R_2} = \frac{1}{4.00} - \frac{1}{12.0} = \frac{2}{12.0} = \frac{1}{6.00} \implies \boxed{R_x = \SI{6.00}{\ohm}}.
-\]
-(b) $V_{ab} = \emf - Ir = 24.0 - (3.00)(1.00) = \boxed{\SI{21.0}{\volt}}$; $V_{\parallel} = I R_{\parallel} = (3.00)(4.00) = \boxed{\SI{12.0}{\volt}}$.
-\\(c) $I_2 = 12.0/12.0 = \boxed{\SI{1.00}{\ampere}}$, $I_x = 12.0/6.00 = \boxed{\SI{2.00}{\ampere}}$ ($1+2=3\text{ A}$\checkok).
-\\(d) $P_x = I_x^2 R_x = (2.00)^2(6.00) = \boxed{\SI{24.0}{\watt}}$. Check: $\emf I = 24(3) = \SI{72.0}{\watt}$; $P_{\text{diss}} = 3^2(1+3) + 1^2(12) + 24 = 36 + 12 + 24 = \SI{72.0}{\watt}$\checkok.
+\stepx{(a)} The 5 steps run \emph{backwards}: start from the measured current.
+\begin{align*}
+R_T&=\frac{\emf}{I}=\frac{24.0}{3.00}=\boxed{\SI{8.00}{\ohm}} && \whyw{$I=\emf/R_T$ solved for $R_T$}\\
+R_{2x}&=R_T-r-R_1=8.00-1.00-3.00=\boxed{\SI{4.00}{\ohm}} && \whyw{series parts add up to $R_T$, so subtract the known ones}\\
+\frac1{R_x}&=\frac1{R_{2x}}-\frac1{R_2}=\frac14-\frac1{12}=\frac{3-1}{12}=\frac16 && \whyw{from $\tfrac1{R_{2x}}=\tfrac1{R_2}+\tfrac1{R_x}$}\\
+R_x&=\boxed{\SI{6.00}{\ohm}}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+V_{ab}&=\emf-Ir=24.0-(3.00)(1.00)=\boxed{\SI{21.0}{\volt}}\\
+V_{2x}&=IR_{2x}=(3.00)(4.00)=\boxed{\SI{12.0}{\volt}}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+I_2&=\frac{12.0}{12.0}=\boxed{\SI{1.00}{\ampere}},\qquad I_x=\frac{12.0}{6.00}=\boxed{\SI{2.00}{\ampere}},\qquad 1+2=3=I\checkok
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P_x&=I_x^2R_x=(2.00)^2(6.00)=\boxed{\SI{24.0}{\watt}}\\
+\emf I&=(24)(3)=\SI{72.0}{\watt}=\underbrace{3^2(1+3)}_{r,\,R_1}+\underbrace{1^2(12)}_{R_2}+\underbrace{24}_{R_x}\\
+&=36+12+24\checkok
+\end{align*}
+\finalans{$R_T=\SI{8.00}{\ohm}$, $R_{2x}=\SI{4.00}{\ohm}$, $R_x=\SI{6.00}{\ohm}$; $V_{ab}=\SI{21.0}{\volt}$, $V_{2x}=\SI{12.0}{\volt}$; $I_2=\SI{1.00}{\ampere}$, $I_x=\SI{2.00}{\ampere}$; $P_x=\SI{24.0}{\watt}$.}
+\end{solution}
+
+% ---------------------------------------------------------------------
+\subsection{More drills: the concepts behind the numbers (SP7--SP12)}
+% ---------------------------------------------------------------------
+
+\begin{problem}[SP7 -- Same Two Bulbs: Series versus Parallel]\label{sp7}
+Two identical bulbs, each $\SI{6.0}{\ohm}$, are connected to an ideal $\SI{12}{\volt}$ battery, first (a) in series and then (b) in parallel.
+For each case find the total current, the voltage across each bulb and the power of each bulb. (c) In which case is each bulb brighter, and by what factor?
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  % (a) series
+  \draw (0,0) to[battery1,l=$\SI{12}{\volt}$] (0,2.4) -- (0.6,2.4) to[lamp,l=$\SI{6}{\ohm}$] (2.4,2.4)
+        to[lamp,l=$\SI{6}{\ohm}$] (4.2,2.4) -- (4.2,0) -- (0,0);
+  \node at (2.1,-0.5) {(a) series};
+  % (b) parallel
+  \draw (6,0) to[battery1,l=$\SI{12}{\volt}$] (6,2.4) -- (9.6,2.4);
+  \draw (7.8,2.4) to[lamp,l=$\SI{6}{\ohm}$,*-*] (7.8,0);
+  \draw (9.6,2.4) to[lamp,l=$\SI{6}{\ohm}$] (9.6,0) -- (6,0);
+  \node at (7.8,-0.5) {(b) parallel};
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP7]
+\stepx{(a) Series.}
+\begin{align*}
+R_T&=6.0+6.0=\SI{12}{\ohm} && \whyw{one path $\Rightarrow$ add}\\
+I&=\frac{12}{12}=\boxed{\SI{1.0}{\ampere}} && \whyw{the same $\SI{1}{\ampere}$ through both bulbs}\\
+V_{\text{bulb}}&=IR=(1.0)(6.0)=\boxed{\SI{6.0}{\volt}} && \whyw{the two bulbs \emph{share} the $\SI{12}{\volt}$: $6+6$}\\
+P_{\text{bulb}}&=I^2R=(1.0)^2(6.0)=\boxed{\SI{6.0}{\watt}}
+\end{align*}
+\stepx{(b) Parallel.}
+\begin{align*}
+V_{\text{bulb}}&=\boxed{\SI{12}{\volt}} && \whyw{each bulb connects straight across the battery}\\
+I_{\text{bulb}}&=\frac{12}{6.0}=\SI{2.0}{\ampere},\qquad I_{\text{total}}=2.0+2.0=\boxed{\SI{4.0}{\ampere}} && \whyw{junction: branch currents add}\\
+P_{\text{bulb}}&=\frac{V^2}{R}=\frac{12^2}{6.0}=\boxed{\SI{24}{\watt}}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+\frac{P_{\text{par}}}{P_{\text{ser}}}&=\frac{24}{6.0}=\boxed{4} && \whyw{voltage doubles ($6\to12$) and $P\propto V^2$, so $\times4$}
+\end{align*}
+\finalans{Series: $\SI{1.0}{\ampere}$, $\SI{6.0}{\volt}$ and $\SI{6.0}{\watt}$ per bulb. Parallel: $\SI{4.0}{\ampere}$ total, $\SI{12}{\volt}$ and $\SI{24}{\watt}$ per bulb, so each bulb is $4\times$ brighter in parallel.}
+\end{solution}
+
+\begin{problem}[SP8 -- Voltage Divider, Then a Load]\label{sp8}
+An ideal $\SI{9.0}{\volt}$ battery drives $R_1 = \SI{2.0}{\kilo\ohm}$ in series with $R_2 = \SI{1.0}{\kilo\ohm}$.
+(a) Find the current and the voltage across $R_2$.
+(b) A load $R_L = \SI{1.0}{\kilo\ohm}$ is now connected across $R_2$ (dashed). Find the new total current and the new voltage across $R_2$. Why did it drop?
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l=$\SI{9.0}{\volt}$] (0,3) -- (0.6,3) to[R=$R_1\;\;2.0\,\text{k}\Omega$] (3.6,3) -- (5.6,3);
+  \draw (3.6,3) to[R,l_=$R_2\;\;1.0\,\text{k}\Omega$,*-*] (3.6,0);
+  \draw[dashed] (5.6,3) to[R=$R_L\;\;1.0\,\text{k}\Omega$] (5.6,0) -- (3.6,0);
+  \draw (3.6,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP8]
+\stepx{(a) Without the load.}
+\begin{align*}
+I&=\frac{9.0}{2.0\,\text{k}+1.0\,\text{k}}=\frac{9.0}{3000}=\boxed{\SI{3.0}{\milli\ampere}} && \whyw{series: $R_T=R_1+R_2$; $\text{k}\Omega=1000\,\Omega$}\\
+V_2&=IR_2=(3.0\times10^{-3})(1000)=\boxed{\SI{3.0}{\volt}} && \whyw{divider: $R_2$ is $\tfrac13$ of $R_T$, so it gets $\tfrac13$ of $\SI{9}{\volt}$}
+\end{align*}
+\stepx{(b) With the load.}
+\begin{align*}
+R_{2L}&=\frac{(1.0\,\text{k})(1.0\,\text{k})}{1.0\,\text{k}+1.0\,\text{k}}=\SI{0.50}{\kilo\ohm} && \whyw{$R_L$ across $R_2$ $\Rightarrow$ parallel}\\
+I&=\frac{9.0}{2000+500}=\boxed{\SI{3.6}{\milli\ampere}} && \whyw{$R_T$ fell from $3.0$ to $\SI{2.5}{\kilo\ohm}$, so $I$ rose}\\
+V_2&=IR_{2L}=(3.6\times10^{-3})(500)=\boxed{\SI{1.8}{\volt}}
+\end{align*}
+\whyp{it dropped because $R_{2L}$ is now a smaller share of $R_T$ ($0.5$ of $2.5$), and more voltage is used up across $R_1$ ($\SI{7.2}{\volt}$).}
+\finalans{(a) $\SI{3.0}{\milli\ampere}$, $V_2=\SI{3.0}{\volt}$; (b) $\SI{3.6}{\milli\ampere}$, $V_2=\SI{1.8}{\volt}$. Loading a divider always lowers its output voltage.}
+\end{solution}
+
+\begin{problem}[SP9 -- Before and After Adding a Parallel Resistor]\label{sp9}
+A battery ($\emf=\SI{12}{\volt}$, $r=\SI{1.0}{\ohm}$) drives $R_1=\SI{3.0}{\ohm}$ in series with $R_2=\SI{12}{\ohm}$.
+(a) Find $I$, the terminal voltage $V_{ab}$ and the voltage across $R_2$.
+(b) A second $\SI{12}{\ohm}$ resistor $R_3$ is connected in parallel with $R_2$. Find the new $I$, $V_{ab}$, the voltage across $R_2$, and the currents $I_2$, $I_3$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.0\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;12\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.8,3.4) to[R=$R_1\;\;3.0\,\Omega$] (3.6,3.4) -- (6.2,3.4);
+  \draw (4.2,3.4) to[R=$R_2\;\;12\,\Omega$,*-*] (4.2,0);
+  \draw[dashed] (6.2,3.4) to[R=$R_3\;\;12\,\Omega$] (6.2,0) -- (4.2,0);
+  \draw (4.2,0) -- (0,0);
+  \node[font=\small,align=center] at (7.7,1.7) {$R_3$ added\\in part (b)};
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP9]
+\stepx{(a) Before.}
+\begin{align*}
+R_T&=1.0+3.0+12=\SI{16}{\ohm}, \qquad I=\frac{12}{16}=\boxed{\SI{0.75}{\ampere}}\\
+V_{ab}&=12-(0.75)(1.0)=\boxed{\SI{11.25}{\volt}},\qquad V_2=(0.75)(12)=\boxed{\SI{9.0}{\volt}}
+\end{align*}
+\stepx{(b) After.}
+\begin{align*}
+R_{23}&=\frac{12}{2}=\SI{6.0}{\ohm} && \whyw{two equal resistors in parallel: half of one}\\
+R_T&=1.0+3.0+6.0=\SI{10}{\ohm},\qquad I=\frac{12}{10}=\boxed{\SI{1.2}{\ampere}} && \whyw{extra path $\Rightarrow$ $R_T\downarrow$ $\Rightarrow$ $I\uparrow$}\\
+V_{ab}&=12-(1.2)(1.0)=\boxed{\SI{10.8}{\volt}} && \whyw{more current $\Rightarrow$ more lost inside the battery}\\
+V_{23}&=(1.2)(6.0)=\boxed{\SI{7.2}{\volt}} && \whyw{also more lost across $R_1$: $(1.2)(3.0)=\SI{3.6}{\volt}$}\\
+I_2&=I_3=\frac{7.2}{12}=\boxed{\SI{0.60}{\ampere}},\qquad 0.60+0.60=1.2\checkok
+\end{align*}
+\whyp{the battery gives more current in total, but $R_2$ now gets \emph{less} ($0.75\to\SI{0.60}{\ampere}$) because $r$ and $R_1$ take a bigger share of the voltage.}
+\finalans{(a) $I=\SI{0.75}{\ampere}$, $V_{ab}=\SI{11.25}{\volt}$, $V_2=\SI{9.0}{\volt}$; (b) $I=\SI{1.2}{\ampere}$, $V_{ab}=\SI{10.8}{\volt}$, $V_2=\SI{7.2}{\volt}$, $I_2=I_3=\SI{0.60}{\ampere}$.}
+\end{solution}
+
+\begin{problem}[SP10 -- Ladder Network, Reduced from the Far End]\label{sp10}
+An ideal $\SI{12}{\volt}$ battery drives the ladder below: $R_1=\SI{2.0}{\ohm}$, $R_2=\SI{6.0}{\ohm}$, $R_3=\SI{1.0}{\ohm}$, $R_4=R_5=\SI{4.0}{\ohm}$.
+Find (a) $R_T$; (b) the battery current; (c) the current in every resistor; (d) the total power, and check it.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[battery1,l=$\SI{12}{\volt}$] (0,3) -- (0.4,3) to[R=$R_1\;\;2\,\Omega$] (2.8,3) -- (3.4,3)
+        to[R=$R_3\;\;1\,\Omega$] (5.8,3) -- (8.0,3);
+  \draw (3.0,3) to[R,l_=$R_2\;\;6\,\Omega$,*-*] (3.0,0);
+  \draw (6.2,3) to[R,l_=$R_4\;\;4\,\Omega$,*-*] (6.2,0);
+  \draw (8.0,3) to[R=$R_5\;\;4\,\Omega$] (8.0,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP10]
+\stepx{(a)} Start at the end \emph{farthest} from the battery and work back toward it.
+\begin{align*}
+R_{45}&=\frac{4.0}{2}=\SI{2.0}{\ohm} && \whyw{$R_4$, $R_5$ share both ends (equal pair: half)}\\
+R_{345}&=R_3+R_{45}=1.0+2.0=\SI{3.0}{\ohm} && \whyw{$R_3$ feeds that pair on one wire $\Rightarrow$ series}\\
+R_{2345}&=\frac{(6.0)(3.0)}{6.0+3.0}=\SI{2.0}{\ohm} && \whyw{$R_2$ is parallel to the whole $R_{345}$ branch}\\
+R_T&=R_1+R_{2345}=2.0+2.0=\boxed{\SI{4.0}{\ohm}}
+\end{align*}
+\stepx{(b)}
+\begin{align*}
+I&=\frac{12}{4.0}=\boxed{\SI{3.0}{\ampere}} && \whyw{this is also the current in $R_1$}
+\end{align*}
+\stepx{(c)} Now walk back out, the opposite way:
+\begin{align*}
+V_{2345}&=IR_{2345}=(3.0)(2.0)=\SI{6.0}{\volt} && \whyw{across $R_2$ and across the $R_{345}$ branch}\\
+I_2&=\frac{6.0}{6.0}=\boxed{\SI{1.0}{\ampere}},\qquad I_3=\frac{6.0}{3.0}=\boxed{\SI{2.0}{\ampere}} && \whyw{$R_3$ carries the whole $R_{345}$ branch current}\\
+V_{45}&=I_3R_{45}=(2.0)(2.0)=\SI{4.0}{\volt} && \whyw{$R_3$ takes $(2.0)(1.0)=\SI{2}{\volt}$ of the 6}\\
+I_4&=I_5=\frac{4.0}{4.0}=\boxed{\SI{1.0}{\ampere}},\qquad I_1=\boxed{\SI{3.0}{\ampere}}
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=\emf I=(12)(3.0)=\boxed{\SI{36}{\watt}}\\
+\textstyle\sum I^2R&=\underbrace{3^2(2)}_{R_1}+\underbrace{1^2(6)}_{R_2}+\underbrace{2^2(1)}_{R_3}+\underbrace{1^2(4)+1^2(4)}_{R_4,\,R_5}\\
+&=18+6+4+8=\SI{36}{\watt}\checkok
+\end{align*}
+\finalans{$R_T=\SI{4.0}{\ohm}$; $I=\SI{3.0}{\ampere}$; $I_1=3$, $I_2=1$, $I_3=2$, $I_4=I_5=\SI{1}{\ampere}$; $P=\SI{36}{\watt}$.}
+\end{solution}
+
+\begin{problem}[SP11 -- Find the EMF from a Voltmeter Reading]\label{sp11}
+A battery of unknown EMF $\emf$ with $r=\SI{0.50}{\ohm}$ drives $R_1=\SI{4.0}{\ohm}$ in series with the parallel pair $R_2=R_3=\SI{4.0}{\ohm}$. A voltmeter across $R_1$ reads $\SI{8.0}{\volt}$.
+Find (a) the battery current; (b) $\emf$; (c) the terminal voltage and the currents $I_2$, $I_3$; (d) the power supplied by the EMF.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;0.50\,\Omega$] (0,1.7)
+              to[battery1,l={$\emf=?$}] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.8,3.4) to[R,l_=$R_1\;\;4.0\,\Omega$,*-*] (3.6,3.4) -- (6.2,3.4);
+  \draw (0.8,3.4) -- (0.8,4.3) to[voltmeter,l=$8.0\,\text{V}$] (3.6,4.3) -- (3.6,3.4);
+  \draw (4.4,3.4) to[R=$R_2\;\;4.0\,\Omega$,*-*] (4.4,0);
+  \draw (6.2,3.4) to[R=$R_3\;\;4.0\,\Omega$] (6.2,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP11]
+\stepx{(a)}
+\begin{align*}
+I&=\frac{V_1}{R_1}=\frac{8.0}{4.0}=\boxed{\SI{2.0}{\ampere}} && \whyw{voltmeter gives $V_1$; Ohm's law on $R_1$ alone}
+\end{align*}
+\whyp{$R_1$ is in series with the battery, so this is the battery current too.}
+\stepx{(b)}
+\begin{align*}
+R_{23}&=\frac{4.0}{2}=\SI{2.0}{\ohm},\qquad R_T=0.50+4.0+2.0=\SI{6.5}{\ohm}\\
+\emf&=IR_T=(2.0)(6.5)=\boxed{\SI{13.0}{\volt}} && \whyw{$I=\emf/R_T$ solved for $\emf$}
+\end{align*}
+\stepx{(c)}
+\begin{align*}
+V_{ab}&=\emf-Ir=13.0-(2.0)(0.50)=\boxed{\SI{12.0}{\volt}} && \whyw{check: $V_1+V_{23}=8.0+4.0=\SI{12.0}{\volt}$\checkok}\\
+V_{23}&=IR_{23}=(2.0)(2.0)=\SI{4.0}{\volt},\qquad I_2=I_3=\frac{4.0}{4.0}=\boxed{\SI{1.0}{\ampere}}
+\end{align*}
+\stepx{(d)}
+\begin{align*}
+P&=\emf I=(13.0)(2.0)=\boxed{\SI{26}{\watt}}=\underbrace{2^2(0.5)}_{r}+\underbrace{2^2(4)}_{R_1}+\underbrace{1^2(4)+1^2(4)}_{R_2,\,R_3}\\
+&=2+16+8\checkok
+\end{align*}
+\finalans{$I=\SI{2.0}{\ampere}$; $\emf=\SI{13.0}{\volt}$; $V_{ab}=\SI{12.0}{\volt}$, $I_2=I_3=\SI{1.0}{\ampere}$; $P=\SI{26}{\watt}$.}
+\end{solution}
+
+\begin{problem}[SP12 -- Shorting Out a Resistor with a Switch]\label{sp12}
+A battery ($\emf=\SI{12}{\volt}$, $r=\SI{1.0}{\ohm}$) drives $R_1=\SI{2.0}{\ohm}$ in series with $R_2=\SI{3.0}{\ohm}$. A switch S is connected directly across $R_2$.
+(a) With S open, find $I$, the voltage across $R_2$ and the power in $R_1$.
+(b) With S closed, find $I$, the current and voltage of $R_2$, the power in $R_1$, and $V_{ab}$.
+\end{problem}
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american]
+  \draw (0,0) to[R=$r\;\;1.0\,\Omega$] (0,1.7)
+              to[battery1,l=$\emf\;\;12\,\text{V}$] (0,3.4);
+  \node[right] at (0.28,2.85) {$+$};
+  \node[right] at (0.28,2.2) {$-$};
+  \draw (0,3.4) -- (0.8,3.4) to[R=$R_1\;\;2.0\,\Omega$] (3.6,3.4) -- (6.9,3.4);
+  \draw (4.2,3.4) to[R=$R_2\;\;3.0\,\Omega$,*-*] (4.2,0);
+  \draw (6.9,3.4) to[nos,l=S] (6.9,0) -- (4.2,0);
+  \draw (4.2,0) -- (0,0);
+\end{circuitikz}
+\end{figure}
+\begin{solution}[SP12]
+\stepx{(a) S open.} The switch path is broken, so it does nothing.
+\begin{align*}
+I&=\frac{12}{1.0+2.0+3.0}=\boxed{\SI{2.0}{\ampere}},\qquad V_2=(2.0)(3.0)=\boxed{\SI{6.0}{\volt}},\qquad P_1=(2.0)^2(2.0)=\boxed{\SI{8.0}{\watt}}
+\end{align*}
+\stepx{(b) S closed.}
+\begin{align*}
+R_{2S}&=\frac{(3.0)(0)}{3.0+0}=0 && \whyw{a wire ($R=0$) in parallel with $R_2$}\\
+I_2&=\frac{V_2}{R_2}=\frac{0}{3.0}=\boxed{0} && \whyw{both ends of $R_2$ are joined by a wire $\Rightarrow$ $V_2=0$; all current takes the wire}\\
+R_T&=1.0+2.0+0=\SI{3.0}{\ohm},\qquad I=\frac{12}{3.0}=\boxed{\SI{4.0}{\ampere}} && \whyw{$R_2$ is ``shorted out'' of the circuit}\\
+P_1&=(4.0)^2(2.0)=\boxed{\SI{32}{\watt}} && \whyw{current doubled $\Rightarrow$ $P=I^2R$ is $\times4$ ($8\to32$)}\\
+V_{ab}&=12-(4.0)(1.0)=\boxed{\SI{8.0}{\volt}} && \whyw{all of it now across $R_1$: $(4.0)(2.0)=\SI{8.0}{\volt}$\checkok}
+\end{align*}
+\finalans{Open: $I=\SI{2.0}{\ampere}$, $V_2=\SI{6.0}{\volt}$, $P_1=\SI{8.0}{\watt}$. Closed: $I=\SI{4.0}{\ampere}$, $I_2=0$, $V_2=0$, $P_1=\SI{32}{\watt}$, $V_{ab}=\SI{8.0}{\volt}$.}
 \end{solution}
