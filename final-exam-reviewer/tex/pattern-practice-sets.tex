@@ -14,6 +14,11 @@
 
 % answer line under a multiple-choice question
 \newcommand{\mcqans}[1]{\par\smallskip\noindent{\color{NavyBlue}\textbf{Answer:}}~#1\par}
+% full explanation under a multiple-choice question: {letter}{idea}{why}{why not the others}
+\newcommand{\mcqfull}[4]{\par\smallskip\noindent{\color{NavyBlue}\textbf{Answer: (#1)}}\par
+  \noindent\textbf{Idea:}~#2\par
+  \noindent\textbf{Why (#1):}~#3\par
+  \noindent\textbf{Why not the others:}~#4\par}
 
 \begin{document}
 \pagenumbering{roman}
