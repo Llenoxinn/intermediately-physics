@@ -1,7 +1,7 @@
 % =====================================================================
 \section{Quantitative Worked-Example Clones (W1--W8)}\label{prac:quant}
 % =====================================================================
-\textit{Eight structured numerical problems modeled directly on the worked examples in Reviewer Sections~1--4 and~7. Write out formula, substitution, and units for every part before checking Appendix~\ref{app:solutions}.}
+\textit{Eight structured numerical problems modeled directly on the worked examples in Reviewer Sections~1--4 and~7. The full solution follows each problem.}
 
 \begin{problem}[W1 -- Uniform Field and Energy Conservation (Electron in Capacitor)]\label{w1}
 Two parallel metal plates separated by $d = \SI{1.50}{\centi\meter}$ have a potential difference $\Delta V = \SI{450}{\volt}$. An electron ($m_e = \SI{9.11e-31}{\kilo\gram}$, $q = -e = -\SI{1.60e-19}{\coulomb}$) is released from rest at the negative plate.
@@ -9,6 +9,20 @@ Two parallel metal plates separated by $d = \SI{1.50}{\centi\meter}$ have a pote
 (b) Find the kinetic energy of the electron when it reaches the positive plate, in both $\text{eV}$ and joules.
 (c) Find its speed just as it hits the positive plate.
 \end{problem}
+\begin{solution}[W1]
+(a) Uniform field magnitude:
+\[
+E = \frac{\Delta V}{d} = \frac{\SI{450}{\volt}}{\SI{0.0150}{\meter}} = \boxed{\SI{3.00e4}{\volt\per\meter}}.
+\]
+(b) Energy conservation ($\tfrac12 m_e v^2 = e\,\Delta V$):
+\[
+\Delta KE = e\,\abs{\Delta V} = (\SI{1.60e-19}{\coulomb})(\SI{450}{\volt}) = \boxed{\SI{7.20e-17}{\joule}} = \boxed{\SI{450}{\electronvolt}}.
+\]
+(c) Speed:
+\[
+v = \sqrt{\frac{2K}{m_e}} = \sqrt{\frac{2(\SI{7.20e-17}{\joule})}{\SI{9.11e-31}{\kilo\gram}}} = \sqrt{\SI{1.581e14}{\meter\squared\per\second\squared}} = \boxed{\SI{1.26e7}{\meter\per\second}}.
+\]
+\end{solution}
 
 \begin{problem}[W2 -- Two Point Charges: Potential Energy, Potential, and Work]\label{w2}
 A point charge $q_1 = +\SI{4.00}{\micro\coulomb}$ is fixed at $x = 0$, and a second point charge $q_2 = -\SI{2.00}{\micro\coulomb}$ is fixed at $x = \SI{0.60}{\meter}$.
@@ -16,18 +30,72 @@ A point charge $q_1 = +\SI{4.00}{\micro\coulomb}$ is fixed at $x = 0$, and a sec
 (b) Find the net electric potential $V_{\text{mid}}$ at the midpoint $x = \SI{0.30}{\meter}$ (take $V = 0$ at infinity).
 (c) How much work must an external agent do to bring a third charge $q_3 = +\SI{3.00}{\micro\coulomb}$ slowly from infinity to that midpoint?
 \end{problem}
+\begin{solution}[W2]
+(a) Potential energy of the two-charge pair ($r = \SI{0.60}{\meter}$):
+\[
+U = \frac{\ke q_1 q_2}{r} = \frac{(\kval)(\SI{+4.00e-6}{\coulomb})(-\SI{2.00e-6}{\coulomb})}{\SI{0.60}{\meter}} = \boxed{-\SI{0.120}{\joule}}.
+\]
+(b) At the midpoint $x = \SI{0.30}{\meter}$, $r_1 = r_2 = \SI{0.30}{\meter}$:
+\[
+V_{\text{mid}} = \ke\left(\frac{q_1}{r_1} + \frac{q_2}{r_2}\right)
+= (\kval)\left(\frac{4.00\times10^{-6} - 2.00\times10^{-6}}{0.30}\right) = \boxed{+\SI{5.99e4}{\volt}}.
+\]
+(c) External work required to bring $q_3 = +\SI{3.00}{\micro\coulomb}$ from $\infty$ ($V_\infty = 0$) to the midpoint:
+\[
+W = \DPE = q_3 V_{\text{mid}} = (\SI{3.00e-6}{\coulomb})(\SI{5.993e4}{\volt}) = \boxed{+\SI{0.180}{\joule}}.
+\]
+\end{solution}
 
 \begin{problem}[W3 -- Parallel-Plate Capacitor and Dielectric (Battery Connected)]\label{w3}
 An air-filled parallel-plate capacitor has plate area $A = \SI{0.20}{\meter\squared}$ and plate separation $d = \SI{1.77}{\milli\meter}$, and is connected to a $\SI{120}{\volt}$ battery.
 (a) Find its initial capacitance $C_0$, stored charge $Q_0$, and stored energy $U_0$.
 (b) While the battery \textbf{remains connected}, a glass dielectric ($\kappa = 4.0$) is slid in to fill the gap completely. Find the new capacitance $C$, potential difference $\Delta V$, charge $Q$, and stored energy $U$.
 \end{problem}
+\begin{solution}[W3]
+(a) Air-filled initial values ($d = \SI{1.77e-3}{\meter}$):
+\begin{align*}
+C_0 &= \frac{\eps_0 A}{d} = \frac{(\eoval)(\SI{0.20}{\meter\squared})}{\SI{1.77e-3}{\meter}} = \SI{1.00e-9}{\farad} = \boxed{\SI{1.00}{\nano\farad}},\\
+Q_0 &= C_0 \Delta V = (\SI{1.00e-9}{\farad})(\SI{120}{\volt}) = \SI{1.20e-7}{\coulomb} = \boxed{\SI{0.120}{\micro\coulomb}},\\
+U_0 &= \frac{1}{2} C_0 (\Delta V)^2 = \frac{1}{2}(\SI{1.00e-9}{\farad})(120)^2 = \SI{7.20e-6}{\joule} = \boxed{\SI{7.20}{\micro\joule}}.
+\end{align*}
+(b) With the battery \textbf{connected}, $\Delta V = \SI{120}{\volt}$ remains fixed while $C$ multiplies by $\kappa = 4.0$:
+\begin{align*}
+C &= \kappa C_0 = 4.0(\SI{1.00}{\nano\farad}) = \boxed{\SI{4.00}{\nano\farad}}, \qquad \Delta V = \boxed{\SI{120}{\volt}},\\
+Q &= C\Delta V = 4.0\,Q_0 = \boxed{\SI{0.480}{\micro\coulomb}},\\
+U &= \frac{1}{2}C(\Delta V)^2 = 4.0\,U_0 = \boxed{\SI{28.8}{\micro\joule}}.
+\end{align*}
+\end{solution}
 
 \begin{problem}[W4 -- Capacitor Combinations and Dielectric (Battery Disconnected)]\label{w4}
 (a) A $\SI{6.0}{\micro\farad}$ capacitor and a $\SI{12.0}{\micro\farad}$ capacitor are connected in series, and this series combination is then connected in parallel with an $\SI{8.0}{\micro\farad}$ capacitor. Find the equivalent capacitance $C_{\text{eq}}$.
 (b) A single $\SI{12.0}{\micro\farad}$ air-filled capacitor is charged to $\SI{100}{\volt}$ and then \textbf{disconnected} from the battery. Next, a dielectric slab ($\kappa = 2.5$) completely fills the gap. Find the initial $(Q_0, U_0)$ and final $(C, Q, \Delta V, U)$ values.
 (c) Compare your final energy $U$ with the energy the capacitor would have stored if the battery had stayed connected.
 \end{problem}
+\begin{solution}[W4]
+(a) Series pair of $\SI{6.0}{\micro\farad}$ and $\SI{12.0}{\micro\farad}$:
+\[
+C_s = \frac{(6.0)(12.0)}{6.0 + 12.0} = \frac{72}{18} = \SI{4.0}{\micro\farad}.
+\]
+In parallel with $\SI{8.0}{\micro\farad}$:
+\[
+C_{\text{eq}} = C_s + 8.0 = 4.0 + 8.0 = \boxed{\SI{12.0}{\micro\farad}}.
+\]
+(b) Initial state ($C_0 = \SI{12.0}{\micro\farad}$, $V_0 = \SI{100}{\volt}$):
+\[
+Q_0 = C_0V_0 = (\SI{12.0e-6}{\farad})(\SI{100}{\volt}) = \boxed{\SI{1.20}{\milli\coulomb}},\qquad
+U_0 = \frac{1}{2}Q_0V_0 = \boxed{\SI{0.0600}{\joule}}.
+\]
+After \textbf{disconnecting} the battery, charge stays constant ($Q = Q_0 = \boxed{\SI{1.20}{\milli\coulomb}}$), while $\kappa = 2.5$ gives:
+\begin{align*}
+C &= \kappa C_0 = 2.5(\SI{12.0}{\micro\farad}) = \boxed{\SI{30.0}{\micro\farad}},\\
+\Delta V &= \frac{Q}{C} = \frac{V_0}{\kappa} = \frac{100}{2.5} = \boxed{\SI{40.0}{\volt}},\\
+U &= \frac{Q^2}{2C} = \frac{U_0}{\kappa} = \frac{0.0600}{2.5} = \boxed{\SI{0.0240}{\joule}}.
+\end{align*}
+(c) If the battery had remained connected ($\Delta V = \SI{100}{\volt}$ fixed), stored energy would have \emph{increased} to:
+\[
+U_{\text{conn}} = \frac{1}{2}C(V_0)^2 = \frac{1}{2}(\SI{30.0e-6}{\farad})(100)^2 = \boxed{\SI{0.150}{\joule}} \quad (6.25\times\text{ larger!}).
+\]
+\end{solution}
 
 \begin{problem}[W5 -- Wire Resistance, Temperature Dependence, and Scaling]\label{w5}
 A copper wire ($\rho = \SI{1.72e-8}{\ohm\meter}$ at $\SI{20.0}{\celsius}$, temperature coefficient $\alpha = \SI{3.90e-3}{\per\celsius}$) has length $L = \SI{25.0}{\meter}$ and diameter $d = \SI{1.00}{\milli\meter}$.
@@ -35,6 +103,24 @@ A copper wire ($\rho = \SI{1.72e-8}{\ohm\meter}$ at $\SI{20.0}{\celsius}$, tempe
 (b) Find its resistance $R$ when heated to $\SI{120.0}{\celsius}$.
 (c) A second copper wire at $\SI{20.0}{\celsius}$ has twice the length ($2L$) and twice the diameter ($2d$). Find its resistance.
 \end{problem}
+\begin{solution}[W5]
+(a) Cross-sectional area ($r = d/2 = \SI{0.500e-3}{\meter}$):
+\[
+A = \pi r^2 = \pi(\SI{0.500e-3}{\meter})^2 = \SI{7.854e-7}{\meter\squared}.
+\]
+Resistance at $\SI{20.0}{\celsius}$:
+\[
+R_0 = \frac{\rho L}{A} = \frac{(\SI{1.72e-8}{\ohm\meter})(\SI{25.0}{\meter})}{\SI{7.854e-7}{\meter\squared}} = \boxed{\SI{0.547}{\ohm}}.
+\]
+(b) At $T = \SI{120.0}{\celsius}$ ($\Delta T = 120.0 - 20.0 = \SI{100.0}{\celsius}$):
+\[
+R = R_0(1 + \alpha\,\Delta T) = 0.5475\bigl[1 + (3.90\times10^{-3})(100.0)\bigr] = 0.5475(1.390) = \boxed{\SI{0.761}{\ohm}}.
+\]
+(c) Doubling both $L$ and diameter $d$ makes $L' = 2L$ and $A' = 4A$:
+\[
+R' = \rho\frac{2L}{4A} = \frac{1}{2}R_0 = \frac{0.5475}{2} = \boxed{\SI{0.274}{\ohm}}.
+\]
+\end{solution}
 
 \begin{problem}[W6 -- Electric Power, Charge Flow, and Electricity Cost]\label{w6}
 An electric kettle is rated at $\SI{1500}{\watt}$ when operated at $\SI{220}{\volt}$.
@@ -42,6 +128,23 @@ An electric kettle is rated at $\SI{1500}{\watt}$ when operated at $\SI{220}{\vo
 (b) How much electric charge $Q$ flows through the kettle during a $\SI{4.0}{\minute}$ boil?
 (c) If the kettle runs for $\SI{1.5}{\hour}$ each day for $30$ days, find the energy used in $\text{kWh}$ and $\text{MJ}$, and the monthly electricity cost at $\text{PHP } 12.00/\text{kWh}$.
 \end{problem}
+\begin{solution}[W6]
+(a) Operating current and hot resistance:
+\[
+I = \frac{P}{V} = \frac{\SI{1500}{\watt}}{\SI{220}{\volt}} = \boxed{\SI{6.82}{\ampere}},\qquad
+R = \frac{V^2}{P} = \frac{(220)^2}{1500} = \boxed{\SI{32.3}{\ohm}}.
+\]
+(b) Charge during $\Delta t = \SI{4.0}{\minute} = \SI{240}{\second}$:
+\[
+Q = I\,\Delta t = (6.818\,\text{A})(\SI{240}{\second}) = \boxed{\SI{1.64e3}{\coulomb}}.
+\]
+(c) Energy for $(\SI{1.5}{\hour\per\day})(30\text{ days}) = \SI{45.0}{\hour}$ at $P = \SI{1.50}{\kilo\watt}$:
+\begin{align*}
+E &= (\SI{1.50}{\kilo\watt})(\SI{45.0}{\hour}) = \boxed{\SI{67.5}{\kilo\watt\hour}},\\
+E &= 67.5(\SI{3.60e6}{\joule}) = \SI{2.43e8}{\joule} = \boxed{\SI{243}{\mega\joule}},\\
+\text{Cost} &= (67.5\,\text{kWh})(\text{PHP } 12.00/\text{kWh}) = \boxed{\text{PHP } 810.00}.
+\end{align*}
+\end{solution}
 
 \begin{problem}[W7 -- EMF, Internal Resistance, and Source Power Balance]\label{w7}
 A battery with $\emf = \SI{15.0}{\volt}$ and internal resistance $r = \SI{0.50}{\ohm}$ is connected to a load resistor $R = \SI{4.50}{\ohm}$.
@@ -50,6 +153,29 @@ A battery with $\emf = \SI{15.0}{\volt}$ and internal resistance $r = \SI{0.50}{
 (c) Compute the total power supplied by the EMF ($\emf I$), the power wasted inside the battery ($I^2 r$), and the net power delivered to the load ($(\Delta V)I$), and confirm energy conservation.
 (d) If $R$ is replaced by a smaller resistor $\SI{2.50}{\ohm}$, find the new current and terminal voltage.
 \end{problem}
+\begin{solution}[W7]
+(a) Circuit current:
+\[
+I = \frac{\emf}{R + r} = \frac{\SI{15.0}{\volt}}{4.50 + 0.50\,\Omega} = \frac{15.0}{5.00} = \boxed{\SI{3.00}{\ampere}}.
+\]
+(b) Terminal voltage:
+\[
+\Delta V = \emf - Ir = 15.0 - (3.00)(0.50) = \boxed{\SI{13.5}{\volt}}.
+\]
+(c) Power balance:
+\begin{align*}
+P_{\text{EMF}} &= \emf I = (15.0)(3.00) = \boxed{\SI{45.0}{\watt}},\\
+P_r &= I^2 r = (3.00)^2(0.50) = \boxed{\SI{4.50}{\watt}},\qquad
+P_R = (\Delta V)I = (13.5)(3.00) = \boxed{\SI{40.5}{\watt}}.
+\end{align*}
+Check: $45.0 - 4.50 = 40.5\,\text{W}$\checkok.
+(d) With $R = \SI{2.50}{\ohm}$:
+\[
+I' = \frac{15.0}{2.50 + 0.50} = \boxed{\SI{5.00}{\ampere}},\qquad
+\Delta V' = 15.0 - (5.00)(0.50) = \boxed{\SI{12.5}{\volt}}.
+\]
+(Larger current causes a larger internal voltage drop $Ir$, pulling terminal voltage further below $\emf$.)
+\end{solution}
 
 \begin{problem}[W8 -- Medical Application: Defibrillator Capacitor and Field]\label{w8}
 A hospital defibrillator uses a $\SI{20.0}{\micro\farad}$ capacitor charged to $\SI{4.00}{\kilo\volt}$. Its two chest pads are separated by an effective torso thickness of $d = \SI{20.0}{\centi\meter}$ and deliver their pulse over $\Delta t = \SI{4.00}{\milli\second}$.
@@ -57,3 +183,19 @@ A hospital defibrillator uses a $\SI{20.0}{\micro\farad}$ capacitor charged to $
 (b) Estimate the magnitude of the nearly uniform electric field $E$ between the pads at the start of the pulse.
 (c) Find the average current $I_{\text{avg}}$ and average power $P_{\text{avg}}$ delivered during the $\SI{4.00}{\milli\second}$ discharge.
 \end{problem}
+\begin{solution}[W8]
+(a) Stored charge and energy:
+\begin{align*}
+Q &= C\Delta V = (\SI{20.0e-6}{\farad})(\SI{4.00e3}{\volt}) = \boxed{\SI{0.0800}{\coulomb}},\\
+U &= \frac{1}{2}C(\Delta V)^2 = \frac{1}{2}(\SI{20.0e-6}{\farad})(4.00\times10^3)^2 = \boxed{\SI{160}{\joule}}.
+\end{align*}
+(b) Uniform field estimate ($d = \SI{0.200}{\meter}$):
+\[
+E = \frac{\Delta V}{d} = \frac{\SI{4.00e3}{\volt}}{\SI{0.200}{\meter}} = \boxed{\SI{2.00e4}{\volt\per\meter}}.
+\]
+(c) Average current and average power over $\Delta t = \SI{4.00e-3}{\second}$:
+\begin{align*}
+I_{\text{avg}} &= \frac{Q}{\Delta t} = \frac{0.0800}{4.00\times10^{-3}} = \boxed{\SI{20.0}{\ampere}},\\
+P_{\text{avg}} &= \frac{U}{\Delta t} = \frac{160}{4.00\times10^{-3}} = \SI{4.00e4}{\watt} = \boxed{\SI{40.0}{\kilo\watt}}.
+\end{align*}
+\end{solution}
