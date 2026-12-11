@@ -11,55 +11,55 @@
   \\ (B) Every point inside and on the surface of the sphere is at the same electric potential.
   \\ (C) The excess positive charge is distributed uniformly throughout the interior volume.
   \\ (D) Just outside the surface, the electric field points radially outward perpendicular to the surface.
-  \mcqans{\textbf{(C)} Statement (C) is false: excess charge on a conductor in equilibrium sits strictly on its outer \emph{surface}, not through the interior volume.}
+  \mcqfull{C}{A conductor in equilibrium: $E=0$ inside, the whole thing is at one potential, the excess charge sits on the \textbf{surface} (like charges push each other as far apart as possible), and the outside field is $\perp$ to the surface.}{(C) says the charge is spread through the volume. It is on the surface, so (C) is the false statement.}{(A), (B), (D) are all true statements.}
 
 \item A negative charge $-q$ is released from rest at a point where the electric potential is $\SI{100}{\volt}$. Neglecting gravity, toward which region will it accelerate?
   \\ (A) Toward a region of higher electric potential ($V > \SI{100}{\volt}$), losing electric potential energy.
   \\ (B) Toward a region of lower electric potential ($V < \SI{100}{\volt}$), losing electric potential energy.
   \\ (C) Along the $\SI{100}{\volt}$ equipotential surface, with zero change in potential energy.
   \\ (D) Toward higher electric potential, gaining electric potential energy.
-  \mcqans{\textbf{(A)} Negative charges accelerate opposite to $\vE$, toward higher potential $V$, converting potential energy into kinetic energy ($\DPE < 0$).}
+  \mcqfull{A}{A negative charge moves \textbf{opposite} to $\vE$, so toward \textbf{higher} $V$. It still \emph{loses} PE because $q<0$: $\DPE=q\Delta V=(-)(+)<0$.}{Higher $V$, PE decreases, KE increases.}{(B) is what a \emph{positive} charge does; (C) would need zero force; (D) a charge released from rest always loses PE.}
 
 \item A $+\SI{3.0}{\micro\coulomb}$ charge is at $x = 0$ and a $-\SI{6.0}{\micro\coulomb}$ charge is at $x = \SI{0.90}{\meter}$. At which point between the two charges is the net electric potential zero ($V = 0$ at infinity)?
   \\ (A) $x = \SI{0.45}{\meter}$ \quad (B) $x = \SI{0.30}{\meter}$ \quad (C) $x = \SI{0.60}{\meter}$ \quad (D) Nowhere between them.
-  \mcqans{\textbf{(B)} Between the charges, $V(x) = \ke\!\left(\frac{3.0\,\mu\text{C}}{x} - \frac{6.0\,\mu\text{C}}{0.90 - x}\right) = 0 \implies 3(0.90-x) = 6x \implies 9x = 2.70 \implies x = \SI{0.30}{\meter}$.}
+  \mcqfull{B}{Potential is a scalar: add the $V$'s with their signs. $V=0$ where $\ke q_1/r_1=\ke\abs{q_2}/r_2$, so the point is \textbf{closer to the smaller charge}.}{$\dfrac{3}{x}=\dfrac{6}{0.90-x}\Rightarrow3(0.90-x)=6x\Rightarrow x=\SI{0.30}{\meter}$. Check: $3/0.30=10=6/0.60$\checkok.}{(A) at the midpoint $3/0.45\neq6/0.45$; (C) closer to the bigger charge, so $V<0$; (D) opposite charges always give a zero point between them.}
 
 \item A $\SI{4.0}{\micro\farad}$ capacitor is charged to $\SI{50}{\volt}$. How much energy does it store?
   \\ (A) $\SI{1.0e-4}{\joule}$ \quad (B) $\SI{2.0e-4}{\joule}$ \quad (C) $\SI{5.0e-3}{\joule}$ \quad (D) $\SI{1.0e-2}{\joule}$
-  \mcqans{\textbf{(C)} $U = \tfrac12 C(\Delta V)^2 = \tfrac12(\SI{4.0e-6}{\farad})(50)^2 = \SI{5.0e-3}{\joule}$.}
+  \mcqfull{C}{$C$ and $V$ are given $\Rightarrow$ use $U=\tfrac12CV^2$.}{$\tfrac12(4.0\times10^{-6})(50)^2=\tfrac12(4.0\times10^{-6})(2500)=\SI{5.0e-3}{\joule}$.}{(A) uses $V$ instead of $V^2$; (B) is $CV=Q$, a charge, not an energy; (D) forgets the $\tfrac12$.}
 
 \item A capacitor filled with a dielectric ($\kappa = 3$) stays connected to a $\SI{12}{\volt}$ battery. If the dielectric slab is pulled completely out while the battery stays connected, what happens to the charge $Q$ and stored energy $U$?
   \\ (A) Both $Q$ and $U$ drop to $1/3$ of their previous values, because $\Delta V$ stays fixed while $C$ drops by $3$.
   \\ (B) Both $Q$ and $U$ triple, because $\Delta V$ triples.
   \\ (C) $Q$ stays the same while $U$ triples.
   \\ (D) Both stay unchanged.
-  \mcqans{\textbf{(A)} Connected $\Rightarrow \Delta V$ fixed. Removing $\kappa=3$ divides $C$ by $3$, so both $Q = C\Delta V$ and $U = \tfrac12 C(\Delta V)^2$ drop to $1/3$.}
+  \mcqfull{A}{\textbf{Connected} $\Rightarrow$ the battery holds $V$ fixed. Then $Q=CV$ and $U=\tfrac12CV^2$ both follow $C$.}{Removing $\kappa=3$ $\Rightarrow$ $C\div3$ $\Rightarrow$ $Q\div3$ and $U\div3$.}{(B) $V$ does not change while connected; (C) $Q$ changes because $C$ changes; (D) $C$ did change.}
 
 \item A copper wire is replaced by a copper wire of the same length whose radius is \textbf{tripled}. The new resistance is:
   \\ (A) $3R$. \quad (B) $R/3$. \quad (C) $R/9$. \quad (D) $9R$.
-  \mcqans{\textbf{(C)} $R = \rho L/(\pi r^2) \propto 1/r^2$: tripling $r$ multiplies $A$ by $9$, giving $R/9$.}
+  \mcqfull{C}{$R=\rho L/A$ with $A=\pi r^2$ $\Rightarrow$ $R\propto1/r^2$.}{$r\times3\Rightarrow A\times9\Rightarrow R\div9$.}{(A), (D) wrong direction; (B) forgets the square.}
 
 \item A toaster is rated at $\SI{1200}{\watt}$ when plugged into a $\SI{120}{\volt}$ outlet. Its operating current and resistance are:
   \\ (A) $\SI{10}{\ampere}$ and $\SI{12}{\ohm}$. \quad (B) $\SI{0.10}{\ampere}$ and $\SI{1200}{\ohm}$. \quad (C) $\SI{10}{\ampere}$ and $\SI{120}{\ohm}$. \quad (D) $\SI{12}{\ampere}$ and $\SI{10}{\ohm}$.
-  \mcqans{\textbf{(A)} $I = P/V = 1200/120 = \SI{10}{\ampere}$, and $R = V/I = 120/10 = \SI{12}{\ohm}$.}
+  \mcqfull{A}{$P=IV\Rightarrow I=P/V$; then $V=IR\Rightarrow R=V/I$.}{$I=1200/120=\SI{10}{\ampere}$;\ $R=120/10=\SI{12}{\ohm}$. Check: $I^2R=100\times12=\SI{1200}{\watt}$\checkok.}{(B) values flipped; (C) $\SI{120}{\ohm}$ would give only $\SI{120}{\watt}$; (D) numbers swapped.}
 
 \item A battery with $\emf = \SI{24}{\volt}$ and internal resistance $r = \SI{2.0}{\ohm}$ is connected to a $\SI{10.0}{\ohm}$ resistor. What is the terminal voltage across the battery?
   \\ (A) $\SI{24}{\volt}$ \quad (B) $\SI{20}{\volt}$ \quad (C) $\SI{22}{\volt}$ \quad (D) $\SI{4.0}{\volt}$
-  \mcqans{\textbf{(B)} $I = \emf/(R+r) = 24/(10+2) = \SI{2.0}{\ampere}$, so $\Delta V = \emf - Ir = 24 - (2.0)(2.0) = \SI{20}{\volt}$.}
+  \mcqfull{B}{First find $I$ using the \textbf{total} resistance $R+r$, then the terminal voltage $V=\emf-Ir$.}{$I=24/(10+2)=\SI{2.0}{\ampere}$;\ $V=24-(2.0)(2.0)=\SI{20}{\volt}$ (check: $IR=2.0\times10=\SI{20}{\volt}$\checkok).}{(A) ignores $r$; (C) uses the wrong current; (D) is the drop across $r$ ($Ir=\SI{4}{\volt}$), not the terminal voltage.}
 
 \item In Kirchhoff's loop rule, if you travel through a resistor \textbf{in the same direction} as the assumed current arrow and your final solved value for that current turns out negative, the actual potential change along your path was:
   \\ (A) a potential rise, because the actual current flows opposite to your path.
   \\ (B) zero.
   \\ (C) still a potential drop of $-\abs{I}R$.
   \\ (D) equal to $+\emf$.
-  \mcqans{\textbf{(A)} If $I < 0$, the actual current flows \emph{opposite} to your assumed arrow; moving along your arrow therefore goes \emph{against} actual current, which is a potential rise ($+IR_{\text{actual}}$).}
+  \mcqfull{A}{The sign rule is about the \textbf{actual} current: walking with it through $R$ is a drop, against it is a rise. A negative answer means the actual current flows opposite to your arrow.}{You walked along your arrow $=$ against the real current $\Rightarrow$ a rise. (The math does this for you: $-IR$ with $I<0$ is $+\abs{I}R$.)}{(B) a resistor carrying current always has a voltage change; (C) true only if the current really flowed your way; (D) $\emf$ is a battery term.}
 
 \item During a normal heartbeat, when a depolarization wave travels across the heart muscle from left to right:
   \\ (A) the fired tissue on the left is positively charged outside and the dipole points right to left.
   \\ (B) $\text{K}^+$ ions rush into the cell to push the interior to $+\SI{20}{\milli\volt}$.
   \\ (C) the electric dipole at the boundary points from the fired ($-$) region toward the resting ($+$) region, left to right along the wave.
   \\ (D) mobile $\text{Cl}^-$ ions rapidly exit the cell to reset the membrane potential.
-  \mcqans{\textbf{(C)} Fired tissue is $-$ outside and resting tissue ahead of the wave is $+$ outside; the dipole points from $-$ to $+$, i.e.\ left to right along the propagation direction.}
+  \mcqfull{C}{Outside the cells: fired tissue is $-$, resting tissue is $+$. A dipole points from $-$ to $+$.}{Wave moving left $\to$ right: fired region behind (left), resting ahead (right) $\Rightarrow$ the dipole points left $\to$ right, along the wave.}{(A) fired tissue is $-$ outside, not $+$; (B) during firing it is $\text{Na}^+$ rushing \emph{in}; $\text{K}^+$ flows out in recovery; (D) $\text{Cl}^-$ does not move.}
 
 \end{enumerate}
 
