@@ -1,7 +1,6 @@
 % =====================================================================
-%  PHYSICS 82A -- Similar-Pattern Practice Sets & Timed Mock Exam
-%  Problems first (Chapters 1-5), Quick Answer Key & Complete Solutions
-%  in Appendix A so you can study without spoilers.
+%  PHYSICS 82A -- Similar-Pattern Practice Sets
+%  Every problem is followed right away by its answer and full solution.
 %  Build: latexmk -pdf -outdir=build pattern-practice-sets.tex
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
@@ -13,19 +12,22 @@
 \input{../../src/shared/preamble.tex}
 \input{kirchhoff-macros}
 
+% answer line under a multiple-choice question
+\newcommand{\mcqans}[1]{\par\smallskip\noindent{\color{NavyBlue}\textbf{Answer:}}~#1\par}
+% full explanation under a multiple-choice question: {letter}{idea}{why}{why not the others}
+\newcommand{\mcqfull}[4]{\par\smallskip\noindent{\color{NavyBlue}\textbf{Answer: (#1)}}\par
+  \noindent\textbf{Idea:}~#2\par
+  \noindent\textbf{Why (#1):}~#3\par
+  \noindent\textbf{Why not the others:}~#4\par}
+
 \begin{document}
 \pagenumbering{roman}
 
 \makenotestitle{Pattern Practice Sets}
-  {Similar-Pattern Drills \& Timed Mini-Final Examination}
+  {Similar-Pattern Problems with Worked Solutions}
   {Physics 82A -- Final Examination}
   {\textbf{About this volume.} Every question in this workbook mirrors the exact patterns of \emph{Physics 82 Final Exam Reviewer.pdf} and the two handwritten Kirchhoff sample sheets, changing the scenario, polarity, or numbers so you can test true understanding rather than memorization.\par\medskip
-   \textbf{How to study effectively.}
-   \begin{enumerate}
-   \item Chapters~1--5 contain \textbf{no answers} beside the problems. Solve each drill on scratch paper first.
-   \item Check your answers against the \textbf{Quick Answer Key} at the start of Appendix~\ref{app:solutions}.
-   \item Read the full step-by-step solutions in Appendix~\ref{app:solutions} for anything you missed or took too long on.
-   \end{enumerate}\par\medskip
+   \textbf{How to use it.} Each problem is followed right away by its answer and full solution. Read the problem, try the first step yourself, then follow the solution line by line.\par\medskip
    \textbf{Constants.} $\ke=\kval$;\par
    $\eps_0=\eoval$;\par
    $e=\eC$,\quad $m_e=\SI{9.11e-31}{\kilo\gram}$,\quad $m_p=\SI{1.67e-27}{\kilo\gram}$.\par\medskip
@@ -39,9 +41,6 @@
 \input{practice/02-quantitative-drills}
 \input{practice/03-series-parallel-drills}
 \input{practice/04-kirchhoff-drills}
-\input{practice/05-timed-mock-exam}
-
-\startappendix
-\input{practice/06-answer-key-and-solutions}
+\input{practice/05-mixed-review}
 
 \end{document}
