@@ -1,9 +1,9 @@
 % =====================================================================
-\section{60-Minute Timed Mini-Final Examination (50 Points)}\label{prac:mock}
+\section{Mixed Review Set (Exam-Style Problems)}\label{prac:mock}
 % =====================================================================
-\textbf{Instructions.} Time limit: 60 minutes. Total: 50 points. Do not look at Appendix~\ref{app:solutions} until you finish. Show full equations, substitutions, and units for Part~II. Constants: $\ke = \kval$, $\eps_0 = \eoval$, $e = \eC$, $m_e = \SI{9.11e-31}{\kilo\gram}$, $m_p = \SI{1.67e-27}{\kilo\gram}$.
+\textit{Ten multiple-choice questions and three long problems that mix every topic. Each answer follows its question.} Constants: $\ke = \kval$, $\eps_0 = \eoval$, $e = \eC$, $m_e = \SI{9.11e-31}{\kilo\gram}$, $m_p = \SI{1.67e-27}{\kilo\gram}$.
 
-\subsection*{Part I: Multiple Choice (10 Questions $\times$ 2 pts = 20 Points)}
+\subsection*{Part I: Multiple Choice}
 
 \begin{enumerate}[label=\textbf{M\arabic*.},leftmargin=*,itemsep=5pt]
 \item Which statement about an isolated positively charged conducting sphere in electrostatic equilibrium is FALSE?
@@ -11,56 +11,67 @@
   \\ (B) Every point inside and on the surface of the sphere is at the same electric potential.
   \\ (C) The excess positive charge is distributed uniformly throughout the interior volume.
   \\ (D) Just outside the surface, the electric field points radially outward perpendicular to the surface.
+  \mcqans{\textbf{(C)} Statement (C) is false: excess charge on a conductor in equilibrium sits strictly on its outer \emph{surface}, not through the interior volume.}
 
 \item A negative charge $-q$ is released from rest at a point where the electric potential is $\SI{100}{\volt}$. Neglecting gravity, toward which region will it accelerate?
   \\ (A) Toward a region of higher electric potential ($V > \SI{100}{\volt}$), losing electric potential energy.
   \\ (B) Toward a region of lower electric potential ($V < \SI{100}{\volt}$), losing electric potential energy.
   \\ (C) Along the $\SI{100}{\volt}$ equipotential surface, with zero change in potential energy.
   \\ (D) Toward higher electric potential, gaining electric potential energy.
+  \mcqans{\textbf{(A)} Negative charges accelerate opposite to $\vE$, toward higher potential $V$, converting potential energy into kinetic energy ($\DPE < 0$).}
 
 \item A $+\SI{3.0}{\micro\coulomb}$ charge is at $x = 0$ and a $-\SI{6.0}{\micro\coulomb}$ charge is at $x = \SI{0.90}{\meter}$. At which point between the two charges is the net electric potential zero ($V = 0$ at infinity)?
   \\ (A) $x = \SI{0.45}{\meter}$ \quad (B) $x = \SI{0.30}{\meter}$ \quad (C) $x = \SI{0.60}{\meter}$ \quad (D) Nowhere between them.
+  \mcqans{\textbf{(B)} Between the charges, $V(x) = \ke\!\left(\frac{3.0\,\mu\text{C}}{x} - \frac{6.0\,\mu\text{C}}{0.90 - x}\right) = 0 \implies 3(0.90-x) = 6x \implies 9x = 2.70 \implies x = \SI{0.30}{\meter}$.}
 
 \item A $\SI{4.0}{\micro\farad}$ capacitor is charged to $\SI{50}{\volt}$. How much energy does it store?
   \\ (A) $\SI{1.0e-4}{\joule}$ \quad (B) $\SI{2.0e-4}{\joule}$ \quad (C) $\SI{5.0e-3}{\joule}$ \quad (D) $\SI{1.0e-2}{\joule}$
+  \mcqans{\textbf{(C)} $U = \tfrac12 C(\Delta V)^2 = \tfrac12(\SI{4.0e-6}{\farad})(50)^2 = \SI{5.0e-3}{\joule}$.}
 
 \item A capacitor filled with a dielectric ($\kappa = 3$) stays connected to a $\SI{12}{\volt}$ battery. If the dielectric slab is pulled completely out while the battery stays connected, what happens to the charge $Q$ and stored energy $U$?
   \\ (A) Both $Q$ and $U$ drop to $1/3$ of their previous values, because $\Delta V$ stays fixed while $C$ drops by $3$.
   \\ (B) Both $Q$ and $U$ triple, because $\Delta V$ triples.
   \\ (C) $Q$ stays the same while $U$ triples.
   \\ (D) Both stay unchanged.
+  \mcqans{\textbf{(A)} Connected $\Rightarrow \Delta V$ fixed. Removing $\kappa=3$ divides $C$ by $3$, so both $Q = C\Delta V$ and $U = \tfrac12 C(\Delta V)^2$ drop to $1/3$.}
 
 \item A copper wire is replaced by a copper wire of the same length whose radius is \textbf{tripled}. The new resistance is:
   \\ (A) $3R$. \quad (B) $R/3$. \quad (C) $R/9$. \quad (D) $9R$.
+  \mcqans{\textbf{(C)} $R = \rho L/(\pi r^2) \propto 1/r^2$: tripling $r$ multiplies $A$ by $9$, giving $R/9$.}
 
 \item A toaster is rated at $\SI{1200}{\watt}$ when plugged into a $\SI{120}{\volt}$ outlet. Its operating current and resistance are:
   \\ (A) $\SI{10}{\ampere}$ and $\SI{12}{\ohm}$. \quad (B) $\SI{0.10}{\ampere}$ and $\SI{1200}{\ohm}$. \quad (C) $\SI{10}{\ampere}$ and $\SI{120}{\ohm}$. \quad (D) $\SI{12}{\ampere}$ and $\SI{10}{\ohm}$.
+  \mcqans{\textbf{(A)} $I = P/V = 1200/120 = \SI{10}{\ampere}$, and $R = V/I = 120/10 = \SI{12}{\ohm}$.}
 
 \item A battery with $\emf = \SI{24}{\volt}$ and internal resistance $r = \SI{2.0}{\ohm}$ is connected to a $\SI{10.0}{\ohm}$ resistor. What is the terminal voltage across the battery?
   \\ (A) $\SI{24}{\volt}$ \quad (B) $\SI{20}{\volt}$ \quad (C) $\SI{22}{\volt}$ \quad (D) $\SI{4.0}{\volt}$
+  \mcqans{\textbf{(B)} $I = \emf/(R+r) = 24/(10+2) = \SI{2.0}{\ampere}$, so $\Delta V = \emf - Ir = 24 - (2.0)(2.0) = \SI{20}{\volt}$.}
 
 \item In Kirchhoff's loop rule, if you travel through a resistor \textbf{in the same direction} as the assumed current arrow and your final solved value for that current turns out negative, the actual potential change along your path was:
   \\ (A) a potential rise, because the actual current flows opposite to your path.
   \\ (B) zero.
   \\ (C) still a potential drop of $-\abs{I}R$.
   \\ (D) equal to $+\emf$.
+  \mcqans{\textbf{(A)} If $I < 0$, the actual current flows \emph{opposite} to your assumed arrow; moving along your arrow therefore goes \emph{against} actual current, which is a potential rise ($+IR_{\text{actual}}$).}
 
 \item During a normal heartbeat, when a depolarization wave travels across the heart muscle from left to right:
   \\ (A) the fired tissue on the left is positively charged outside and the dipole points right to left.
   \\ (B) $\text{K}^+$ ions rush into the cell to push the interior to $+\SI{20}{\milli\volt}$.
   \\ (C) the electric dipole at the boundary points from the fired ($-$) region toward the resting ($+$) region, left to right along the wave.
   \\ (D) mobile $\text{Cl}^-$ ions rapidly exit the cell to reset the membrane potential.
+  \mcqans{\textbf{(C)} Fired tissue is $-$ outside and resting tissue ahead of the wave is $+$ outside; the dipole points from $-$ to $+$, i.e.\ left to right along the propagation direction.}
+
 \end{enumerate}
 
 \clearpage
-\subsection*{Part II: Long Problems (3 Problems $\times$ 10 pts = 30 Points)}
+\subsection*{Part II: Long Problems}
 
-\begin{problem}[Mock Problem 1 -- Series--Parallel and Power (10 pts)]\label{mock1}
+\begin{problem}[Mock Problem 1 -- Series--Parallel and Power]\label{mock1}
 In the circuit below, $\emf = \SI{36.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \SI{5.00}{\ohm}$, $R_2 = \SI{12.0}{\ohm}$, $R_3 = \SI{6.00}{\ohm}$, and $R_4 = \SI{2.00}{\ohm}$.
-(a) [3 pts] Find the total resistance $R_T$ seen by the EMF.
-(b) [2 pts] Find the battery current $I$ and terminal voltage $V_{ab}$.
-(c) [3 pts] Find the potential difference across and current in $R_2$ and $R_3$.
-(d) [2 pts] Find the total power delivered by the EMF ($\emf I$), the power wasted in $r$, and the net external power, and check $\sum I^2 R$.
+(a) Find the total resistance $R_T$ seen by the EMF.
+(b) Find the battery current $I$ and terminal voltage $V_{ab}$.
+(c) Find the potential difference across and current in $R_2$ and $R_3$.
+(d) Find the total power delivered by the EMF ($\emf I$), the power wasted in $r$, and the net external power, and check $\sum I^2 R$.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -75,11 +86,19 @@ In the circuit below, $\emf = \SI{36.0}{\volt}$, $r = \SI{1.00}{\ohm}$, $R_1 = \
   \draw (6.6,0) -- (3.6,0) to[R=$R_4\;\;2.00\,\Omega$] (0.8,0) -- (0,0);
 \end{circuitikz}
 \end{figure}
+\begin{solution}[Mock Problem 1]
+(a) Parallel pair: $R_{\parallel} = \dfrac{(12.0)(6.00)}{12.0+6.00} = \SI{4.00}{\ohm}$.
+Total resistance: $R_T = r + R_1 + R_{\parallel} + R_4 = 1.00 + 5.00 + 4.00 + 2.00 = \boxed{\SI{12.0}{\ohm}}$.
+\\(b) $I = \dfrac{36.0}{12.0} = \boxed{\SI{3.00}{\ampere}}$; $V_{ab} = 36.0 - (3.00)(1.00) = \boxed{\SI{33.0}{\volt}}$.
+\\(c) $V_2 = V_3 = I R_{\parallel} = (3.00)(4.00) = \boxed{\SI{12.0}{\volt}}$; $I_2 = 12.0/12.0 = \boxed{\SI{1.00}{\ampere}}$, $I_3 = 12.0/6.00 = \boxed{\SI{2.00}{\ampere}}$ ($1+2=3\text{ A}$\checkok).
+\\(d) $P_{\text{EMF}} = (36.0)(3.00) = \boxed{\SI{108}{\watt}}$, $P_r = (3.00)^2(1.00) = \boxed{\SI{9.00}{\watt}}$, $P_{\text{ext}} = (V_{ab})I = (33.0)(3.00) = \boxed{\SI{99.0}{\watt}}$.
+Check: $3^2(1) + 3^2(5) + 1^2(12) + 2^2(6) + 3^2(2) = 9 + 45 + 12 + 24 + 18 = \SI{108}{\watt}$\checkok.
+\end{solution}
 
-\begin{problem}[Mock Problem 2 -- Three-Branch Kirchhoff Circuit (10 pts)]\label{mock2}
+\begin{problem}[Mock Problem 2 -- Three-Branch Kirchhoff Circuit]\label{mock2}
 Use Kirchhoff's rules and the exact assumed current directions shown below ($I_2$ upward into the top-center junction, $I_1$ leftward, $I_3$ rightward), with $B_1 = \SI{20}{\volt}$, $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{5}{\ohm}$, $B_2 = \SI{4}{\volt}$, and $R_3 = \SI{2}{\ohm}$ (both $+$ terminals up).
-(a) [6 pts] Find $I_1$, $I_2$, and $I_3$, and state the true physical direction of each current.
-(b) [4 pts] State which battery is charging, find the power supplied or absorbed by each battery, and verify that net battery power equals resistor dissipation.
+(a) Find $I_1$, $I_2$, and $I_3$, and state the true physical direction of each current.
+(b) State which battery is charging, find the power supplied or absorbed by each battery, and verify that net battery power equals resistor dissipation.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -110,11 +129,41 @@ Use Kirchhoff's rules and the exact assumed current directions shown below ($I_2
   \node[below right] at (7.6,0) {$f$};
 \end{circuitikz}
 \end{figure}
+\begin{solution}[Mock Problem 2]
+\stepx{a)}
+\katjn{b} $I_2=I_1+I_3\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed} (up $B_1$; along $R_1$ and down $R_2$ against the arrows)
+\begin{align*}
+0&=B_1+I_1R_1+I_2R_2\\
+0&=20+I_1(2)+I_2(5)\kto{2}
+\end{align*}
+\kloop{fcbef} (up $B_2$; along $R_3$ and down $R_2$ against the arrows)
+\begin{align*}
+0&=B_2+I_3R_3+I_2R_2\\
+0&=4+I_3(2)+I_2(5)\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+$I_1=-10-\tfrac52I_2$\kto{4};\quad $I_3=-2-\tfrac52I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=\left(-10-\tfrac52I_2\right)-I_2+\left(-2-\tfrac52I_2\right)\\
+0&=-12-6I_2\\
+I_2&=\boxed{-\SI{2}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=-10-\tfrac52(-2)=\boxed{-\SI{5}{\ampere}}$;\quad $I_3=-2-\tfrac52(-2)=\boxed{+\SI{3}{\ampere}}$.
+Physical directions: $\SI{5}{\ampere}$ rightward (out of $B_1$'s $+$ terminal), $\SI{2}{\ampere}$ downward through $R_2$, $\SI{3}{\ampere}$ rightward (into $B_2$'s $+$ terminal).
 
-\begin{problem}[Mock Problem 3 -- Four-Branch Kirchhoff Ladder (10 pts)]\label{mock3}
+\stepx{b)} $B_2$ ($\SI{4}{\volt}$) is being \textbf{charged}.
+P supplied by $B_1$: $(\SI{20}{\volt})(\SI{5}{\ampere})=\boxed{\SI{100}{\watt}}$;\quad
+P absorbed by $B_2$: $(\SI{4}{\volt})(\SI{3}{\ampere})=\boxed{\SI{12}{\watt}}$; net $=\SI{88}{\watt}$.
+Check: $5^2(2)+2^2(5)+3^2(2)=50+20+18=\SI{88}{\watt}$\checkok.
+\end{solution}
+
+\begin{problem}[Mock Problem 3 -- Four-Branch Kirchhoff Ladder]\label{mock3}
 In the four-branch ladder below, $\emf_1 = \SI{24}{\volt}$, $\emf_2 = \SI{18}{\volt}$ (both $+$ terminals up), $R_1 = \SI{3}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = \SI{6}{\ohm}$, and $R_4 = \SI{6}{\ohm}$.
-(a) [7 pts] Use Kirchhoff's junction and loop rules to find $I_1$, $I_2$, $I_4$, and $I_6$ (plus $I_3$ and $I_5$).
-(b) [3 pts] Find the power supplied by each battery and verify total energy conservation.
+(a) Use Kirchhoff's junction and loop rules to find $I_1$, $I_2$, $I_4$, and $I_6$ (plus $I_3$ and $I_5$).
+(b) Find the power supplied by each battery and verify total energy conservation.
 \end{problem}
 \begin{figure}[H]
 \centering
@@ -151,3 +200,40 @@ In the four-branch ladder below, $\emf_1 = \SI{24}{\volt}$, $\emf_2 = \SI{18}{\v
   \draw[-{Stealth[length=2mm]}, thick, BrickRed] (8.25,2.2) -- (8.25,1.2) node[midway, right, BrickRed] {$I_6$};
 \end{circuitikz}
 \end{figure}
+\begin{solution}[Mock Problem 3]
+\stepx{a)}
+\katjn{b} $I_1=I_3+I_2\ \rightarrow\ I_3=I_1-I_2$
+\katjn{c} $I_3+I_4=I_5$
+\katjn{d} $I_5=I_6\ \rightarrow\ I_1-I_2+I_4-I_6=0$\kto{1}
+\kloop{eabfe}
+\begin{align*}
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=24-I_1(3)-I_2(4)\kto{2}
+\end{align*}
+\kloop{fgcbf}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_2R_2\\
+0&=18-I_4(6)-I_2(4)\\
+0&=9-3I_4-2I_2\kto{3}
+\end{align*}
+\kloop{gcdhg}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_6R_4\\
+0&=18-I_4(6)-I_6(6)\\
+0&=3-I_4-I_6\kto{4}
+\end{align*}
+\khead{Express in terms of $I_2$:}
+$I_1=\dfrac{24-4I_2}{3}$\kto{5};\quad $I_4=\dfrac{9-2I_2}{3}$\kto{6};\quad $I_6=3-I_4=3-\dfrac{9-2I_2}{3}=\dfrac{2I_2}{3}$\kto{7}
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+\begin{align*}
+0&=\frac{24-4I_2}{3}-I_2+\frac{9-2I_2}{3}-\frac{2I_2}{3}\\
+0&=\frac{24-4I_2-3I_2+9-2I_2-2I_2}{3}\\
+0&=33-11I_2\\
+I_2&=\boxed{\SI{3}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$:}
+$I_1=\dfrac{24-12}{3}=\boxed{\SI{4}{\ampere}}$;\quad $I_4=\dfrac{9-6}{3}=\boxed{\SI{1}{\ampere}}$;\quad $I_6=\boxed{\SI{2}{\ampere}}$;\quad $I_3=\SI{1}{\ampere}$, $I_5=\SI{2}{\ampere}$.
+
+\stepx{b)} $P_1=\emf_1I_1=(24)(4)=\boxed{\SI{96}{\watt}}$;\quad $P_2=\emf_2I_4=(18)(1)=\boxed{\SI{18}{\watt}}$ (total $\SI{114}{\watt}$).
+Check: $4^2(3)+3^2(4)+1^2(6)+2^2(6)=48+36+6+24=\SI{114}{\watt}$\checkok.
+\end{solution}
