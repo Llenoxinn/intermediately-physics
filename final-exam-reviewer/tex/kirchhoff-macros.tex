@@ -18,4 +18,9 @@
 \newcommand{\loopccw}[4]{%
   \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(30:#3)$) arc[start angle=30,end angle=330,radius=#3];
   \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
+% a "why" note that wraps (for use in running text, not inside equations)
+\newcommand{\whyp}[1]{{\color{black!75}\footnotesize$\leftarrow$\ #1}}
+% box that never splits across pages (junction how-to)
+\newtcolorbox{jbox}[1]{enhanced,unbreakable,colback=black!3,colframe=black!75,boxrule=0.6pt,
+  sharp corners,left=8pt,right=8pt,top=6pt,bottom=6pt,before upper={\textbf{#1}\par\smallskip}}
 \newcommand{\khead}[1]{\par\smallskip\noindent$\star$ #1}                       % "* Express ... / * Substitute ..."
