@@ -49,42 +49,62 @@ A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{
     node[right, xshift=1pt, BrickRed] {$I_1$};
   \draw[-{Stealth[length=2.1mm]}, thick, BrickRed] (0.72,2.12) -- (1.42,1.55)
     node[right, xshift=1pt, BrickRed] {$I_2$};
+  % loop directions (blue)
+  \loopcw{2.35}{2.2}{0.5}{fabdef}
+  \loopcw{3.95}{-0.25}{0.42}{acdefa}
 \end{circuitikz}
-\caption{Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $\emf$.}
+\caption{\textcolor{NavyBlue}{Blue arrows: loop direction (the way we walk).} Red arrows: assumed currents. Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $\emf$.}
 \end{figure}
 
 \begin{solution}
-\step{1}{(a) Junction rule at $a$ and loop rule for each arm.}
-At junction $a$, the total current $I$ splits into $I_1$ (upper arm $a\text{--}b\text{--}d$) and $I_2$ (lower arm $a\text{--}c\text{--}d$):
-\[
-I = I_1 + I_2.
-\]
-\emph{Upper loop $f\text{--}a\text{--}b\text{--}d\text{--}e\text{--}f$} (clockwise, going $-$ to $+$ through $\emf$ gives $+12$):
-\[
-0 = -I_1 R_1 - I_1 R_2 + 12 = -I_1(60 + 90) + 12 = -150 I_1 + 12 \implies \boxed{I_1 = \frac{12}{150} = \frac{2}{25}\,\text{A} = \SI{0.08}{\ampere}}.
-\]
-\emph{Lower loop $a\text{--}c\text{--}d\text{--}e\text{--}f\text{--}a$} (counterclockwise through $a\text{--}c\text{--}d$, then $e\text{--}f\text{--}a$):
-\[
-0 = -I_2 R_3 - I_2 R_4 + 12 = -I_2(120 + 180) + 12 = -300 I_2 + 12 \implies \boxed{I_2 = \frac{12}{300} = \frac{1}{25}\,\text{A} = \SI{0.04}{\ampere}}.
-\]
-\emph{Total current:}
-\[
-I = I_1 + I_2 = \frac{2}{25} + \frac{1}{25} = \frac{3}{25}\,\text{A} = \boxed{\SI{0.12}{\ampere}}.
-\]
+\stepx{Given:} $\emf=\SI{12}{\volt}$, $R_1=\SI{60}{\ohm}$, $R_2=\SI{90}{\ohm}$, $R_3=\SI{120}{\ohm}$, $R_4=\SI{180}{\ohm}$.
+Upper arm $a\to b\to d$ carries $I_1$; lower arm $a\to c\to d$ carries $I_2$.
 
-\step{2}{(b) Voltages across $R_1$ and $R_2$.}
+\stepx{a)}
+\katjn{a}
 \begin{align*}
-V_1 &= I_1 R_1 = \left(\frac{2}{25}\,\text{A}\right)(\SI{60}{\ohm}) = \boxed{\SI{4.8}{\volt}},\\
-V_2 &= I_1 R_2 = \left(\frac{2}{25}\,\text{A}\right)(\SI{90}{\ohm}) = \boxed{\SI{7.2}{\volt}}.
+I&=I_1+I_2 && \why{$I$ comes in at $a$ and splits into the two arms}
 \end{align*}
-(Check: $V_1 + V_2 = 4.8 + 7.2 = \SI{12.0}{\volt} = \emf$\checkok.)
 
-\step{3}{(c) Power of the battery (and resistor power check).}
-The battery has no internal resistance, so it dissipates nothing itself; the question means the power the battery \emph{delivers}, which the resistors then dissipate.
-\[
-P = \emf I = (\SI{12}{\volt})(\SI{0.12}{\ampere}) = \boxed{\SI{1.44}{\watt}}.
-\]
-\emph{Check via resistors:} $P_{\text{top}} = I_1^2(R_1+R_2) = (0.08)^2(150) = \SI{0.96}{\watt}$; $P_{\text{bot}} = I_2^2(R_3+R_4) = (0.04)^2(300) = \SI{0.48}{\watt}$; total $= 0.96 + 0.48 = \SI{1.44}{\watt}$\checkok.
+\kloop{fabdef}\quad ($f\to a\to b\to d\to e\to f$, the upper arm)
+\term{-I_1R_1}{$a\to b$: walking with $I_1$, a drop}
+\term{-I_1R_2}{$b\to d$: still $I_1$ (no branch at $b$), a drop}
+\term{+12}{$e\to f$: through the battery from $-$ to $+$, a rise}
+\begin{align*}
+0&=-I_1R_1-I_1R_2+12\\
+0&=-I_1(R_1+R_2)+12 && \why{factor out $I_1$: $R_1$, $R_2$ are in series}\\
+0&=-I_1(60+90)+12\\
+0&=-150I_1+12\\
+I_1&=\frac{12}{150}=\boxed{\tfrac{2}{25}\ \text{A}=\SI{0.08}{\ampere}}
+\end{align*}
+
+\kloop{acdefa}\quad (the lower arm, same steps)
+\term{-I_2R_3,\ -I_2R_4}{walking with $I_2$ through $R_3$ then $R_4$}
+\term{+12}{through the battery, $-$ to $+$}
+\begin{align*}
+0&=-I_2R_3-I_2R_4+12\\
+0&=-I_2(120+180)+12=-300I_2+12\\
+I_2&=\frac{12}{300}=\boxed{\tfrac{1}{25}\ \text{A}=\SI{0.04}{\ampere}}
+\end{align*}
+
+\khead{Total current:}
+\begin{align*}
+I&=I_1+I_2=\frac{2}{25}+\frac{1}{25}=\frac{3}{25}\ \text{A}=\boxed{\SI{0.12}{\ampere}} && \why{junction at $a$}
+\end{align*}
+
+\stepx{b)}
+\begin{align*}
+V_2&=I_1R_2=\left(\tfrac{2}{25}\right)(90)=\boxed{\SI{7.2}{\volt}} && \why{$R_2$ is in the upper arm $\Rightarrow$ it carries $I_1$}\\
+V_1&=I_1R_1=\left(\tfrac{2}{25}\right)(60)=\boxed{\SI{4.8}{\volt}}\\
+V_1+V_2&=4.8+7.2=\SI{12}{\volt}=\emf\checkok && \why{the arm sits across the battery}
+\end{align*}
+
+\stepx{c)}
+\begin{align*}
+P&=VI=\emf I=(12)(0.12)=\boxed{\SI{1.44}{\watt}} && \why{the battery carries the total $I$}\\
+\textstyle\sum I^2R&=(0.08)^2(150)+(0.04)^2(300)\\
+&=0.96+0.48=\SI{1.44}{\watt}\checkok && \why{all of it is used up in the resistors}
+\end{align*}
 \end{solution}
 
 \begin{strategy}{Pattern Takeaway \#1: The Decoupled Diamond}
@@ -154,77 +174,122 @@ $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 
     node[midway, above, BrickRed] {$I_5$};
   \draw[-{Stealth[length=2mm]}, thick, BrickRed] (8.25,2.2) -- (8.25,1.2)
     node[midway, right, BrickRed] {$I_6$};
+  % loop directions (blue)
+  \loopcw{2.05}{2.72}{0.34}{eabfe}
+  \loopccw{3.9}{1.75}{0.48}{fgcbf}
+  \loopcw{7.12}{2.72}{0.34}{gcdhg}
 \end{circuitikz}
-\caption{Four-branch ladder circuit of Handwritten Sample Problem~2 (Image~\#1).}
+\caption{\textcolor{NavyBlue}{Blue arrows: loop direction (the way we walk).} Red arrows: assumed currents. Four-branch ladder circuit of Handwritten Sample Problem~2 (Image~\#1).}
 \end{figure}
 
 \begin{solution}
-We reproduce and verify the exact substitution method shown on the handwritten sheet:
+\stepx{Given:} $R_1=\SI{2}{\ohm}$, $R_2=\SI{4}{\ohm}$, $R_3=R_4=\SI{8}{\ohm}$, $\emf_1=\SI{20}{\volt}$, $\emf_2=\SI{16}{\volt}$.
+Arrows: $I_1$ up ($e\to a$), $I_2$ down ($b\to f$), $I_3$ right ($b\to c$), $I_4$ up ($g\to c$), $I_5$ right ($c\to d$), $I_6$ down ($d\to h$).
 
-\step{1}{(a) Apply the junction rule at $b$, $c$, and $d$.}
+\stepx{a)}
+\par\smallskip
+\begin{jbox}{How to write a junction equation (3 steps)}
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick] (-1.8,0) -- (1.8,0); \draw[thick] (0,0) -- (0,-1.6);
+  \fill (0,0) circle (2.6pt); \node[above left=1pt] at (0,0) {$b$};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (-1.6560000000000001, 0.0) -- (-0.36000000000000004, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_1$ \textbf{IN}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.36000000000000004, 0.0) -- (1.6560000000000001, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_3$ \textbf{OUT}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.0, -0.32000000000000006) -- (0.0, -1.4720000000000002) node[midway,right=2pt,font=\small,text=BrickRed] {$I_2$ \textbf{OUT}};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}\small\raggedright
+\textbf{1. Find the junction}: a dot where 3 or more wires meet.
+\whyp{a corner like $a$ is not one: nothing splits there}\par\smallskip
+\textbf{2. Read each red arrow} at the dot: points \emph{into} it $=$ \textbf{IN}; points \emph{away} $=$ \textbf{OUT}.\par\smallskip
+\textbf{3. Write IN $=$ OUT}:\quad \fbox{$I_1=I_3+I_2$}\par
+\whyp{charge cannot pile up at a point}\par\smallskip
+\whyp{repeat at $c$ and $d$, then substitute one into the next to get \eqnum{1}}
+\end{minipage}
+\end{jbox}
+
+\katjn{b}
 \begin{align*}
-\text{At } b:\quad I_1 &= I_3 + I_2 \implies I_3 = I_1 - I_2,\\
-\text{At } c:\quad I_3 + I_4 &= I_5 \implies (I_1 - I_2) + I_4 = I_5,\\
-\text{At } d:\quad I_5 &= I_6 \implies I_1 - I_2 + I_4 = I_6,
+I_1&=I_3+I_2\ \Rightarrow\ I_3=I_1-I_2 && \why{$I_1$ arrives from $a$; $I_2$, $I_3$ leave}
 \end{align*}
-which gives the combined junction equation:
-\begin{equation}
-I_1 - I_2 + I_4 - I_6 = 0. \tag{1}
-\end{equation}
-
-\step{2}{Write three independent loop equations.}
-\begin{itemize}
-\item \emph{Loop $e\text{--}a\text{--}b\text{--}f\text{--}e$} (clockwise):
-  \begin{equation}
-  0 = \emf_1 - I_1 R_1 - I_2 R_2 = 20 - 2I_1 - 4I_2 \implies 0 = 10 - I_1 - 2I_2. \tag{2}
-  \end{equation}
-\item \emph{Loop $f\text{--}g\text{--}c\text{--}b\text{--}f$} (counterclockwise):
-  \begin{equation}
-  0 = \emf_2 - I_4 R_3 - I_2 R_2 = 16 - 8I_4 - 4I_2 \implies 0 = 4 - 2I_4 - I_2. \tag{3}
-  \end{equation}
-\item \emph{Loop $g\text{--}c\text{--}d\text{--}h\text{--}g$} (clockwise):
-  \begin{equation}
-  0 = \emf_2 - I_4 R_3 - I_6 R_4 = 16 - 8I_4 - 8I_6 \implies 0 = 2 - I_4 - I_6. \tag{4}
-  \end{equation}
-\end{itemize}
-
-\begin{warning}[Tiny slip on the handwritten sheet]
-In line~2 of loop $g\text{--}c\text{--}d\text{--}h\text{--}g$ on Image~\#1, the handwriting says $16 - I_4(8) - I_4(8)$ (writing $I_4$ twice by mistake instead of $I_6$). On the very next line it correctly divides through to $0 = 2 - I_4 - I_6$, so Equations~(4)--(7) and all final answers on the sheet are 100\% correct!
-\end{warning}
-
-\step{3}{Express (2), (3), and (4) in terms of the single reference current $I_2$.}
-\begin{align}
-I_1 &= 10 - 2I_2, \tag{5}\\
-I_4 &= \frac{4 - I_2}{2}, \tag{6}\\
-I_6 &= 2 - I_4 = 2 - \frac{4 - I_2}{2} = \frac{4 - (4 - I_2)}{2} = \frac{I_2}{2}. \tag{7}
-\end{align}
-
-\step{4}{Substitute (5), (6), and (7) into (1) to find $I_2$, then back-substitute.}
+\katjn{c}
 \begin{align*}
-0 &= (10 - 2I_2) - I_2 + \frac{4 - I_2}{2} - \frac{I_2}{2} \\
-  &= \frac{20 - 4I_2 - 2I_2 + 4 - I_2 - I_2}{2} = \frac{24 - 8I_2}{2} \implies 8I_2 = 24 \implies \boxed{I_2 = \SI{3}{\ampere}}.
+I_3+I_4&=I_5\ \Rightarrow\ (I_1-I_2)+I_4=I_5 && \why{$I_3$, $I_4$ arrive; $I_5$ leaves}
 \end{align*}
-Back-substituting $I_2 = \SI{3}{\ampere}$ into (5), (6), and (7):
+\katjn{d}
 \begin{align*}
-I_1 &= 10 - 2(3) = \boxed{\SI{4}{\ampere}},\\
-I_4 &= \frac{4 - 3}{2} = \boxed{\SI{0.5}{\ampere}},\\
-I_6 &= \frac{3}{2} = \boxed{\SI{1.5}{\ampere}}.
+I_5&=I_6 && \why{$I_5$ arrives; $I_6$ leaves}\\
+I_1-I_2+I_4&=I_6\ \Rightarrow\ I_1-I_2+I_4-I_6=0\kto{1} && \why{chain $b$, $c$, $d$ together}
 \end{align*}
-(The intermediate top-rail currents are $I_3 = I_1 - I_2 = \SI{1}{\ampere}$ and $I_5 = I_6 = \SI{1.5}{\ampere}$.)
 
-\step{5}{(b) Power supplied by each battery and energy balance check.}
-Because both $I_1 > 0$ and $I_4 > 0$ exit the $+$ terminals of $\emf_1$ and $\emf_2$, \emph{both} batteries supply power:
+\kloop{eabfe}\quad (left window)
+\term{+\emf_1}{$e\to a$: through $\emf_1$ from $-$ to $+$}
+\term{-I_1R_1}{$e\to a$: walking with $I_1$ (up)}
+\term{-I_2R_2}{$b\to f$: walking with $I_2$ (down)}
 \begin{align*}
-P_1 &= \emf_1 I_1 = (\SI{20}{\volt})(\SI{4}{\ampere}) = \boxed{\SI{80}{\watt}},\\
-P_2 &= \emf_2 I_4 = (\SI{16}{\volt})(\SI{0.5}{\ampere}) = \boxed{\SI{8}{\watt}}.
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=20-I_1(2)-I_2(4)\\
+0&=10-I_1-2I_2\kto{2} && \why{divide by 2}
 \end{align*}
-\emph{Verification:}
-\begin{itemize}
-\item \emph{Rail-voltage check:} All four parallel branches must give the same top-to-bottom potential difference:
-  branch~1: $20 - 4(2) = \SI{12}{\volt}$; branch~2: $3(4) = \SI{12}{\volt}$; branch~3: $16 - 0.5(8) = \SI{12}{\volt}$; branch~4: $1.5(8) = \SI{12}{\volt}$\checkok.
-\item \emph{Total power dissipated in the four resistors:}
-  $4^2(2) + 3^2(4) + (0.5)^2(8) + (1.5)^2(8) = 32 + 36 + 2 + 18 = \SI{88}{\watt} = 80 + 8 = P_1 + P_2$\checkok.
-\end{itemize}
+
+\kloop{fgcbf}\quad (middle window)
+\term{+\emf_2}{$g\to c$: through $\emf_2$ from $-$ to $+$}
+\term{-I_4R_3}{$g\to c$: walking with $I_4$ (up)}
+\term{-I_2R_2}{$b\to f$: walking with $I_2$ (down); $c\to b$ is bare wire, no term}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_2R_2\\
+0&=16-I_4(8)-I_2(4)\\
+0&=4-2I_4-I_2\kto{3} && \why{divide by 4}
+\end{align*}
+
+\kloop{gcdhg}\quad (right window)
+\term{+\emf_2,\ -I_4R_3}{up branch $gc$ as before}
+\term{-I_6R_4}{$d\to h$: walking with $I_6$ (down)}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_6R_4\\
+0&=16-I_4(8)-I_6(8)\\
+0&=2-I_4-I_6\kto{4} && \why{divide by 8}
+\end{align*}
+{\par\noindent\color{black!75}\footnotesize$\leftarrow$ The sheet writes $I_4(8)$ twice on line 2 here; the second should be $I_6(8)$. Its next line is right, so the answers are unaffected.\par}
+
+\khead{Express \eqnum{2}, \eqnum{3}, \eqnum{4} in terms of $I_2$:}
+\begin{align*}
+I_1&=10-2I_2\kto{5} && \why{from \eqnum{2}}\\
+I_4&=\frac{4-I_2}{2}\kto{6} && \why{from \eqnum{3}}\\
+I_6&=2-I_4 && \why{from \eqnum{4}}\\
+&=2-\frac{4-I_2}{2}=\frac{4-4+I_2}{2}=\frac{I_2}{2}\kto{7} && \why{put in \eqnum{6}}
+\end{align*}
+
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} into \eqnum{1}:}
+\begin{align*}
+0&=\underbrace{(10-2I_2)}_{I_1}-I_2+\underbrace{\frac{4-I_2}{2}}_{I_4}-\underbrace{\frac{I_2}{2}}_{I_6}\\
+0&=\frac{20-4I_2-2I_2+4-I_2-I_2}{2} && \why{common denominator 2}\\
+0&=24-8I_2\\
+I_2&=24/8=\boxed{\SI{3}{\ampere}}
+\end{align*}
+
+\khead{Back-substitute:}
+\begin{align*}
+I_1&=10-2(3)=\boxed{\SI{4}{\ampere}} && \why{\eqnum{5}}\\
+I_4&=\frac{4-3}{2}=\boxed{\SI{0.5}{\ampere}} && \why{\eqnum{6}}\\
+I_6&=\frac{3}{2}=\boxed{\SI{1.5}{\ampere}} && \why{\eqnum{7}}\\
+I_3&=I_1-I_2=\SI{1}{\ampere},\quad I_5=I_6=\SI{1.5}{\ampere} && \why{junctions $b$, $d$}
+\end{align*}
+\why{all positive $\Rightarrow$ every arrow was drawn the right way}
+
+\stepx{b)}
+\begin{align*}
+P_1&=\emf_1I_1=(20)(4)=\boxed{\SI{80}{\watt}} && \why{$I_1$ is the current through $\emf_1$}\\
+P_2&=\emf_2I_4=(16)(0.5)=\boxed{\SI{8}{\watt}} && \why{$I_4$ (not $I_3$) flows through $\emf_2$}
+\end{align*}
+
+\khead{Check:}
+\begin{align*}
+\textstyle\sum I^2R&=4^2(2)+3^2(4)+(0.5)^2(8)+(1.5)^2(8)\\
+&=32+36+2+18=\SI{88}{\watt}=80+8\checkok && \why{supplied $=$ used}\\
+V_{\text{top}}-V_{\text{bot}}&=20-4(2)=3(4)=\SI{12}{\volt} && \why{every branch spans}\\
+&=16-0.5(8)=1.5(8)=\SI{12}{\volt}\checkok && \why{the same two rails}
+\end{align*}
 \end{solution}
 
 \begin{strategy}{Pattern Takeaway \#2: The ``One-Reference-Current'' Trick for 4-Branch Ladders}

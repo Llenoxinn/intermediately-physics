@@ -1,0 +1,26 @@
+% Notation for Kirchhoff solutions written in the handwritten-sheet method:
+%   * at (b): junction equations        * loop eabfe: 0 = E - IR ...
+%   numbered equations (1), (2), ... shown circled, as on the sample sheets.
+\newcommand{\eqnum}[1]{\text{\textcolor{BrickRed}{\textcircled{\scriptsize #1}}}}  % circled equation number
+\newcommand{\jn}[1]{\text{\textcircled{\scriptsize\itshape #1}}}                     % circled junction letter
+\newcommand{\kto}[1]{\ensuremath{\quad\rightarrow\ }\eqnum{#1}}                      % "-> (n)" at end of a line
+\newcommand{\katjn}[1]{\par\smallskip\noindent$\star$ at \jn{#1}:\ }            % "* at (b):"
+\newcommand{\kloop}[1]{\par\smallskip\noindent$\star$ loop \textit{#1}:}        % "* loop eabfe:"
+% short "why" notes beside a calculation line:   0 &= ... && \why{reason}
+\newcommand{\why}[1]{\text{\color{black!75}\footnotesize$\leftarrow$\ #1}}
+% one term and where it comes from, on its own line:  \term{+\emf_1}{e->a through the battery, - to +}
+\newcommand{\term}[2]{\par\noindent\hspace*{1.5em}$#1$\ \ \why{#2}}
+% blue loop-direction arrow drawn inside a circuit window (inside a circuitikz picture):
+%   \loopcw{x}{y}{radius}{name}   clockwise      \loopccw{x}{y}{radius}{name}   counterclockwise
+\newcommand{\loopcw}[4]{%
+  \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(150:#3)$) arc[start angle=150,end angle=-150,radius=#3];
+  \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
+\newcommand{\loopccw}[4]{%
+  \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(30:#3)$) arc[start angle=30,end angle=330,radius=#3];
+  \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
+% a "why" note that wraps (for use in running text, not inside equations)
+\newcommand{\whyp}[1]{{\color{black!75}\footnotesize$\leftarrow$\ #1}}
+% box that never splits across pages (junction how-to)
+\newtcolorbox{jbox}[1]{enhanced,unbreakable,colback=black!3,colframe=black!75,boxrule=0.6pt,
+  sharp corners,left=8pt,right=8pt,top=6pt,bottom=6pt,before upper={\textbf{#1}\par\smallskip}}
+\newcommand{\khead}[1]{\par\smallskip\noindent$\star$ #1}                       % "* Express ... / * Substitute ..."
