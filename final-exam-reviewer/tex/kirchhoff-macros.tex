@@ -10,4 +10,12 @@
 \newcommand{\why}[1]{\text{\color{black!75}\footnotesize$\leftarrow$\ #1}}
 % one term and where it comes from, on its own line:  \term{+\emf_1}{e->a through the battery, - to +}
 \newcommand{\term}[2]{\par\noindent\hspace*{1.5em}$#1$\ \ \why{#2}}
+% blue loop-direction arrow drawn inside a circuit window (inside a circuitikz picture):
+%   \loopcw{x}{y}{radius}{name}   clockwise      \loopccw{x}{y}{radius}{name}   counterclockwise
+\newcommand{\loopcw}[4]{%
+  \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(150:#3)$) arc[start angle=150,end angle=-150,radius=#3];
+  \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
+\newcommand{\loopccw}[4]{%
+  \draw[-{Stealth[length=2.2mm]},thick,NavyBlue] ($(#1,#2)+(30:#3)$) arc[start angle=30,end angle=330,radius=#3];
+  \node[NavyBlue,font=\scriptsize\itshape] at (#1,#2) {#4};}
 \newcommand{\khead}[1]{\par\smallskip\noindent$\star$ #1}                       % "* Express ... / * Substitute ..."
