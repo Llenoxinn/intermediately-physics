@@ -49,8 +49,11 @@ A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{
     node[right, xshift=1pt, BrickRed] {$I_1$};
   \draw[-{Stealth[length=2.1mm]}, thick, BrickRed] (0.72,2.12) -- (1.42,1.55)
     node[right, xshift=1pt, BrickRed] {$I_2$};
+  % loop directions (blue)
+  \loopcw{2.35}{2.2}{0.5}{fabdef}
+  \loopcw{3.95}{-0.25}{0.42}{acdefa}
 \end{circuitikz}
-\caption{Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $\emf$.}
+\caption{\textcolor{NavyBlue}{Blue arrows: loop direction (the way we walk).} Red arrows: assumed currents. Circuit of Handwritten Sample Problem~1 (Image~\#2). Notice that there is no resistor between $b$ and $c$, so upper branch $a\text{--}b\text{--}d$ and lower branch $a\text{--}c\text{--}d$ are connected in parallel across $\emf$.}
 \end{figure}
 
 \begin{solution}
@@ -171,8 +174,12 @@ $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 
     node[midway, above, BrickRed] {$I_5$};
   \draw[-{Stealth[length=2mm]}, thick, BrickRed] (8.25,2.2) -- (8.25,1.2)
     node[midway, right, BrickRed] {$I_6$};
+  % loop directions (blue)
+  \loopcw{2.05}{2.72}{0.34}{eabfe}
+  \loopccw{3.9}{1.75}{0.48}{fgcbf}
+  \loopcw{7.12}{2.72}{0.34}{gcdhg}
 \end{circuitikz}
-\caption{Four-branch ladder circuit of Handwritten Sample Problem~2 (Image~\#1).}
+\caption{\textcolor{NavyBlue}{Blue arrows: loop direction (the way we walk).} Red arrows: assumed currents. Four-branch ladder circuit of Handwritten Sample Problem~2 (Image~\#1).}
 \end{figure}
 
 \begin{solution}
