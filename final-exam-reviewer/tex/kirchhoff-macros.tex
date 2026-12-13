@@ -6,4 +6,8 @@
 \newcommand{\kto}[1]{\ensuremath{\quad\rightarrow\ }\eqnum{#1}}                      % "-> (n)" at end of a line
 \newcommand{\katjn}[1]{\par\smallskip\noindent$\star$ at \jn{#1}:\ }            % "* at (b):"
 \newcommand{\kloop}[1]{\par\smallskip\noindent$\star$ loop \textit{#1}:}        % "* loop eabfe:"
+% short "why" notes beside a calculation line:   0 &= ... && \why{reason}
+\newcommand{\why}[1]{\text{\color{black!75}\footnotesize$\leftarrow$\ #1}}
+% one term and where it comes from, on its own line:  \term{+\emf_1}{e->a through the battery, - to +}
+\newcommand{\term}[2]{\par\noindent\hspace*{1.5em}$#1$\ \ \why{#2}}
 \newcommand{\khead}[1]{\par\smallskip\noindent$\star$ #1}                       % "* Express ... / * Substitute ..."
