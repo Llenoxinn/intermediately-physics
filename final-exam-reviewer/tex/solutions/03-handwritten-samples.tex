@@ -54,39 +54,54 @@ A $\SI{12}{\volt}$ battery is connected across $a$ and $d$, with $R_1 = \SI{60}{
 \end{figure}
 
 \begin{solution}
+\stepx{Given:} $\emf=\SI{12}{\volt}$, $R_1=\SI{60}{\ohm}$, $R_2=\SI{90}{\ohm}$, $R_3=\SI{120}{\ohm}$, $R_4=\SI{180}{\ohm}$.
+Upper arm $a\to b\to d$ carries $I_1$; lower arm $a\to c\to d$ carries $I_2$.
+
 \stepx{a)}
-\katjn{a} $I=I_1+I_2$
-\kloop{fabdef}
+\katjn{a}
+\begin{align*}
+I&=I_1+I_2 && \why{$I$ comes in at $a$ and splits into the two arms}
+\end{align*}
+
+\kloop{fabdef}\quad ($f\to a\to b\to d\to e\to f$, the upper arm)
+\term{-I_1R_1}{$a\to b$: walking with $I_1$, a drop}
+\term{-I_1R_2}{$b\to d$: still $I_1$ (no branch at $b$), a drop}
+\term{+12}{$e\to f$: through the battery from $-$ to $+$, a rise}
 \begin{align*}
 0&=-I_1R_1-I_1R_2+12\\
-0&=-I_1(R_1+R_2)+12\\
+0&=-I_1(R_1+R_2)+12 && \why{factor out $I_1$: $R_1$, $R_2$ are in series}\\
 0&=-I_1(60+90)+12\\
-0&=-I_1(150)+12\\
-I_1&=12/150=\boxed{\tfrac{2}{25}\ \text{A}=\SI{0.08}{\ampere}}
+0&=-150I_1+12\\
+I_1&=\frac{12}{150}=\boxed{\tfrac{2}{25}\ \text{A}=\SI{0.08}{\ampere}}
 \end{align*}
-\kloop{acdefa}
+
+\kloop{acdefa}\quad (the lower arm, same steps)
+\term{-I_2R_3,\ -I_2R_4}{walking with $I_2$ through $R_3$ then $R_4$}
+\term{+12}{through the battery, $-$ to $+$}
 \begin{align*}
 0&=-I_2R_3-I_2R_4+12\\
-0&=-I_2(R_3+R_4)+12\\
-0&=-I_2(120+180)+12\\
-0&=-I_2(300)+12\\
-I_2&=12/300=\boxed{\tfrac{1}{25}\ \text{A}=\SI{0.04}{\ampere}}
+0&=-I_2(120+180)+12=-300I_2+12\\
+I_2&=\frac{12}{300}=\boxed{\tfrac{1}{25}\ \text{A}=\SI{0.04}{\ampere}}
 \end{align*}
+
 \khead{Total current:}
-\[
-I=I_1+I_2=\frac{2}{25}\,\text{A}+\frac{1}{25}\,\text{A}=\frac{2+1}{25}\,\text{A}=\frac{3}{25}\,\text{A}=\boxed{\SI{0.12}{\ampere}}
-\]
+\begin{align*}
+I&=I_1+I_2=\frac{2}{25}+\frac{1}{25}=\frac{3}{25}\ \text{A}=\boxed{\SI{0.12}{\ampere}} && \why{junction at $a$}
+\end{align*}
 
 \stepx{b)}
-\khead{V across $R_2$:} $V_2=I_1R_2=\left(\tfrac{2}{25}\right)(90)\ \text{V}=\boxed{\SI{7.2}{\volt}}$
-\khead{V across $R_1$:} $V_1=I_1R_1=\left(\tfrac{2}{25}\right)(60)\ \text{V}=\boxed{\SI{4.8}{\volt}}$
-\quad (check: $4.8+7.2=\SI{12.0}{\volt}=\emf$\checkok)
+\begin{align*}
+V_2&=I_1R_2=\left(\tfrac{2}{25}\right)(90)=\boxed{\SI{7.2}{\volt}} && \why{$R_2$ is in the upper arm $\Rightarrow$ it carries $I_1$}\\
+V_1&=I_1R_1=\left(\tfrac{2}{25}\right)(60)=\boxed{\SI{4.8}{\volt}}\\
+V_1+V_2&=4.8+7.2=\SI{12}{\volt}=\emf\checkok && \why{the arm sits across the battery}
+\end{align*}
 
-\stepx{c)} The battery has no internal resistance, so it dissipates nothing itself; the question means the power the battery \emph{delivers}, which the resistors dissipate.
-\[
-P=VI=\emf I=(\SI{12}{\volt})(\SI{0.12}{\ampere})=\boxed{\SI{1.44}{\watt}}
-\]
-Check: $I_1^2(R_1+R_2)=(0.08)^2(150)=\SI{0.96}{\watt}$; $I_2^2(R_3+R_4)=(0.04)^2(300)=\SI{0.48}{\watt}$; total $\SI{1.44}{\watt}$\checkok.
+\stepx{c)}
+\begin{align*}
+P&=VI=\emf I=(12)(0.12)=\boxed{\SI{1.44}{\watt}} && \why{the battery carries the total $I$}\\
+\textstyle\sum I^2R&=(0.08)^2(150)+(0.04)^2(300)\\
+&=0.96+0.48=\SI{1.44}{\watt}\checkok && \why{all of it is used up in the resistors}
+\end{align*}
 \end{solution}
 
 \begin{strategy}{Pattern Takeaway \#1: The Decoupled Diamond}
@@ -161,72 +176,92 @@ $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 
 \end{figure}
 
 \begin{solution}
+\stepx{Given:} $R_1=\SI{2}{\ohm}$, $R_2=\SI{4}{\ohm}$, $R_3=R_4=\SI{8}{\ohm}$, $\emf_1=\SI{20}{\volt}$, $\emf_2=\SI{16}{\volt}$.
+Arrows: $I_1$ up ($e\to a$), $I_2$ down ($b\to f$), $I_3$ right ($b\to c$), $I_4$ up ($g\to c$), $I_5$ right ($c\to d$), $I_6$ down ($d\to h$).
+
 \stepx{a)}
-\katjn{b} $I_1=I_3+I_2\ \rightarrow\ I_3=I_1-I_2$
-\katjn{c} $I_3+I_4=I_5\ \rightarrow\ (I_1-I_2)+I_4=I_5$
-\katjn{d} $I_5=I_6$
-\[
-I_1-I_2+I_4=I_6\qquad\Longrightarrow\qquad I_1-I_2+I_4-I_6=0\kto{1}
-\]
-\kloop{eabfe}
+\katjn{b}
+\begin{align*}
+I_1&=I_3+I_2\ \Rightarrow\ I_3=I_1-I_2 && \why{$I_1$ arrives from $a$; $I_2$, $I_3$ leave}
+\end{align*}
+\katjn{c}
+\begin{align*}
+I_3+I_4&=I_5\ \Rightarrow\ (I_1-I_2)+I_4=I_5 && \why{$I_3$, $I_4$ arrive; $I_5$ leaves}
+\end{align*}
+\katjn{d}
+\begin{align*}
+I_5&=I_6 && \why{$I_5$ arrives; $I_6$ leaves}\\
+I_1-I_2+I_4&=I_6\ \Rightarrow\ I_1-I_2+I_4-I_6=0\kto{1} && \why{chain $b$, $c$, $d$ together}
+\end{align*}
+
+\kloop{eabfe}\quad (left window)
+\term{+\emf_1}{$e\to a$: through $\emf_1$ from $-$ to $+$}
+\term{-I_1R_1}{$e\to a$: walking with $I_1$ (up)}
+\term{-I_2R_2}{$b\to f$: walking with $I_2$ (down)}
 \begin{align*}
 0&=\emf_1-I_1R_1-I_2R_2\\
 0&=20-I_1(2)-I_2(4)\\
-0&=20-2I_1-4I_2\\
-0&=10-I_1-2I_2\kto{2}
+0&=10-I_1-2I_2\kto{2} && \why{divide by 2}
 \end{align*}
-\kloop{fgcbf}
+
+\kloop{fgcbf}\quad (middle window)
+\term{+\emf_2}{$g\to c$: through $\emf_2$ from $-$ to $+$}
+\term{-I_4R_3}{$g\to c$: walking with $I_4$ (up)}
+\term{-I_2R_2}{$b\to f$: walking with $I_2$ (down); $c\to b$ is bare wire, no term}
 \begin{align*}
 0&=\emf_2-I_4R_3-I_2R_2\\
 0&=16-I_4(8)-I_2(4)\\
-0&=16-8I_4-4I_2\\
-0&=4-2I_4-I_2\kto{3}
+0&=4-2I_4-I_2\kto{3} && \why{divide by 4}
 \end{align*}
-\kloop{gcdhg}
+
+\kloop{gcdhg}\quad (right window)
+\term{+\emf_2,\ -I_4R_3}{up branch $gc$ as before}
+\term{-I_6R_4}{$d\to h$: walking with $I_6$ (down)}
 \begin{align*}
 0&=\emf_2-I_4R_3-I_6R_4\\
 0&=16-I_4(8)-I_6(8)\\
-0&=16-8I_4-8I_6\\
-0&=2-I_4-I_6\kto{4}
+0&=2-I_4-I_6\kto{4} && \why{divide by 8}
 \end{align*}
-
-\begin{warning}[Tiny slip on the handwritten sheet]
-In line~2 of loop \textit{gcdhg} on Image~\#1, the handwriting says $16 - I_4(8) - I_4(8)$ (writing $I_4$ twice by mistake instead of $I_6$). On the very next line it correctly continues with $16-8I_4-8I_6$, so equations \eqnum{4}--\eqnum{7} and all final answers on the sheet are correct.
-\end{warning}
+{\par\noindent\color{black!75}\footnotesize$\leftarrow$ The sheet writes $I_4(8)$ twice on line 2 here; the second should be $I_6(8)$. Its next line is right, so the answers are unaffected.\par}
 
 \khead{Express \eqnum{2}, \eqnum{3}, \eqnum{4} in terms of $I_2$:}
 \begin{align*}
-\text{\eqnum{2} becomes}\quad I_1&=10-2I_2\kto{5}\\
-\text{\eqnum{3} becomes}\quad I_4&=\frac{4-I_2}{2}\kto{6}\\
-\text{\eqnum{4} becomes}\quad I_6&=2-I_4=2-\frac{4-I_2}{2}=\frac{4-(4-I_2)}{2}=\frac{4-4+I_2}{2}=\frac{I_2}{2}\kto{7}
+I_1&=10-2I_2\kto{5} && \why{from \eqnum{2}}\\
+I_4&=\frac{4-I_2}{2}\kto{6} && \why{from \eqnum{3}}\\
+I_6&=2-I_4 && \why{from \eqnum{4}}\\
+&=2-\frac{4-I_2}{2}=\frac{4-4+I_2}{2}=\frac{I_2}{2}\kto{7} && \why{put in \eqnum{6}}
 \end{align*}
-\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} into \eqnum{1}:}
 \begin{align*}
-0&=I_1-I_2+I_4-I_6\\
-0&=(10-2I_2)-I_2+\left(\frac{4-I_2}{2}\right)-\frac{I_2}{2}\\
-0&=\frac{20-4I_2-2I_2+4-I_2-I_2}{2}\\
+0&=\underbrace{(10-2I_2)}_{I_1}-I_2+\underbrace{\frac{4-I_2}{2}}_{I_4}-\underbrace{\frac{I_2}{2}}_{I_6}\\
+0&=\frac{20-4I_2-2I_2+4-I_2-I_2}{2} && \why{common denominator 2}\\
 0&=24-8I_2\\
-8I_2&=24\ \rightarrow\ I_2=24/8=\boxed{\SI{3}{\ampere}}
+I_2&=24/8=\boxed{\SI{3}{\ampere}}
 \end{align*}
-\khead{Substitute $I_2$ to \eqnum{5}, \eqnum{6}, \eqnum{7}:}
+
+\khead{Back-substitute:}
 \begin{align*}
-I_1&=10-2I_2=10-2(3)=10-6=\boxed{\SI{4}{\ampere}}\\
-I_4&=\frac{4-I_2}{2}=\frac{4-3}{2}=\boxed{\tfrac12\ \text{A}=\SI{0.5}{\ampere}}\\
-I_6&=\frac{I_2}{2}=\frac32=\boxed{\SI{1.5}{\ampere}}
+I_1&=10-2(3)=\boxed{\SI{4}{\ampere}} && \why{\eqnum{5}}\\
+I_4&=\frac{4-3}{2}=\boxed{\SI{0.5}{\ampere}} && \why{\eqnum{6}}\\
+I_6&=\frac{3}{2}=\boxed{\SI{1.5}{\ampere}} && \why{\eqnum{7}}\\
+I_3&=I_1-I_2=\SI{1}{\ampere},\quad I_5=I_6=\SI{1.5}{\ampere} && \why{junctions $b$, $d$}
 \end{align*}
-(The top-rail currents are $I_3=I_1-I_2=\SI{1}{\ampere}$ and $I_5=I_6=\SI{1.5}{\ampere}$.)
+\why{all positive $\Rightarrow$ every arrow was drawn the right way}
 
 \stepx{b)}
-\khead{P supplied by $\emf_1=P_1$:} $P_1=\emf_1I_1=(\SI{20}{\volt})(\SI{4}{\ampere})=\boxed{\SI{80}{\watt}}$
-\khead{P supplied by $\emf_2=P_2$:} $P_2=\emf_2I_4=(\SI{16}{\volt})(\SI{0.5}{\ampere})=\boxed{\SI{8}{\watt}}$
+\begin{align*}
+P_1&=\emf_1I_1=(20)(4)=\boxed{\SI{80}{\watt}} && \why{$I_1$ is the current through $\emf_1$}\\
+P_2&=\emf_2I_4=(16)(0.5)=\boxed{\SI{8}{\watt}} && \why{$I_4$ (not $I_3$) flows through $\emf_2$}
+\end{align*}
 
-\emph{Verification:}
-\begin{itemize}
-\item \emph{Rail-voltage check:} all four branches give the same top-to-bottom potential difference:
-  branch~1: $20 - 4(2) = \SI{12}{\volt}$; branch~2: $3(4) = \SI{12}{\volt}$; branch~3: $16 - 0.5(8) = \SI{12}{\volt}$; branch~4: $1.5(8) = \SI{12}{\volt}$\checkok.
-\item \emph{Total power dissipated in the four resistors:}
-  $4^2(2) + 3^2(4) + (0.5)^2(8) + (1.5)^2(8) = 32 + 36 + 2 + 18 = \SI{88}{\watt} = P_1 + P_2$\checkok.
-\end{itemize}
+\khead{Check:}
+\begin{align*}
+\textstyle\sum I^2R&=4^2(2)+3^2(4)+(0.5)^2(8)+(1.5)^2(8)\\
+&=32+36+2+18=\SI{88}{\watt}=80+8\checkok && \why{supplied $=$ used}\\
+V_{\text{top}}-V_{\text{bot}}&=20-4(2)=3(4)=\SI{12}{\volt} && \why{every branch spans}\\
+&=16-0.5(8)=1.5(8)=\SI{12}{\volt}\checkok && \why{the same two rails}
+\end{align*}
 \end{solution}
 
 \begin{strategy}{Pattern Takeaway \#2: The ``One-Reference-Current'' Trick for 4-Branch Ladders}
