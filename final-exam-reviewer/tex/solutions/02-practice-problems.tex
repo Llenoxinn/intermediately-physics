@@ -46,13 +46,26 @@ Find the currents $I_1$, $I_2$, and $I_3$ in the two-loop circuit shown below, u
   \node[below left] at (0,0) {$d$};
   \node[below] at (3.8,-0.08) {$e$};
   \node[below right] at (7.6,0) {$f$};
+  % loop directions (blue)
+  \loopccw{1.75}{1.45}{0.55}{ebade}
+  \loopcw{5.85}{1.35}{0.55}{ebcfe}
 \end{circuitikz}
-\caption{Circuit of Practice Problem~A with the exact arrow directions from the reviewer: $I_2$ enters top junction $b$ upward, while $I_1$ leaves left and $I_3$ leaves right.}
+\caption{\textcolor{NavyBlue}{Blue arrows: loop direction (the way we walk).} Red arrows: assumed currents. Circuit of Practice Problem~A with the exact arrow directions from the reviewer: $I_2$ enters top junction $b$ upward, while $I_1$ leaves left and $I_3$ leaves right.}
 \end{figure}
 
 \begin{solution}
 \stepx{Given:} $B_1=\SI{28}{\volt}$, $B_2=\SI{7}{\volt}$, $R_1=\SI{4}{\ohm}$, $R_2=\SI{2}{\ohm}$, $R_3=\SI{1}{\ohm}$.
 Arrows: $I_1$ $b\to a$ (left), $I_2$ $e\to b$ (up), $I_3$ $b\to c$ (right).
+
+\begin{keybox}{Reading the sign chart (travel $=$ the way \emph{you} walk, the blue arrow)}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\textbf{Battery} & travel $-\to+$ & $+\emf$ \why{climb up the battery}\\
+\emph{(ignore $I$)} & travel $+\to-$ & $-\emf$ \why{go down the battery}\\[2pt]
+\textbf{Resistor} & travel \emph{with} $I$ & $-IR$ \why{current runs downhill: a drop}\\
+\emph{(compare with $I$)} & travel \emph{against} $I$ & $+IR$ \why{walking uphill: a rise}
+\end{tabular}
+\end{keybox}
 
 \katjn{b}
 \begin{align*}
@@ -60,25 +73,50 @@ I_2&=I_1+I_3 && \why{in $=$ out: $I_2$ enters $b$; $I_1$, $I_3$ leave}\\
 I_1-I_2+I_3&=0\kto{1}
 \end{align*}
 
-\kloop{dabed}\quad ($d\to a\to b\to e\to d$)
-\term{+B_1}{$d\to a$: through $B_1$ from $-$ (bottom) to $+$ (top), a rise}
-\term{+I_1R_1}{$a\to b$: we walk right, $I_1$ arrow points left, so \emph{against} it, a rise}
-\term{+I_2R_2}{$b\to e$: we walk down, $I_2$ arrow points up, against it, a rise}
+\kloop{ebade}\quad ($e\to b\to a\to d\to e$, blue arrow in the left window: we walk \emph{with} the red arrows)
+\term{-I_2R_2}{$e\to b$: up through $R_2$, same way as the $I_2$ arrow, a drop}
+\term{-I_1R_1}{$b\to a$: left through $R_1$, same way as the $I_1$ arrow, a drop}
+\term{-B_1}{$a\to d$: down through $B_1$ from $+$ (top) to $-$ (bottom), a drop}
 \begin{align*}
-0&=B_1+I_1R_1+I_2R_2\\
-0&=28+I_1(4)+I_2(2) && \why{put in the values}\\
-0&=14+2I_1+I_2\kto{2} && \why{divide by 2}
+0&=-I_2R_2-I_1R_1-B_1\\
+0&=-I_2(2)-I_1(4)-28 && \why{put in the values}\\
+0&=14+2I_1+I_2\kto{2} && \why{divide by $-2$ (every sign flips)}
 \end{align*}
 
-\kloop{fcbef}\quad ($f\to c\to b\to e\to f$)
-\term{+B_2}{$f\to c$: through $B_2$ from $-$ to $+$}
-\term{+I_3R_3}{$c\to b$: we walk left, $I_3$ arrow points right, against it}
-\term{+I_2R_2}{$b\to e$: down, against $I_2$ (same as before)}
+\kloop{ebcfe}\quad ($e\to b\to c\to f\to e$, blue arrow in the right window)
+\term{-I_2R_2}{$e\to b$: up through $R_2$ with $I_2$ (same as before)}
+\term{-I_3R_3}{$b\to c$: right through $R_3$, same way as the $I_3$ arrow}
+\term{-B_2}{$c\to f$: down through $B_2$ from $+$ to $-$}
+\begin{align*}
+0&=-I_2R_2-I_3R_3-B_2\\
+0&=-I_2(2)-I_3(1)-7\\
+0&=7+I_3+2I_2\kto{3} && \why{multiply by $-1$}
+\end{align*}
+
+\begin{altmethod}
+\textbf{Travel the opposite way} (against the red arrows). You get the same \eqnum{2} and \eqnum{3}.
+
+\kloop{dabed}\quad ($d\to a\to b\to e\to d$, the reverse of \textit{ebade})
+\term{+B_1}{$d\to a$: up through $B_1$ from $-$ to $+$, a rise}
+\term{+I_1R_1}{$a\to b$: right through $R_1$, \emph{against} the $I_1$ arrow, a rise}
+\term{+I_2R_2}{$b\to e$: down through $R_2$, against the $I_2$ arrow, a rise}
+\begin{align*}
+0&=B_1+I_1R_1+I_2R_2\\
+0&=28+I_1(4)+I_2(2)\\
+0&=14+2I_1+I_2\kto{2} && \why{divide by 2: same \eqnum{2} as before}
+\end{align*}
+
+\kloop{fcbef}\quad ($f\to c\to b\to e\to f$, the reverse of \textit{ebcfe})
+\term{+B_2}{$f\to c$: up through $B_2$ from $-$ to $+$}
+\term{+I_3R_3}{$c\to b$: left through $R_3$, against the $I_3$ arrow}
+\term{+I_2R_2}{$b\to e$: down through $R_2$, against $I_2$}
 \begin{align*}
 0&=B_2+I_3R_3+I_2R_2\\
 0&=7+I_3(1)+I_2(2)\\
-0&=7+I_3+2I_2\kto{3}
+0&=7+I_3+2I_2\kto{3} && \why{same \eqnum{3} as before}
 \end{align*}
+{\par\noindent\color{black!75}\footnotesize$\leftarrow$ Reversing a loop flips every sign. That is the same equation multiplied by $-1$, so the answers do not change.\par}
+\end{altmethod}
 
 \khead{Express in terms of $I_2$:}
 \begin{align*}
