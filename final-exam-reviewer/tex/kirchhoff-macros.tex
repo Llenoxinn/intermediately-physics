@@ -1,0 +1,9 @@
+% Notation for Kirchhoff solutions written in the handwritten-sheet method:
+%   * at (b): junction equations        * loop eabfe: 0 = E - IR ...
+%   numbered equations (1), (2), ... shown circled, as on the sample sheets.
+\newcommand{\eqnum}[1]{\text{\textcolor{BrickRed}{\textcircled{\scriptsize #1}}}}  % circled equation number
+\newcommand{\jn}[1]{\text{\textcircled{\scriptsize\itshape #1}}}                     % circled junction letter
+\newcommand{\kto}[1]{\ensuremath{\quad\rightarrow\ }\eqnum{#1}}                      % "-> (n)" at end of a line
+\newcommand{\katjn}[1]{\par\smallskip\noindent$\star$ at \jn{#1}:\ }            % "* at (b):"
+\newcommand{\kloop}[1]{\par\smallskip\noindent$\star$ loop \textit{#1}:}        % "* loop eabfe:"
+\newcommand{\khead}[1]{\par\smallskip\noindent$\star$ #1}                       % "* Express ... / * Substitute ..."
