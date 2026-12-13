@@ -351,144 +351,319 @@ Subtracting $r$ and $R_1$ gives $R_{\parallel} = 8.00 - 1.00 - 3.00 = \boxed{\SI
 \subsection{Step-by-Step Solutions: Chapter 4 (Kirchhoff Drills K1--K4)}
 % =====================================================================
 
+\begin{keybox}{How these are solved (the handwritten-sheet method)}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item $\star$ \textbf{Junctions.} At each lettered junction, current in $=$ current out. Combine them into one equation \eqnum{1}.
+\item $\star$ \textbf{Loops.} Name each loop by its letters (e.g.\ loop \textit{eabfe}) and write $0=\emf-IR-\dots$, substituting the numbers line by line. Signs: $+\emf$ going $-\to+$ through a battery, $-\emf$ going $+\to-$; $-IR$ along the current arrow, $+IR$ against it.
+\item $\star$ \textbf{Express} every loop equation in terms of one current, then \textbf{substitute} into \eqnum{1} and solve.
+\item $\star$ \textbf{Substitute back} for the other currents, then $P=\emf I$ for each battery.
+\end{enumerate}
+\end{keybox}
+
 \begin{solution}[K1.1]
-(a) Junction at $a$: $I = I_1 + I_2$.
-\\Upper loop ($f\text{--}a\text{--}b\text{--}d\text{--}e\text{--}f$): $-I_1(40 + 80) + 24 = 0 \implies \boxed{I_1 = 24/120 = \SI{0.20}{\ampere}}$.
-\\Lower loop ($a\text{--}c\text{--}d\text{--}e\text{--}f\text{--}a$): $-I_2(60 + 180) + 24 = 0 \implies \boxed{I_2 = 24/240 = \SI{0.10}{\ampere}}$.
-\\Total current: $I = 0.20 + 0.10 = \boxed{\SI{0.30}{\ampere}}$.
-\\(b) $V_1 = (0.20)(40) = \SI{8.0}{\volt}$, $V_2 = (0.20)(80) = \SI{16.0}{\volt}$, $V_3 = (0.10)(60) = \SI{6.0}{\volt}$, $V_4 = (0.10)(180) = \SI{18.0}{\volt}$.
-Taking $V_d = 0$ (so $V_a = \SI{24}{\volt}$), $V_b = 24 - 8.0 = \SI{16.0}{\volt}$ and $V_c = 24 - 6.0 = \SI{18.0}{\volt}$, so $V_b - V_c = 16.0 - 18.0 = \boxed{-\SI{2.0}{\volt}}$.
-\\(c) $P = (24)(0.30) = \boxed{\SI{7.20}{\watt}}$. Check: $(0.20)^2(120) + (0.10)^2(240) = 4.80 + 2.40 = \SI{7.20}{\watt}$\checkok.
+\stepx{a)}
+\katjn{a} $I=I_1+I_2$
+\kloop{fabdef}
+\begin{align*}
+0&=-I_1R_1-I_1R_2+24\\
+0&=-I_1(R_1+R_2)+24\\
+0&=-I_1(40+80)+24\\
+0&=-I_1(120)+24\\
+I_1&=24/120=\boxed{\tfrac{1}{5}\ \text{A}=\SI{0.20}{\ampere}}
+\end{align*}
+\kloop{acdefa}
+\begin{align*}
+0&=-I_2R_3-I_2R_4+24\\
+0&=-I_2(R_3+R_4)+24\\
+0&=-I_2(60+180)+24\\
+0&=-I_2(240)+24\\
+I_2&=24/240=\boxed{\tfrac{1}{10}\ \text{A}=\SI{0.10}{\ampere}}
+\end{align*}
+\khead{Total current:} $I=I_1+I_2=\tfrac15\,\text{A}+\tfrac1{10}\,\text{A}=\tfrac{2+1}{10}\,\text{A}=\tfrac{3}{10}\,\text{A}=\boxed{\SI{0.30}{\ampere}}$.
+
+\stepx{b)} V across each resistor:
+\begin{align*}
+V_1&=I_1R_1=\left(\tfrac15\right)(40)\ \text{V}=\boxed{\SI{8.0}{\volt}}, &
+V_2&=I_1R_2=\left(\tfrac15\right)(80)\ \text{V}=\boxed{\SI{16.0}{\volt}},\\
+V_3&=I_2R_3=\left(\tfrac1{10}\right)(60)\ \text{V}=\boxed{\SI{6.0}{\volt}}, &
+V_4&=I_2R_4=\left(\tfrac1{10}\right)(180)\ \text{V}=\boxed{\SI{18.0}{\volt}}.
+\end{align*}
+Taking $V_d=0$ (so $V_a=\SI{24}{\volt}$): $V_b=24-8.0=\SI{16.0}{\volt}$, $V_c=24-6.0=\SI{18.0}{\volt}$, so $V_b-V_c=\boxed{-\SI{2.0}{\volt}}$.
+
+\stepx{c)} $P=VI=\emf I=(\SI{24}{\volt})(\SI{0.30}{\ampere})=\boxed{\SI{7.20}{\watt}}$.
+Check: $(0.20)^2(120)+(0.10)^2(240)=4.80+2.40=\SI{7.20}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K1.2]
-(a) Junction at $a$: $I = I_1 + I_2$. Notice that internal resistance $r = \SI{4.0}{\ohm}$ carries $I = I_1 + I_2$!
+\stepx{a)}
+\katjn{a} $I=I_1+I_2$\kto{1}\quad (and $r$ carries $I$, so it appears in both loops).
+\kloop{fabdef}
 \begin{align*}
-\text{Upper loop:}\quad 18 - 4.0(I_1 + I_2) - 60 I_1 &= 0 \implies 64 I_1 + 4 I_2 = 18 \implies 32 I_1 + 2 I_2 = 9,\\
-\text{Lower loop:}\quad 18 - 4.0(I_1 + I_2) - 30 I_2 &= 0 \implies 4 I_1 + 34 I_2 = 18 \implies 2 I_1 + 17 I_2 = 9.
+0&=-I_1R_1-I_1R_2-Ir+18\\
+0&=-I_1(20+40)-(I_1+I_2)(4)+18\\
+0&=18-64I_1-4I_2\\
+0&=9-32I_1-2I_2\kto{2}
 \end{align*}
-Subtracting or observing $32I_1 + 2I_2 = 2I_1 + 17I_2 \implies 30 I_1 = 15 I_2 \implies I_2 = 2I_1$.
-Substitute $I_2 = 2I_1$ into $32 I_1 + 2(2I_1) = 9 \implies 36 I_1 = 9 \implies \boxed{I_1 = \SI{0.25}{\ampere}}$, $\boxed{I_2 = \SI{0.50}{\ampere}}$, $\boxed{I = \SI{0.75}{\ampere}}$.
-\\(b) $V_{ad} = \emf - Ir = 18 - (0.75)(4.0) = \boxed{\SI{15.0}{\volt}}$.
-Then $V_1 = (0.25)(20) = \SI{5.0}{\volt}$, $V_2 = (0.25)(40) = \SI{10.0}{\volt}$, $V_3 = (0.50)(10) = \SI{5.0}{\volt}$, $V_4 = (0.50)(20) = \SI{10.0}{\volt}$.
-Because $R_1/R_2 = 20/40 = 1/2 = 10/20 = R_3/R_4$ (a \emph{balanced Wheatstone bridge}), $V_b = V_c$ ($10.0\text{ V}$ above $d$), so zero current flows between $b$ and $c$.
-\\(c) $P_{\text{EMF}} = (18)(0.75) = \boxed{\SI{13.5}{\watt}}$; $P_r = (0.75)^2(4.0) = \boxed{\SI{2.25}{\watt}}$; $P_{\text{net}} = V_{ad}I = (15.0)(0.75) = \boxed{\SI{11.25}{\watt}}$. Check: $(0.25)^2(60) + (0.50)^2(30) = 3.75 + 7.50 = \SI{11.25}{\watt}$\checkok.
+\kloop{acdefa}
+\begin{align*}
+0&=-I_2R_3-I_2R_4-Ir+18\\
+0&=-I_2(10+20)-(I_1+I_2)(4)+18\\
+0&=18-4I_1-34I_2\\
+0&=9-2I_1-17I_2\kto{3}
+\end{align*}
+\khead{Express \eqnum{3} in terms of $I_2$:} $I_1=\dfrac{9-17I_2}{2}$\kto{4}
+\khead{Substitute \eqnum{4} to \eqnum{2}:}
+\begin{align*}
+0&=9-32\left(\frac{9-17I_2}{2}\right)-2I_2\\
+0&=9-144+272I_2-2I_2\\
+0&=-135+270I_2\\
+I_2&=135/270=\boxed{\SI{0.50}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4} and \eqnum{1}:}
+$I_1=\dfrac{9-17(0.5)}{2}=\boxed{\SI{0.25}{\ampere}}$;\quad $I=0.25+0.50=\boxed{\SI{0.75}{\ampere}}$.
+
+\stepx{b)} $V_{ad}=\emf-Ir=18-(0.75)(4.0)=\boxed{\SI{15.0}{\volt}}$.
+$V_1=I_1R_1=(0.25)(20)=\SI{5.0}{\volt}$, $V_2=(0.25)(40)=\SI{10.0}{\volt}$, $V_3=I_2R_3=(0.50)(10)=\SI{5.0}{\volt}$, $V_4=(0.50)(20)=\SI{10.0}{\volt}$.
+Since $R_1/R_2=20/40=10/20=R_3/R_4$ (a \emph{balanced Wheatstone bridge}), $V_b=V_c$ ($\SI{10.0}{\volt}$ above $d$), so a galvanometer between $b$ and $c$ reads zero.
+
+\stepx{c)} $P_{\text{EMF}}=\emf I=(18)(0.75)=\boxed{\SI{13.5}{\watt}}$;\quad
+$P_r=I^2r=(0.75)^2(4.0)=\boxed{\SI{2.25}{\watt}}$;\quad
+$P_{\text{net}}=V_{ad}I=(15.0)(0.75)=\boxed{\SI{11.25}{\watt}}$.
+Check: $(0.25)^2(60)+(0.50)^2(30)=3.75+7.50=\SI{11.25}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K2.1]
-(a) Junction at top: $I_1 + I_3 = I_2$.
+\stepx{a)}
+\katjn{b} $I_1+I_3=I_2\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed}
 \begin{align*}
-\text{Left:}\quad &18 - 3I_1 - 4I_2 = 0 \implies 3I_1 + 4(I_1 + I_3) = 18 \implies 7I_1 + 4I_3 = 18,\\
-\text{Right:}\quad &14 - 2I_3 - 4I_2 = 0 \implies 2I_3 + 4(I_1 + I_3) = 14 \implies 2I_1 + 3I_3 = 7.
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=18-I_1(3)-I_2(4)\\
+0&=18-3I_1-4I_2\kto{2}
 \end{align*}
-From $2I_1 = 7 - 3I_3$, multiply the first by $2$: $7(7 - 3I_3) + 8I_3 = 36 \implies 49 - 13I_3 = 36 \implies \boxed{I_3 = \SI{1}{\ampere}}$.
-Then $I_1 = (7 - 3)/2 = \boxed{\SI{2}{\ampere}}$ and $I_2 = 2 + 1 = \boxed{\SI{3}{\ampere}}$.
-\\(b) $\Delta V_{R2} = I_2 R_2 = (3)(4) = \boxed{\SI{12}{\volt}}$.
-\\(c) Both currents are positive, so both batteries supply power: $P_1 = 18(2) = \SI{36}{\watt}$, $P_2 = 14(1) = \SI{14}{\watt}$ (total $\SI{50}{\watt}$). Resistor dissipation: $2^2(3) + 3^2(4) + 1^2(2) = 12 + 36 + 2 = \SI{50}{\watt}$\checkok.
+\kloop{fcbef}
+\begin{align*}
+0&=\emf_2-I_3R_3-I_2R_2\\
+0&=14-I_3(2)-I_2(4)\\
+0&=7-I_3-2I_2\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+\eqnum{2} becomes $I_1=\dfrac{18-4I_2}{3}$\kto{4};\quad
+\eqnum{3} becomes $I_3=7-2I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=\frac{18-4I_2}{3}-I_2+(7-2I_2)\\
+0&=\frac{18-4I_2-3I_2+21-6I_2}{3}\\
+0&=39-13I_2\\
+I_2&=39/13=\boxed{\SI{3}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=\dfrac{18-4(3)}{3}=\boxed{\SI{2}{\ampere}}$;\quad $I_3=7-2(3)=\boxed{\SI{1}{\ampere}}$.
+
+\stepx{b)} V across $R_2$: $V_2=I_2R_2=(3)(4)=\boxed{\SI{12}{\volt}}$.
+
+\stepx{c)} P supplied by $\emf_1$: $P_1=\emf_1I_1=(\SI{18}{\volt})(\SI{2}{\ampere})=\boxed{\SI{36}{\watt}}$;\quad
+P supplied by $\emf_2$: $P_2=\emf_2I_3=(\SI{14}{\volt})(\SI{1}{\ampere})=\boxed{\SI{14}{\watt}}$.
+Check: $2^2(3)+3^2(4)+1^2(2)=12+36+2=\SI{50}{\watt}=36+14$\checkok.
 \end{solution}
 
 \begin{solution}[K2.2]
-(a) Junction at top: $I_2 = I_1 + I_3$.
+\stepx{a)}
+\katjn{b} $I_2=I_1+I_3\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed} (up $B_1$ from $-$ to $+$; along $R_1$ and down $R_2$ \emph{against} the arrows, so $+IR$)
 \begin{align*}
-\text{Left loop (CCW: up }R_2\text{, left }R_1\text{, down }B_1\text{):}\quad &-3I_2 - 3I_1 - 30 = 0 \implies I_1 = -10 - I_2,\\
-\text{Right loop (CW: up }R_2\text{, right }R_3\text{, down }B_2\text{):}\quad &-3I_2 - 2I_3 - 8 = 0 \implies I_3 = -4 - \frac{3}{2}I_2.
+0&=B_1+I_1R_1+I_2R_2\\
+0&=30+I_1(3)+I_2(3)\\
+0&=10+I_1+I_2\kto{2}
 \end{align*}
-Substitute into $I_2 = I_1 + I_3$:
-\[
-I_2 = (-10 - I_2) + \left(-4 - \frac{3}{2}I_2\right) = -14 - \frac{5}{2}I_2 \implies \frac{7}{2}I_2 = -14 \implies \boxed{I_2 = \SI{-4}{\ampere}}.
-\]
-Hence $\boxed{I_1 = -10 - (-4) = \SI{-6}{\ampere}}$ and $\boxed{I_3 = -4 - \tfrac{3}{2}(-4) = \SI{+2}{\ampere}}$.
-\\(b) Physical directions: $\SI{6}{\ampere}$ flows \textbf{rightward} out of $B_1$'s $+$ terminal; $\SI{4}{\ampere}$ flows \textbf{downward} through $R_2$; $\SI{2}{\ampere}$ flows \textbf{rightward} into $B_2$'s $+$ terminal --- so $B_2$ is \textbf{charging}.
-\\(c) $P_{B1} = 30(6) = \SI{180}{\watt}$ (supplied); $P_{B2} = 8(2) = \SI{16}{\watt}$ (absorbed); net $= 180 - 16 = \SI{164}{\watt}$.
-Resistors: $6^2(3) + 4^2(3) + 2^2(2) = 108 + 48 + 8 = \SI{164}{\watt}$\checkok.
+\kloop{fcbef} (up $B_2$; along $R_3$ and down $R_2$ against the arrows)
+\begin{align*}
+0&=B_2+I_3R_3+I_2R_2\\
+0&=8+I_3(2)+I_2(3)\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+$I_1=-10-I_2$\kto{4};\quad $I_3=\dfrac{-8-3I_2}{2}=-4-\tfrac32I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=(-10-I_2)-I_2+\left(-4-\tfrac32I_2\right)\\
+0&=-14-\tfrac72I_2\\
+I_2&=\boxed{-\SI{4}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=-10-(-4)=\boxed{-\SI{6}{\ampere}}$;\quad $I_3=-4-\tfrac32(-4)=\boxed{+\SI{2}{\ampere}}$.
+
+\stepx{b)} A negative current flows opposite to its arrow: $\SI{6}{\ampere}$ flows \textbf{rightward} out of $B_1$'s $+$ terminal; $\SI{4}{\ampere}$ flows \textbf{downward} through $R_2$; $\SI{2}{\ampere}$ flows \textbf{rightward} into $B_2$'s $+$ terminal, so $B_2$ is \textbf{being charged}.
+
+\stepx{c)} P supplied by $B_1$: $P_1=(\SI{30}{\volt})(\SI{6}{\ampere})=\boxed{\SI{180}{\watt}}$;\quad
+P absorbed by $B_2$: $P_2=(\SI{8}{\volt})(\SI{2}{\ampere})=\boxed{\SI{16}{\watt}}$; net $=\SI{164}{\watt}$.
+Check: $6^2(3)+4^2(3)+2^2(2)=108+48+8=\SI{164}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K2.3]
-(a) Junction at top: $I_1 + I_3 = I_2$. Watch the polarity of $\emf_2$ ($+$ on bottom): traveling \emph{up} the right branch passes from $+$ to $-$, giving $-\emf_2 = -\SI{10}{\volt}$!
+\stepx{a)}
+\katjn{b} $I_1+I_3=I_2\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed}
 \begin{align*}
-\text{Left (up left, down mid):}\quad &20 - 2I_1 - 4I_2 = 0 \implies I_1 = 10 - 2I_2,\\
-\text{Right (up right, down mid):}\quad &-10 - 2I_3 - 4I_2 = 0 \implies I_3 = -5 - 2I_2.
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=20-I_1(2)-I_2(4)\\
+0&=10-I_1-2I_2\kto{2}
 \end{align*}
-Add into $I_2 = I_1 + I_3$:
-\[
-I_2 = (10 - 2I_2) + (-5 - 2I_2) = 5 - 4I_2 \implies 5I_2 = 5 \implies \boxed{I_2 = \SI{1}{\ampere}}.
-\]
-Then $\boxed{I_1 = 10 - 2(1) = \SI{8}{\ampere}}$ and $\boxed{I_3 = -5 - 2(1) = \SI{-7}{\ampere}}$.
-\\(b) Because $I_3 = -\SI{7}{\ampere}$, the actual current in the right branch flows \textbf{downward} at $\SI{7}{\ampere}$ --- meaning it enters $\emf_2$'s $-$ terminal at the top and \textbf{leaves $\emf_2$'s $+$ terminal at the bottom}! Therefore \textbf{BOTH batteries supply power}:
-\[
-P_1 = (20)(8) = \SI{160}{\watt},\qquad P_2 = (10)(7) = \SI{70}{\watt},\qquad \text{Total supplied} = \SI{230}{\watt}.
-\]
-Resistors: $8^2(2) + 1^2(4) + 7^2(2) = 128 + 4 + 98 = \SI{230}{\watt}$\checkok. (Rail voltage check: $V_{\text{top}}-V_{\text{bot}} = 20 - 8(2) = \SI{4}{\volt} = 1(4) = -10 + 7(2)$\checkok.)
+\kloop{fcbef} (going up the right branch passes $\emf_2$ from $+$ to $-$, so $-\emf_2$)
+\begin{align*}
+0&=-\emf_2-I_3R_3-I_2R_2\\
+0&=-10-I_3(2)-I_2(4)\\
+0&=-5-I_3-2I_2\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+$I_1=10-2I_2$\kto{4};\quad $I_3=-5-2I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=(10-2I_2)-I_2+(-5-2I_2)\\
+0&=5-5I_2\\
+I_2&=\boxed{\SI{1}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=10-2(1)=\boxed{\SI{8}{\ampere}}$;\quad $I_3=-5-2(1)=\boxed{-\SI{7}{\ampere}}$.
+
+\stepx{b)} $I_3<0$: $\SI{7}{\ampere}$ actually flows \textbf{down} the right branch, out of $\emf_2$'s $+$ terminal at the bottom, so $\emf_2$ also \textbf{supplies} power.
+$P_1=\emf_1I_1=(20)(8)=\boxed{\SI{160}{\watt}}$;\quad $P_2=(10)(7)=\boxed{\SI{70}{\watt}}$; total $\SI{230}{\watt}$.
+Check: $8^2(2)+1^2(4)+7^2(2)=128+4+98=\SI{230}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K3.1]
-Using the Image~\#1 method:
-\\Combined junction equation: $I_1 - I_2 + I_4 - I_6 = 0$. \quad (1)
-\\Loops:
+\stepx{a)}
+\katjn{b} $I_1=I_3+I_2\ \rightarrow\ I_3=I_1-I_2$
+\katjn{c} $I_3+I_4=I_5\ \rightarrow\ (I_1-I_2)+I_4=I_5$
+\katjn{d} $I_5=I_6\ \rightarrow\ I_1-I_2+I_4=I_6\ \rightarrow\ I_1-I_2+I_4-I_6=0$\kto{1}
+\kloop{eabfe}
 \begin{align*}
-e\text{--}a\text{--}b\text{--}f\text{--}e:\quad &18 - 2I_1 - 6I_2 = 0 \implies I_1 = 9 - 3I_2,\\
-f\text{--}g\text{--}c\text{--}b\text{--}f:\quad &16 - 4I_4 - 6I_2 = 0 \implies I_4 = 4 - \frac{3}{2}I_2,\\
-g\text{--}c\text{--}d\text{--}h\text{--}g:\quad &16 - 4I_4 - 6I_6 = 0 \implies 6I_6 = 16 - 4\!\left(4 - \frac{3}{2}I_2\right) = 6I_2 \implies I_6 = I_2.
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=18-I_1(2)-I_2(6)\\
+0&=9-I_1-3I_2\kto{2}
 \end{align*}
-Substitute into (1):
-\[
-(9 - 3I_2) - I_2 + \left(4 - \frac{3}{2}I_2\right) - I_2 = 0 \implies 13 - \frac{13}{2}I_2 = 0 \implies \boxed{I_2 = \SI{2}{\ampere}}.
-\]
-Back-substitute: $\boxed{I_1 = \SI{3}{\ampere}}$, $\boxed{I_4 = \SI{1}{\ampere}}$, $\boxed{I_6 = \SI{2}{\ampere}}$; $I_3 = I_1 - I_2 = \SI{1}{\ampere}$, $I_5 = I_6 = \SI{2}{\ampere}$.
-\\(b) $P_1 = 18(3) = \boxed{\SI{54}{\watt}}$, $P_2 = 16(1) = \boxed{\SI{16}{\watt}}$ (total $\SI{70}{\watt}$). Resistors: $3^2(2)+2^2(6)+1^2(4)+2^2(6) = 18+24+4+24 = \SI{70}{\watt}$\checkok.
+\kloop{fgcbf}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_2R_2\\
+0&=16-I_4(4)-I_2(6)\\
+0&=8-2I_4-3I_2\kto{3}
+\end{align*}
+\kloop{gcdhg}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_6R_4\\
+0&=16-I_4(4)-I_6(6)\\
+0&=8-2I_4-3I_6\kto{4}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3}, \eqnum{4} in terms of $I_2$:}
+\eqnum{2} becomes $I_1=9-3I_2$\kto{5};\quad
+\eqnum{3} becomes $I_4=\dfrac{8-3I_2}{2}$\kto{6};\quad
+\eqnum{4} becomes $I_6=\dfrac{8-2I_4}{3}=\dfrac{8-(8-3I_2)}{3}=I_2$\kto{7}
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+\begin{align*}
+0&=(9-3I_2)-I_2+\frac{8-3I_2}{2}-I_2\\
+0&=\frac{18-6I_2-2I_2+8-3I_2-2I_2}{2}\\
+0&=26-13I_2\\
+I_2&=26/13=\boxed{\SI{2}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{5}, \eqnum{6}, \eqnum{7}:}
+$I_1=9-3(2)=\boxed{\SI{3}{\ampere}}$;\quad $I_4=\dfrac{8-3(2)}{2}=\boxed{\SI{1}{\ampere}}$;\quad $I_6=\boxed{\SI{2}{\ampere}}$;\quad
+$I_3=I_1-I_2=\SI{1}{\ampere}$, $I_5=I_6=\SI{2}{\ampere}$.
+
+\stepx{b)} $P_1=\emf_1I_1=(\SI{18}{\volt})(\SI{3}{\ampere})=\boxed{\SI{54}{\watt}}$;\quad
+$P_2=\emf_2I_4=(\SI{16}{\volt})(\SI{1}{\ampere})=\boxed{\SI{16}{\watt}}$.
+Check: $3^2(2)+2^2(6)+1^2(4)+2^2(6)=18+24+4+24=\SI{70}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K3.2]
-(a) Junction equation: $I_1 - I_2 + I_4 - I_6 = 0$.
-\\Loops:
+\stepx{a)} Junctions exactly as in K3.1: $I_1-I_2+I_4-I_6=0$\kto{1}
+\kloop{eabfe}
 \begin{align*}
-e\text{--}a\text{--}b\text{--}f\text{--}e:\quad &22 - 2I_1 - 4I_2 = 0 \implies I_1 = 11 - 2I_2,\\
-f\text{--}g\text{--}c\text{--}b\text{--}f:\quad &8 - 4I_4 - 4I_2 = 0 \implies I_4 = 2 - I_2,\\
-g\text{--}c\text{--}d\text{--}h\text{--}g:\quad &8 - 4I_4 - 12I_6 = 0 \implies 12I_6 = 8 - 4(2 - I_2) = 4I_2 \implies I_6 = \frac{I_2}{3}.
+0&=22-I_1(2)-I_2(4)\\
+0&=11-I_1-2I_2\kto{2}
 \end{align*}
-Substitute into (1):
-\[
-(11 - 2I_2) - I_2 + (2 - I_2) - \frac{I_2}{3} = 0 \implies 13 - \frac{13}{3}I_2 = 0 \implies \boxed{I_2 = \SI{3}{\ampere}}.
-\]
-Then $\boxed{I_1 = \SI{5}{\ampere}}$, $\boxed{I_4 = 2 - 3 = -\SI{1}{\ampere}}$, $\boxed{I_6 = \SI{1}{\ampere}}$, $I_3 = 5 - 3 = \SI{2}{\ampere}$, $I_5 = \SI{1}{\ampere}$.
-\\(b) Since $I_4 = -\SI{1}{\ampere}$, $\SI{1}{\ampere}$ flows \textbf{downward} into the $+$ terminal of $\emf_2$ --- so $\emf_2$ is \textbf{being charged}!
-Power: $P_1 = 22(5) = \boxed{\SI{110}{\watt}}$ supplied; $P_2 = 8(1) = \boxed{\SI{8}{\watt}}$ absorbed; net $= \SI{102}{\watt}$.
-Resistors: $5^2(2) + 3^2(4) + 1^2(4) + 1^2(12) = 50 + 36 + 4 + 12 = \SI{102}{\watt}$\checkok.
+\kloop{fgcbf}
+\begin{align*}
+0&=8-I_4(4)-I_2(4)\\
+0&=2-I_4-I_2\kto{3}
+\end{align*}
+\kloop{gcdhg}
+\begin{align*}
+0&=8-I_4(4)-I_6(12)\\
+0&=2-I_4-3I_6\kto{4}
+\end{align*}
+\khead{Express in terms of $I_2$:}
+$I_1=11-2I_2$\kto{5};\quad $I_4=2-I_2$\kto{6};\quad $I_6=\dfrac{2-I_4}{3}=\dfrac{2-(2-I_2)}{3}=\dfrac{I_2}{3}$\kto{7}
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+\begin{align*}
+0&=(11-2I_2)-I_2+(2-I_2)-\frac{I_2}{3}\\
+0&=\frac{33-6I_2-3I_2+6-3I_2-I_2}{3}\\
+0&=39-13I_2\\
+I_2&=\boxed{\SI{3}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$:}
+$I_1=11-6=\boxed{\SI{5}{\ampere}}$;\quad $I_4=2-3=\boxed{-\SI{1}{\ampere}}$;\quad $I_6=\boxed{\SI{1}{\ampere}}$;\quad $I_3=\SI{2}{\ampere}$, $I_5=\SI{1}{\ampere}$.
+
+\stepx{b)} $I_4<0$: $\SI{1}{\ampere}$ flows \textbf{down} into the $+$ terminal of $\emf_2$, so $\emf_2$ is \textbf{being charged}.
+$P_1=(22)(5)=\boxed{\SI{110}{\watt}}$ supplied;\quad $P_2=(8)(1)=\boxed{\SI{8}{\watt}}$ absorbed; net $\SI{102}{\watt}$.
+Check: $5^2(2)+3^2(4)+1^2(4)+1^2(12)=50+36+4+12=\SI{102}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K3.3]
-(a) Because $\emf_2$ has its $+$ terminal \textbf{at the bottom}, traveling up branch~3 passes from $+$ to $-$ (giving $-\emf_2 = -\SI{12}{\volt}$!).
-\\Junction equation: $I_1 - I_2 + I_4 - I_6 = 0$.
+\stepx{a)} Junctions as in K3.1: $I_1-I_2+I_4-I_6=0$\kto{1}
+\kloop{eabfe}
 \begin{align*}
-e\text{--}a\text{--}b\text{--}f\text{--}e:\quad &24 - 2I_1 - 3I_2 = 0 \implies I_1 = 12 - \frac{3}{2}I_2,\\
-f\text{--}g\text{--}c\text{--}b\text{--}f:\quad &-12 - 3I_4 - 3I_2 = 0 \implies I_4 = -4 - I_2,\\
-g\text{--}c\text{--}d\text{--}h\text{--}g:\quad &-12 - 3I_4 - 6I_6 = 0 \implies 6I_6 = -12 - 3(-4 - I_2) = 3I_2 \implies I_6 = \frac{I_2}{2}.
+0&=24-I_1(2)-I_2(3)\kto{2}
 \end{align*}
-Substitute into (1):
-\[
-\left(12 - \frac{3}{2}I_2\right) - I_2 + (-4 - I_2) - \frac{I_2}{2} = 0 \implies 8 - 4I_2 = 0 \implies \boxed{I_2 = \SI{2}{\ampere}}.
-\]
-Back-substitute: $\boxed{I_1 = \SI{9}{\ampere}}$, $\boxed{I_4 = -\SI{6}{\ampere}}$, $\boxed{I_6 = \SI{1}{\ampere}}$, $I_3 = 9 - 2 = \SI{7}{\ampere}$, $I_5 = \SI{1}{\ampere}$.
-\\(b) Since $I_4 = -\SI{6}{\ampere}$ goes downward through branch~3, it exits $\emf_2$'s $+$ terminal at the bottom --- so \textbf{BOTH} batteries supply power!
-$P_1 = 24(9) = \boxed{\SI{216}{\watt}}$, $P_2 = 12(6) = \boxed{\SI{72}{\watt}}$ (total $\SI{288}{\watt}$).
-Resistors: $9^2(2) + 2^2(3) + 6^2(3) + 1^2(6) = 162 + 12 + 108 + 6 = \SI{288}{\watt}$\checkok.
+\kloop{fgcbf} (going up branch $cg$ passes $\emf_2$ from $+$ to $-$, so $-\emf_2$)
+\begin{align*}
+0&=-12-I_4(3)-I_2(3)\\
+0&=-4-I_4-I_2\kto{3}
+\end{align*}
+\kloop{gcdhg}
+\begin{align*}
+0&=-12-I_4(3)-I_6(6)\\
+0&=-4-I_4-2I_6\kto{4}
+\end{align*}
+\khead{Express in terms of $I_2$:}
+$I_1=\dfrac{24-3I_2}{2}=12-\tfrac32I_2$\kto{5};\quad $I_4=-4-I_2$\kto{6};\quad $I_6=\dfrac{-4-I_4}{2}=\dfrac{-4+4+I_2}{2}=\dfrac{I_2}{2}$\kto{7}
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+\begin{align*}
+0&=\left(12-\tfrac32I_2\right)-I_2+(-4-I_2)-\tfrac12I_2\\
+0&=8-4I_2\\
+I_2&=\boxed{\SI{2}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$:}
+$I_1=12-3=\boxed{\SI{9}{\ampere}}$;\quad $I_4=-4-2=\boxed{-\SI{6}{\ampere}}$;\quad $I_6=\boxed{\SI{1}{\ampere}}$;\quad $I_3=\SI{7}{\ampere}$, $I_5=\SI{1}{\ampere}$.
+
+\stepx{b)} $I_4<0$: $\SI{6}{\ampere}$ flows \textbf{down} branch $cg$, leaving $\emf_2$'s $+$ terminal at the bottom, so \textbf{both} batteries supply power.
+$P_1=(24)(9)=\boxed{\SI{216}{\watt}}$;\quad $P_2=(12)(6)=\boxed{\SI{72}{\watt}}$; total $\SI{288}{\watt}$.
+Check: $9^2(2)+2^2(3)+6^2(3)+1^2(6)=162+12+108+6=\SI{288}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[K4.1]
-(a) Left loop ($24.0\text{ V}$, $R_1 = \SI{4.0}{\ohm}$, $R_2 = \SI{3.0}{\ohm}$ with $I_2 = \SI{4.0}{\ampere}$):
+\stepx{a)}
+\kloop{dabed} (with $I_2=\SI{4.0}{\ampere}$ known)
+\begin{align*}
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=24.0-I_1(4.0)-(4.0)(3.0)\\
+0&=12.0-4.0I_1\\
+I_1&=\boxed{\SI{3.0}{\ampere}}
+\end{align*}
+\katjn{b} $I_1+I_3=I_2\ \rightarrow\ I_3=4.0-3.0=\boxed{\SI{1.0}{\ampere}}$
+
+\stepx{b)}
+\kloop{fcbef}
+\begin{align*}
+0&=\emf_2-I_3R_3-I_2R_2\\
+0&=\emf_2-(1.0)(5.0)-(4.0)(3.0)\\
+\emf_2&=5.0+12.0=\boxed{\SI{17.0}{\volt}}
+\end{align*}
+
+\stepx{c)}
+\kloop{dacfd} (outer loop check: up $\emf_1$ and $R_1$, across, down $R_3$ against $I_3$ and $\emf_2$ from $+$ to $-$)
 \[
-24.0 - 4.0 I_1 - (3.0)(4.0) = 0 \implies 4.0 I_1 = 12.0 \implies \boxed{I_1 = \SI{3.0}{\ampere}}.
+0=24.0-(3.0)(4.0)+(1.0)(5.0)-17.0=24.0-12.0+5.0-17.0=0\checkok
 \]
-Junction rule at top ($I_1 + I_3 = I_2$):
-\[
-3.0 + I_3 = 4.0 \implies \boxed{I_3 = \SI{1.0}{\ampere}}.
-\]
-(b) Right loop (up $\emf_2$, left through $R_3$, down $R_2$):
-\[
-\emf_2 - 5.0(1.0) - 3.0(4.0) = 0 \implies \boxed{\emf_2 = 5.0 + 12.0 = \SI{17.0}{\volt}}.
-\]
-(c) Outer loop check: $24.0 - 4.0(3.0) + 5.0(1.0) - 17.0 = 24.0 - 12.0 + 5.0 - 17.0 = 0$\checkok.
-Power balance: $P_1 = (24.0)(3.0) = \SI{72.0}{\watt}$, $P_2 = (17.0)(1.0) = \SI{17.0}{\watt}$ (total $\SI{89.0}{\watt}$); resistors: $3^2(4) + 4^2(3) + 1^2(5) = 36 + 48 + 5 = \SI{89.0}{\watt}$\checkok.
+$P_1=\emf_1I_1=(24.0)(3.0)=\SI{72.0}{\watt}$, $P_2=\emf_2I_3=(17.0)(1.0)=\SI{17.0}{\watt}$ (total $\SI{89.0}{\watt}$); resistors: $3^2(4)+4^2(3)+1^2(5)=36+48+5=\SI{89.0}{\watt}$\checkok.
 \end{solution}
 
 % =====================================================================
@@ -521,31 +696,71 @@ Check: $3^2(1) + 3^2(5) + 1^2(12) + 2^2(6) + 3^2(2) = 9 + 45 + 12 + 24 + 18 = \S
 \end{solution}
 
 \begin{solution}[Mock Problem 2]
-(a) Junction at top: $I_2 = I_1 + I_3$.
-\\Left loop (CCW): $-5I_2 - 2I_1 - 20 = 0 \implies I_1 = -10 - \frac{5}{2}I_2$.
-\\Right loop (CW): $-5I_2 - 2I_3 - 4 = 0 \implies I_3 = -2 - \frac{5}{2}I_2$.
-\\Substitute: $I_2 = (-10 - \tfrac52 I_2) + (-2 - \tfrac52 I_2) = -12 - 5I_2 \implies 6I_2 = -12 \implies \boxed{I_2 = -\SI{2}{\ampere}}$.
-Then $\boxed{I_1 = -10 - \tfrac52(-2) = -\SI{5}{\ampere}}$ and $\boxed{I_3 = -2 - \tfrac52(-2) = +\SI{3}{\ampere}}$.
-Physical directions: $\SI{5}{\ampere}$ rightward (out of $B_1$'s $+$ terminal), $\SI{2}{\ampere}$ downward through $R_2$, and $\SI{3}{\ampere}$ rightward (into $B_2$'s $+$ terminal).
-\\(b) $B_2$ ($\SI{4}{\volt}$) is being \textbf{charged}.
-$P_{B1} = 20(5) = \boxed{\SI{100}{\watt}}$ (supplied); $P_{B2} = 4(3) = \boxed{\SI{12}{\watt}}$ (absorbed); net $= 100 - 12 = \SI{88}{\watt}$.
-Resistors: $5^2(2) + 2^2(5) + 3^2(2) = 50 + 20 + 18 = \SI{88}{\watt}$\checkok.
+\stepx{a)}
+\katjn{b} $I_2=I_1+I_3\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed} (up $B_1$; along $R_1$ and down $R_2$ against the arrows)
+\begin{align*}
+0&=B_1+I_1R_1+I_2R_2\\
+0&=20+I_1(2)+I_2(5)\kto{2}
+\end{align*}
+\kloop{fcbef} (up $B_2$; along $R_3$ and down $R_2$ against the arrows)
+\begin{align*}
+0&=B_2+I_3R_3+I_2R_2\\
+0&=4+I_3(2)+I_2(5)\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+$I_1=-10-\tfrac52I_2$\kto{4};\quad $I_3=-2-\tfrac52I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=\left(-10-\tfrac52I_2\right)-I_2+\left(-2-\tfrac52I_2\right)\\
+0&=-12-6I_2\\
+I_2&=\boxed{-\SI{2}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=-10-\tfrac52(-2)=\boxed{-\SI{5}{\ampere}}$;\quad $I_3=-2-\tfrac52(-2)=\boxed{+\SI{3}{\ampere}}$.
+Physical directions: $\SI{5}{\ampere}$ rightward (out of $B_1$'s $+$ terminal), $\SI{2}{\ampere}$ downward through $R_2$, $\SI{3}{\ampere}$ rightward (into $B_2$'s $+$ terminal).
+
+\stepx{b)} $B_2$ ($\SI{4}{\volt}$) is being \textbf{charged}.
+P supplied by $B_1$: $(\SI{20}{\volt})(\SI{5}{\ampere})=\boxed{\SI{100}{\watt}}$;\quad
+P absorbed by $B_2$: $(\SI{4}{\volt})(\SI{3}{\ampere})=\boxed{\SI{12}{\watt}}$; net $=\SI{88}{\watt}$.
+Check: $5^2(2)+2^2(5)+3^2(2)=50+20+18=\SI{88}{\watt}$\checkok.
 \end{solution}
 
 \begin{solution}[Mock Problem 3]
-(a) Junction equation: $I_1 - I_2 + I_4 - I_6 = 0$.
-\\Loops:
+\stepx{a)}
+\katjn{b} $I_1=I_3+I_2\ \rightarrow\ I_3=I_1-I_2$
+\katjn{c} $I_3+I_4=I_5$
+\katjn{d} $I_5=I_6\ \rightarrow\ I_1-I_2+I_4-I_6=0$\kto{1}
+\kloop{eabfe}
 \begin{align*}
-e\text{--}a\text{--}b\text{--}f\text{--}e:\quad &24 - 3I_1 - 4I_2 = 0 \implies I_1 = 8 - \frac{4}{3}I_2,\\
-f\text{--}g\text{--}c\text{--}b\text{--}f:\quad &18 - 6I_4 - 4I_2 = 0 \implies I_4 = 3 - \frac{2}{3}I_2,\\
-g\text{--}c\text{--}d\text{--}h\text{--}g:\quad &18 - 6I_4 - 6I_6 = 0 \implies 6I_6 = 18 - 6\!\left(3 - \frac{2}{3}I_2\right) = 4I_2 \implies I_6 = \frac{2}{3}I_2.
+0&=\emf_1-I_1R_1-I_2R_2\\
+0&=24-I_1(3)-I_2(4)\kto{2}
 \end{align*}
-Substitute into the junction equation:
-\[
-\left(8 - \frac{4}{3}I_2\right) - I_2 + \left(3 - \frac{2}{3}I_2\right) - \frac{2}{3}I_2 = 0 \implies 11 - \frac{11}{3}I_2 = 0 \implies \boxed{I_2 = \SI{3}{\ampere}}.
-\]
-Back-substitute: $\boxed{I_1 = \SI{4}{\ampere}}$, $\boxed{I_4 = \SI{1}{\ampere}}$, $\boxed{I_6 = \SI{2}{\ampere}}$; $I_3 = 4 - 3 = \SI{1}{\ampere}$, $I_5 = \SI{2}{\ampere}$.
-\\(b) $P_1 = (24)(4) = \boxed{\SI{96}{\watt}}$, $P_2 = (18)(1) = \boxed{\SI{18}{\watt}}$ (total $\SI{114}{\watt}$).
-Resistors: $4^2(3) + 3^2(4) + 1^2(6) + 2^2(6) = 48 + 36 + 6 + 24 = \SI{114}{\watt}$\checkok.
-(Rail voltage check: all four branches yield $V_{\text{top}} - V_{\text{bot}} = \SI{12}{\volt}$\checkok.)
+\kloop{fgcbf}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_2R_2\\
+0&=18-I_4(6)-I_2(4)\\
+0&=9-3I_4-2I_2\kto{3}
+\end{align*}
+\kloop{gcdhg}
+\begin{align*}
+0&=\emf_2-I_4R_3-I_6R_4\\
+0&=18-I_4(6)-I_6(6)\\
+0&=3-I_4-I_6\kto{4}
+\end{align*}
+\khead{Express in terms of $I_2$:}
+$I_1=\dfrac{24-4I_2}{3}$\kto{5};\quad $I_4=\dfrac{9-2I_2}{3}$\kto{6};\quad $I_6=3-I_4=3-\dfrac{9-2I_2}{3}=\dfrac{2I_2}{3}$\kto{7}
+\khead{Substitute \eqnum{5}, \eqnum{6}, \eqnum{7} to \eqnum{1}:}
+\begin{align*}
+0&=\frac{24-4I_2}{3}-I_2+\frac{9-2I_2}{3}-\frac{2I_2}{3}\\
+0&=\frac{24-4I_2-3I_2+9-2I_2-2I_2}{3}\\
+0&=33-11I_2\\
+I_2&=\boxed{\SI{3}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$:}
+$I_1=\dfrac{24-12}{3}=\boxed{\SI{4}{\ampere}}$;\quad $I_4=\dfrac{9-6}{3}=\boxed{\SI{1}{\ampere}}$;\quad $I_6=\boxed{\SI{2}{\ampere}}$;\quad $I_3=\SI{1}{\ampere}$, $I_5=\SI{2}{\ampere}$.
+
+\stepx{b)} $P_1=\emf_1I_1=(24)(4)=\boxed{\SI{96}{\watt}}$;\quad $P_2=\emf_2I_4=(18)(1)=\boxed{\SI{18}{\watt}}$ (total $\SI{114}{\watt}$).
+Check: $4^2(3)+3^2(4)+1^2(6)+2^2(6)=48+36+6+24=\SI{114}{\watt}$\checkok.
 \end{solution}
+
