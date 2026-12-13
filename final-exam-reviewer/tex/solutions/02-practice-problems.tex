@@ -31,9 +31,6 @@ Find the currents $I_1$, $I_2$, and $I_3$ in the two-loop circuit shown below, u
   \node[right] at (7.88,1.15) {$-$};
   % Bottom rail
   \draw (0,0) -- (7.6,0);
-  % Labels for junctions
-  \node[above] at (3.8,3.3) {$a$};
-  \node[below] at (3.8,-0.1) {$b$};
   % Exact assumed current arrows from reviewer page 5:
   % I2 points UP into junction a; I1 points LEFT out of a; I3 points RIGHT out of a
   \draw[-{Stealth[length=2.2mm]}, thick, BrickRed] (3.45,1.0) -- (3.45,2.35)
@@ -42,49 +39,46 @@ Find the currents $I_1$, $I_2$, and $I_3$ in the two-loop circuit shown below, u
     node[midway, below, BrickRed] {$I_1$};
   \draw[-{Stealth[length=2.2mm]}, thick, BrickRed] (4.15,2.92) -- (5.15,2.92)
     node[midway, below, BrickRed] {$I_3$};
+  % node letters (top a,b,c; bottom d,e,f)
+  \node[above left] at (0,3.2) {$a$};
+  \node[above] at (3.8,3.28) {$b$};
+  \node[above right] at (7.6,3.2) {$c$};
+  \node[below left] at (0,0) {$d$};
+  \node[below] at (3.8,-0.08) {$e$};
+  \node[below right] at (7.6,0) {$f$};
 \end{circuitikz}
-\caption{Circuit of Practice Problem~A with the exact arrow directions from the reviewer: $I_2$ enters top junction $a$ upward, while $I_1$ leaves left and $I_3$ leaves right.}
+\caption{Circuit of Practice Problem~A with the exact arrow directions from the reviewer: $I_2$ enters top junction $b$ upward, while $I_1$ leaves left and $I_3$ leaves right.}
 \end{figure}
 
 \begin{solution}
-\step{1}{Junction rule at node $a$.}
-$I_2$ enters junction $a$ from below, while $I_1$ and $I_3$ leave junction $a$ to the left and right:
-\begin{equation*}
-I_2 = I_1 + I_3.
-\end{equation*}
-
-\step{2}{Loop rule on the left loop (travelling counterclockwise: up $R_2$, left through $R_1$, down $B_1$, right along the bottom).}
-\begin{itemize}
-\item Up through $R_2=\SI{2}{\ohm}$ \emph{with} $I_2$: $-2I_2$.
-\item Left through $R_1=\SI{4}{\ohm}$ \emph{with} $I_1$: $-4I_1$.
-\item Down through $B_1=\SI{28}{\volt}$ from $+$ to $-$: $-\SI{28}{\volt}$.
-\end{itemize}
-Summing potential changes to zero:
-\begin{equation*}
--2I_2 - 4I_1 - 28 = 0 \implies 4I_1 = -28 - 2I_2 \implies I_1 = -7 - \frac{1}{2}I_2.
-\end{equation*}
-
-\step{3}{Loop rule on the right loop (travelling clockwise: up $R_2$, right through $R_3$, down $B_2$, left along the bottom).}
-\begin{itemize}
-\item Up through $R_2=\SI{2}{\ohm}$ \emph{with} $I_2$: $-2I_2$.
-\item Right through $R_3=\SI{1}{\ohm}$ \emph{with} $I_3$: $-1\,I_3$.
-\item Down through $B_2=\SI{7}{\volt}$ from $+$ to $-$: $-\SI{7}{\volt}$.
-\end{itemize}
-Summing potential changes to zero:
-\begin{equation*}
--2I_2 - I_3 - 7 = 0 \implies I_3 = -7 - 2I_2.
-\end{equation*}
-
-\step{4}{Substitute into the junction rule and solve.}
+\stepx{a)}
+\katjn{b} $I_2$ comes in from below; $I_1$ and $I_3$ leave to the left and right:
+$I_2=I_1+I_3\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{dabed} (up $B_1$ from $-$ to $+$; then along $R_1$ and down $R_2$ \emph{against} the arrows, so each is $+IR$)
 \begin{align*}
-I_2 &= \left(-7 - \frac{1}{2}I_2\right) + (-7 - 2I_2) = -14 - \frac{5}{2}I_2 \\
-I_2 + \frac{5}{2}I_2 &= -14 \implies \frac{7}{2}I_2 = -14 \implies \boxed{I_2 = \SI{-4}{\ampere}}.
+0&=B_1+I_1R_1+I_2R_2\\
+0&=28+I_1(4)+I_2(2)\\
+0&=14+2I_1+I_2\kto{2}
 \end{align*}
-Now substitute $I_2 = -4$ into the expressions for $I_1$ and $I_3$:
+\kloop{fcbef} (up $B_2$; then along $R_3$ and down $R_2$ against the arrows)
 \begin{align*}
-I_1 &= -7 - \frac{1}{2}(-4) = -7 + 2 = \boxed{\SI{-5}{\ampere}},\\
-I_3 &= -7 - 2(-4) = -7 + 8 = \boxed{\SI{+1}{\ampere}}.
+0&=B_2+I_3R_3+I_2R_2\\
+0&=7+I_3(1)+I_2(2)\\
+0&=7+I_3+2I_2\kto{3}
 \end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+\eqnum{2} becomes $I_1=\dfrac{-14-I_2}{2}=-7-\tfrac12I_2$\kto{4};\quad
+\eqnum{3} becomes $I_3=-7-2I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=\left(-7-\tfrac12I_2\right)-I_2+(-7-2I_2)\\
+0&=\frac{-14-I_2-2I_2-14-4I_2}{2}\\
+0&=-28-7I_2\\
+I_2&=-28/7=\boxed{\SI{-4}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=-7-\tfrac12(-4)=-7+2=\boxed{\SI{-5}{\ampere}}$;\quad
+$I_3=-7-2(-4)=-7+8=\boxed{\SI{+1}{\ampere}}$.
 
 \begin{keybox}{Physical Interpretation of the Signs}
 \begin{itemize}
@@ -94,21 +88,15 @@ I_3 &= -7 - 2(-4) = -7 + 8 = \boxed{\SI{+1}{\ampere}}.
 \end{itemize}
 \end{keybox}
 
-\step{5}{Verification (outer loop, node voltage, and power balance).}
-\begin{itemize}
-\item \emph{Outer loop} (clockwise: up $B_1$, right through $R_1$ and $R_3$, down $B_2$):
-  \[
-  +28 + 4I_1 - 1I_3 - 7 = 28 + 4(-5) - (1)(1) - 7 = 28 - 20 - 1 - 7 = 0\checkok
-  \]
-\item \emph{Node voltage $V_{ab} = V_a - V_b$:} Across $R_2$, current $\SI{4}{\ampere}$ flows down from $a$ to $b$, so $V_{ab} = (4)(2) = \SI{8}{\volt}$. Left branch: $28 - 5(4) = \SI{8}{\volt}$. Right branch: $7 + 1(1) = \SI{8}{\volt}$\checkok.
-\item \emph{Power balance:}
-  \begin{align*}
-  P_{B_1\text{ (supplied)}} &= (28\,\text{V})(5\,\text{A}) = \SI{140}{\watt},\\
-  P_{B_2\text{ (absorbed / charging)}} &= (7\,\text{V})(1\,\text{A}) = \SI{7}{\watt},\\
-  P_{\text{resistors}} &= (5)^2(4) + (4)^2(2) + (1)^2(1) = 100 + 32 + 1 = \SI{133}{\watt}.
-  \end{align*}
-  Net power delivered by sources $= 140 - 7 = \SI{133}{\watt} = P_{\text{resistors}}$\checkok.
-\end{itemize}
+\stepx{b) Checks.}
+\kloop{dacfd} (outer loop: up $B_1$, along $R_1$ and $R_3$, down $B_2$ from $+$ to $-$)
+\[
+0=28+I_1(4)-I_3(1)-7=28+4(-5)-1-7=0\checkok
+\]
+\khead{Voltage across $R_2$:} $V_{be}=(\SI{4}{\ampere})(\SI{2}{\ohm})=\SI{8}{\volt}$. Left branch: $28-5(4)=\SI{8}{\volt}$; right branch: $7+1(1)=\SI{8}{\volt}$\checkok.
+\khead{P supplied by $B_1$:} $P_1=(\SI{28}{\volt})(\SI{5}{\ampere})=\SI{140}{\watt}$;\quad
+\textbf{P absorbed by $B_2$:} $P_2=(\SI{7}{\volt})(\SI{1}{\ampere})=\SI{7}{\watt}$.
+Resistors: $(5)^2(4)+(4)^2(2)+(1)^2(1)=100+32+1=\SI{133}{\watt}=140-7$\checkok.
 
 \finalans{$I_1 = \SI{-5}{\ampere}$ ($\SI{5}{\ampere}$ rightward), $I_2 = \SI{-4}{\ampere}$ ($\SI{4}{\ampere}$ downward), $I_3 = \SI{+1}{\ampere}$ ($\SI{1}{\ampere}$ rightward).}
 \end{solution}
