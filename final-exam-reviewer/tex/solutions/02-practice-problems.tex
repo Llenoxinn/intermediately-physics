@@ -67,6 +67,27 @@ Arrows: $I_1$ $b\to a$ (left), $I_2$ $e\to b$ (up), $I_3$ $b\to c$ (right).
 \end{tabular}
 \end{keybox}
 
+\par\smallskip
+\begin{jbox}{How to write a junction equation (3 steps)}
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick] (-1.8,0) -- (1.8,0); \draw[thick] (0,0) -- (0,-1.6);
+  \fill (0,0) circle (2.6pt); \node[above left=1pt] at (0,0) {$b$};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (-0.36000000000000004, 0.0) -- (-1.6560000000000001, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_1$ \textbf{OUT}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.36000000000000004, 0.0) -- (1.6560000000000001, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_3$ \textbf{OUT}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.0, -1.4720000000000002) -- (0.0, -0.32000000000000006) node[midway,right=2pt,font=\small,text=BrickRed] {$I_2$ \textbf{IN}};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}\small\raggedright
+\textbf{1. Find the junction}: a dot where 3 or more wires meet.
+\whyp{a corner like $a$ is not one: nothing splits there}\par\smallskip
+\textbf{2. Read each red arrow} at the dot: points \emph{into} it $=$ \textbf{IN}; points \emph{away} $=$ \textbf{OUT}.\par\smallskip
+\textbf{3. Write IN $=$ OUT}:\quad \fbox{$I_2=I_1+I_3$}\par
+\whyp{charge cannot pile up at a point}\par\smallskip
+\whyp{wrong arrow guess? that current just comes out negative}
+\end{minipage}
+\end{jbox}
+
 \katjn{b}
 \begin{align*}
 I_2&=I_1+I_3 && \why{in $=$ out: $I_2$ enters $b$; $I_1$, $I_3$ leave}\\
