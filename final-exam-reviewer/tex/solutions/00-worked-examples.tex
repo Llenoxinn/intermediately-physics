@@ -63,22 +63,31 @@ Check: $I^2r + I^2R_1 + I_2^2R_2 + I_3^2R_3 + I^2R_4 = 9 + 18 + 6 + 12 + 27 = \S
 Two batteries share $R_3$ between junctions $a$ and $b$. $I_1$ flows up through $\emf_1 = \SI{8.00}{\volt}$ with $R_1 = \SI{1.00}{\ohm}$. $I_3$ flows up through $\emf_2 = \SI{8.00}{\volt}$ with $R_2 = \SI{2.00}{\ohm}$. $I_2$ flows down through $R_3 = \SI{2.00}{\ohm}$. Find $I_1$, $I_2$ and $I_3$, the potential difference across $R_3$, and the power in $R_3$.
 \end{problem}
 \begin{solution}
-\stepx{Junction $a$:} $I_1 + I_3 = I_2$.
-
-\stepx{Left loop:} $8.00 - 1.00\,I_1 - 2.00\,I_2 = 0$.
-
-\stepx{Right loop:} $8.00 - 2.00\,I_3 - 2.00\,I_2 = 0$.
-
-\stepx{Solve.} Substitute $I_2 = I_1 + I_3$:
+\katjn{a} $I_1+I_3=I_2\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
+\kloop{left} (up through $\emf_1$ and $R_1$, down through $R_3$)
 \begin{align*}
-8 - I_1 - 2(I_1 + I_3) = 0 &\implies 3I_1 + 2I_3 = 8,\\
-8 - 2I_3 - 2(I_1 + I_3) = 0 &\implies 2I_1 + 4I_3 = 8 \implies I_1 = 4 - 2I_3.
+0&=\emf_1-I_1R_1-I_2R_3\\
+0&=8.00-I_1(1.00)-I_2(2.00)\\
+0&=8-I_1-2I_2\kto{2}
 \end{align*}
-Then $3(4 - 2I_3) + 2I_3 = 8 \implies 12 - 4I_3 = 8$, so
-\[
-\boxed{I_3 = \SI{1.00}{\ampere}},\qquad \boxed{I_1 = \SI{2.00}{\ampere}},\qquad \boxed{I_2 = \SI{3.00}{\ampere}}.
-\]
+\kloop{right} (up through $\emf_2$ and $R_2$, down through $R_3$)
+\begin{align*}
+0&=\emf_2-I_3R_2-I_2R_3\\
+0&=8.00-I_3(2.00)-I_2(2.00)\\
+0&=4-I_3-I_2\kto{3}
+\end{align*}
+\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
+$I_1=8-2I_2$\kto{4};\quad $I_3=4-I_2$\kto{5}
+\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+\begin{align*}
+0&=(8-2I_2)-I_2+(4-I_2)\\
+0&=12-4I_2\\
+I_2&=12/4=\boxed{\SI{3.00}{\ampere}}
+\end{align*}
+\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
+$I_1=8-2(3)=\boxed{\SI{2.00}{\ampere}}$;\quad $I_3=4-3=\boxed{\SI{1.00}{\ampere}}$.
 All are positive, so every assumed direction is correct. (A negative answer would mean that current flows opposite to its arrow.)
 
-\stepx{Across $R_3$:} $\Delta V = I_2 R_3 = (3.00)(2.00) = \boxed{\SI{6.00}{\volt}}$, and the power is $I_2^2 R_3 = (3.00)^2(2.00) = \boxed{\SI{18.0}{\watt}}$.
+\khead{V across $R_3$:} $V_3=I_2R_3=(3.00)(2.00)=\boxed{\SI{6.00}{\volt}}$;\quad
+\textbf{P in $R_3$:} $P_3=I_2^2R_3=(3.00)^2(2.00)=\boxed{\SI{18.0}{\watt}}$.
 \end{solution}
