@@ -51,54 +51,71 @@ Find the currents $I_1$, $I_2$, and $I_3$ in the two-loop circuit shown below, u
 \end{figure}
 
 \begin{solution}
-\stepx{a)}
-\katjn{b} $I_2$ comes in from below; $I_1$ and $I_3$ leave to the left and right:
-$I_2=I_1+I_3\ \rightarrow\ I_1-I_2+I_3=0$\kto{1}
-\kloop{dabed} (up $B_1$ from $-$ to $+$; then along $R_1$ and down $R_2$ \emph{against} the arrows, so each is $+IR$)
+\stepx{Given:} $B_1=\SI{28}{\volt}$, $B_2=\SI{7}{\volt}$, $R_1=\SI{4}{\ohm}$, $R_2=\SI{2}{\ohm}$, $R_3=\SI{1}{\ohm}$.
+Arrows: $I_1$ $b\to a$ (left), $I_2$ $e\to b$ (up), $I_3$ $b\to c$ (right).
+
+\katjn{b}
+\begin{align*}
+I_2&=I_1+I_3 && \why{in $=$ out: $I_2$ enters $b$; $I_1$, $I_3$ leave}\\
+I_1-I_2+I_3&=0\kto{1}
+\end{align*}
+
+\kloop{dabed}\quad ($d\to a\to b\to e\to d$)
+\term{+B_1}{$d\to a$: through $B_1$ from $-$ (bottom) to $+$ (top), a rise}
+\term{+I_1R_1}{$a\to b$: we walk right, $I_1$ arrow points left, so \emph{against} it, a rise}
+\term{+I_2R_2}{$b\to e$: we walk down, $I_2$ arrow points up, against it, a rise}
 \begin{align*}
 0&=B_1+I_1R_1+I_2R_2\\
-0&=28+I_1(4)+I_2(2)\\
-0&=14+2I_1+I_2\kto{2}
+0&=28+I_1(4)+I_2(2) && \why{put in the values}\\
+0&=14+2I_1+I_2\kto{2} && \why{divide by 2}
 \end{align*}
-\kloop{fcbef} (up $B_2$; then along $R_3$ and down $R_2$ against the arrows)
+
+\kloop{fcbef}\quad ($f\to c\to b\to e\to f$)
+\term{+B_2}{$f\to c$: through $B_2$ from $-$ to $+$}
+\term{+I_3R_3}{$c\to b$: we walk left, $I_3$ arrow points right, against it}
+\term{+I_2R_2}{$b\to e$: down, against $I_2$ (same as before)}
 \begin{align*}
 0&=B_2+I_3R_3+I_2R_2\\
 0&=7+I_3(1)+I_2(2)\\
 0&=7+I_3+2I_2\kto{3}
 \end{align*}
-\khead{Express \eqnum{2}, \eqnum{3} in terms of $I_2$:}
-\eqnum{2} becomes $I_1=\dfrac{-14-I_2}{2}=-7-\tfrac12I_2$\kto{4};\quad
-\eqnum{3} becomes $I_3=-7-2I_2$\kto{5}
-\khead{Substitute \eqnum{4}, \eqnum{5} to \eqnum{1}:}
+
+\khead{Express in terms of $I_2$:}
 \begin{align*}
-0&=\left(-7-\tfrac12I_2\right)-I_2+(-7-2I_2)\\
-0&=\frac{-14-I_2-2I_2-14-4I_2}{2}\\
-0&=-28-7I_2\\
-I_2&=-28/7=\boxed{\SI{-4}{\ampere}}
+2I_1&=-14-I_2\ \Rightarrow\ I_1=-7-\tfrac12I_2\kto{4} && \why{from \eqnum{2}}\\
+I_3&=-7-2I_2\kto{5} && \why{from \eqnum{3}}
 \end{align*}
-\khead{Substitute $I_2$ to \eqnum{4}, \eqnum{5}:}
-$I_1=-7-\tfrac12(-4)=-7+2=\boxed{\SI{-5}{\ampere}}$;\quad
-$I_3=-7-2(-4)=-7+8=\boxed{\SI{+1}{\ampere}}$.
 
-\begin{keybox}{Physical Interpretation of the Signs}
-\begin{itemize}
-\item $I_1 = -\SI{5}{\ampere}$: actual current has magnitude $\SI{5}{\ampere}$ and flows \textbf{rightward} (opposite to the arrow), out of the $+$ terminal of $B_1$.
-\item $I_2 = -\SI{4}{\ampere}$: actual current has magnitude $\SI{4}{\ampere}$ and flows \textbf{downward} (opposite to the arrow) through $R_2$.
-\item $I_3 = +\SI{1}{\ampere}$: actual current has magnitude $\SI{1}{\ampere}$ and flows \textbf{rightward} (same as the arrow), entering the $+$ terminal of $B_2$ --- so the stronger $\SI{28}{\volt}$ battery is \textbf{charging} the $\SI{7}{\volt}$ battery!
-\end{itemize}
-\end{keybox}
+\khead{Substitute \eqnum{4}, \eqnum{5} into \eqnum{1}:}
+\begin{align*}
+0&=\underbrace{\left(-7-\tfrac12I_2\right)}_{I_1}-I_2+\underbrace{\left(-7-2I_2\right)}_{I_3}\\
+0&=-14-\tfrac72I_2 && \why{$-7-7=-14$;\ $-\tfrac12-1-2=-\tfrac72$}\\
+I_2&=\frac{-14}{7/2}=\boxed{-\SI{4}{\ampere}}
+\end{align*}
 
-\stepx{b) Checks.}
-\kloop{dacfd} (outer loop: up $B_1$, along $R_1$ and $R_3$, down $B_2$ from $+$ to $-$)
-\[
-0=28+I_1(4)-I_3(1)-7=28+4(-5)-1-7=0\checkok
-\]
-\khead{Voltage across $R_2$:} $V_{be}=(\SI{4}{\ampere})(\SI{2}{\ohm})=\SI{8}{\volt}$. Left branch: $28-5(4)=\SI{8}{\volt}$; right branch: $7+1(1)=\SI{8}{\volt}$\checkok.
-\khead{P supplied by $B_1$:} $P_1=(\SI{28}{\volt})(\SI{5}{\ampere})=\SI{140}{\watt}$;\quad
-\textbf{P absorbed by $B_2$:} $P_2=(\SI{7}{\volt})(\SI{1}{\ampere})=\SI{7}{\watt}$.
-Resistors: $(5)^2(4)+(4)^2(2)+(1)^2(1)=100+32+1=\SI{133}{\watt}=140-7$\checkok.
+\khead{Back-substitute:}
+\begin{align*}
+I_1&=-7-\tfrac12(-4)=-7+2=\boxed{-\SI{5}{\ampere}} && \why{\eqnum{4}}\\
+I_3&=-7-2(-4)=-7+8=\boxed{+\SI{1}{\ampere}} && \why{\eqnum{5}}
+\end{align*}
 
-\finalans{$I_1 = \SI{-5}{\ampere}$ ($\SI{5}{\ampere}$ rightward), $I_2 = \SI{-4}{\ampere}$ ($\SI{4}{\ampere}$ downward), $I_3 = \SI{+1}{\ampere}$ ($\SI{1}{\ampere}$ rightward).}
+\khead{What the signs mean} \why{negative $=$ the current flows opposite to its arrow}
+\begin{align*}
+I_1&=-\SI{5}{\ampere} && \why{$\SI{5}{\ampere}$ flows \textbf{right}, out of $B_1$'s $+$}\\
+I_2&=-\SI{4}{\ampere} && \why{$\SI{4}{\ampere}$ flows \textbf{down} through $R_2$}\\
+I_3&=+\SI{1}{\ampere} && \why{$\SI{1}{\ampere}$ flows \textbf{right}, into $B_2$'s $+$: $B_2$ is \textbf{charging}}
+\end{align*}
+
+\khead{Check:}
+\begin{align*}
+I_1+I_3&=-5+1=-4=I_2\checkok && \why{junction \eqnum{1}}\\
+P_{B_1}&=(28)(5)=\SI{140}{\watt} && \why{supplies: current leaves its $+$}\\
+P_{B_2}&=(7)(1)=\SI{7}{\watt} && \why{absorbs: current enters its $+$}\\
+\textstyle\sum I^2R&=5^2(4)+4^2(2)+1^2(1)=\SI{133}{\watt} && \why{each resistor: $I^2R$ with its real current}\\
+&=140-7\checkok && \why{supplied $-$ absorbed}
+\end{align*}
+
+\finalans{$I_1=-\SI{5}{\ampere}$ (5 A right), $I_2=-\SI{4}{\ampere}$ (4 A down), $I_3=+\SI{1}{\ampere}$ (1 A right).}
 \end{solution}
 
 % ---------------------------------------------------------------------
@@ -133,52 +150,36 @@ A battery with $\emf = \SI{20.0}{\volt}$ and $r = \SI{1.00}{\ohm}$ is in series 
 \end{figure}
 
 \begin{solution}
-We follow the five-step series--parallel reduction strategy from the reviewer:
+\stepx{Given:} $\emf=\SI{20.0}{\volt}$, $r=\SI{1.00}{\ohm}$, $R_1=\SI{4.00}{\ohm}$, $R_4=\SI{2.00}{\ohm}$, $R_2=R_3=\SI{6.00}{\ohm}$.
 
-\step{1}{(a) Reduce the parallel pair and find total resistance.}
-Because $R_2$ and $R_3$ share the same top and bottom nodes, their equivalent parallel resistance $R_{\parallel}$ is:
-\[
-R_{\parallel} = \frac{R_2 R_3}{R_2 + R_3} = \frac{(6.00)(6.00)}{6.00 + 6.00} = \frac{36.0}{12.0} = \SI{3.00}{\ohm}.
-\]
-(Shortcut: two equal resistors $R$ in parallel always have $R_{\parallel} = R/2$.)
-Next, add the external series resistors and the internal resistance $r$:
+\stepx{(a)}
 \begin{align*}
-R_{\text{ext}} &= R_1 + R_{\parallel} + R_4 = 4.00 + 3.00 + 2.00 = \SI{9.00}{\ohm},\\
-R_T &= r + R_{\text{ext}} = 1.00 + 9.00 = \boxed{\SI{10.0}{\ohm}}.
+R_{23}&=\frac{R_2R_3}{R_2+R_3}=\frac{(6.00)(6.00)}{6.00+6.00}=\frac{36.0}{12.0}=\SI{3.00}{\ohm}
+ && \why{$R_2$, $R_3$ share both end points $\Rightarrow$ parallel}\\
+R_T&=r+R_1+R_{23}+R_4 && \why{one path $\Rightarrow$ series; include $r$}\\
+&=1.00+4.00+3.00+2.00=\boxed{\SI{10.0}{\ohm}}
 \end{align*}
 
-\step{2}{(b) Find the current delivered by the battery.}
-\[
-I = \frac{\emf}{R_T} = \frac{\SI{20.0}{\volt}}{\SI{10.0}{\ohm}} = \boxed{\SI{2.00}{\ampere}}.
-\]
-(Note: the battery's terminal voltage is $V_{ab} = \emf - Ir = 20.0 - (2.00)(1.00) = \SI{18.0}{\volt}$, which matches $I R_{\text{ext}} = (2.00)(9.00) = \SI{18.0}{\volt}$.)
-
-\step{3}{(c) Work backward: potential difference across and currents in $R_2$ and $R_3$.}
-The full battery current $I = \SI{2.00}{\ampere}$ enters the parallel pair of equivalent resistance $R_{\parallel} = \SI{3.00}{\ohm}$, so the shared voltage across both $R_2$ and $R_3$ is:
-\[
-V_2 = V_3 = I R_{\parallel} = (\SI{2.00}{\ampere})(\SI{3.00}{\ohm}) = \boxed{\SI{6.00}{\volt}}.
-\]
-Now use Ohm's law on each parallel branch:
-\[
-I_2 = \frac{V_2}{R_2} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}},\qquad
-I_3 = \frac{V_3}{R_3} = \frac{\SI{6.00}{\volt}}{\SI{6.00}{\ohm}} = \boxed{\SI{1.00}{\ampere}}.
-\]
-Check junction rule: $I_2 + I_3 = 1.00 + 1.00 = \SI{2.00}{\ampere} = I$\checkok. Also check loop voltages: $V_r + V_1 + V_p + V_4 = 2.00 + 8.00 + 6.00 + 4.00 = \SI{20.0}{\volt} = \emf$\checkok.
-
-\step{4}{(d) Total power delivered by the battery and energy-balance check.}
-The total power supplied by the battery's EMF is:
-\[
-P_{\text{total}} = \emf I = (\SI{20.0}{\volt})(\SI{2.00}{\ampere}) = \boxed{\SI{40.0}{\watt}}.
-\]
-(Out of this $\SI{40.0}{\watt}$, internal resistance wastes $I^2 r = (2.00)^2(1.00) = \SI{4.00}{\watt}$, leaving net power $(V_{ab})I = (18.0)(2.00) = \SI{36.0}{\watt}$ for the external circuit.)
-
-\emph{Step~5 check (sum of all $I^2 R$):}
+\stepx{(b)}
 \begin{align*}
-P_r + P_1 + P_2 + P_3 + P_4
-&= (2.00)^2(1.00) + (2.00)^2(4.00) + (1.00)^2(6.00) \\
-&\quad + (1.00)^2(6.00) + (2.00)^2(2.00) \\
-&= 4.00 + 16.0 + 6.00 + 6.00 + 8.00 = \SI{40.0}{\watt} = \emf I\checkok.
+I&=\frac{\emf}{R_T}=\frac{20.0}{10.0}=\boxed{\SI{2.00}{\ampere}} && \why{$V=IR$ for the whole circuit}\\
+V_{ab}&=\emf-Ir=20.0-(2.00)(1.00)=\SI{18.0}{\volt} && \why{terminal voltage: $r$ uses up $Ir$}
 \end{align*}
 
-\finalans{(a) $R_T = \SI{10.0}{\ohm}$ ($R_{\text{ext}} = \SI{9.00}{\ohm}$); (b) $I = \SI{2.00}{\ampere}$; (c) $V_2 = V_3 = \SI{6.00}{\volt}$, $I_2 = I_3 = \SI{1.00}{\ampere}$; (d) $P_{\text{total}} = \SI{40.0}{\watt}$.}
+\stepx{(c)}
+\begin{align*}
+V_{23}&=IR_{23}=(2.00)(3.00)=\boxed{\SI{6.00}{\volt}} && \why{all of $I$ passes through the parallel block}\\
+I_2&=\frac{V_{23}}{R_2}=\frac{6.00}{6.00}=\boxed{\SI{1.00}{\ampere}} && \why{parallel $\Rightarrow$ same $\SI{6.00}{\volt}$ across each}\\
+I_3&=\frac{V_{23}}{R_3}=\frac{6.00}{6.00}=\boxed{\SI{1.00}{\ampere}}\\
+I_2+I_3&=2.00=I\checkok && \why{junction rule: the split adds back to $I$}
+\end{align*}
+
+\stepx{(d)}
+\begin{align*}
+P&=\emf I=(20.0)(2.00)=\boxed{\SI{40.0}{\watt}} && \why{power from the emf}\\
+\textstyle\sum I^2R&=\underbrace{(2)^2(1)}_{r}+\underbrace{(2)^2(4)}_{R_1}+\underbrace{(1)^2(6)}_{R_2}+\underbrace{(1)^2(6)}_{R_3}+\underbrace{(2)^2(2)}_{R_4}\\
+&=4+16+6+6+8=\SI{40.0}{\watt}\checkok && \why{every watt supplied is used up}
+\end{align*}
+
+\finalans{(a) $R_T=\SI{10.0}{\ohm}$; (b) $I=\SI{2.00}{\ampere}$; (c) $V_2=V_3=\SI{6.00}{\volt}$, $I_2=I_3=\SI{1.00}{\ampere}$; (d) $P=\SI{40.0}{\watt}$.}
 \end{solution}
