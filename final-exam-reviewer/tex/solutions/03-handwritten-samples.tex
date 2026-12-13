@@ -187,6 +187,27 @@ $R_1 = \SI{2}{\ohm}$, $R_2 = \SI{4}{\ohm}$, $R_3 = R_4 = \SI{8}{\ohm}$, $\emf_1 
 Arrows: $I_1$ up ($e\to a$), $I_2$ down ($b\to f$), $I_3$ right ($b\to c$), $I_4$ up ($g\to c$), $I_5$ right ($c\to d$), $I_6$ down ($d\to h$).
 
 \stepx{a)}
+\par\smallskip
+\begin{jbox}{How to write a junction equation (3 steps)}
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}
+  \draw[thick] (-1.8,0) -- (1.8,0); \draw[thick] (0,0) -- (0,-1.6);
+  \fill (0,0) circle (2.6pt); \node[above left=1pt] at (0,0) {$b$};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (-1.6560000000000001, 0.0) -- (-0.36000000000000004, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_1$ \textbf{IN}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.36000000000000004, 0.0) -- (1.6560000000000001, 0.0) node[midway,above=2pt,font=\small,text=BrickRed] {$I_3$ \textbf{OUT}};
+  \draw[-{Stealth[length=2.8mm]},very thick,BrickRed] (0.0, -0.32000000000000006) -- (0.0, -1.4720000000000002) node[midway,right=2pt,font=\small,text=BrickRed] {$I_2$ \textbf{OUT}};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}\small\raggedright
+\textbf{1. Find the junction}: a dot where 3 or more wires meet.
+\whyp{a corner like $a$ is not one: nothing splits there}\par\smallskip
+\textbf{2. Read each red arrow} at the dot: points \emph{into} it $=$ \textbf{IN}; points \emph{away} $=$ \textbf{OUT}.\par\smallskip
+\textbf{3. Write IN $=$ OUT}:\quad \fbox{$I_1=I_3+I_2$}\par
+\whyp{charge cannot pile up at a point}\par\smallskip
+\whyp{repeat at $c$ and $d$, then substitute one into the next to get \eqnum{1}}
+\end{minipage}
+\end{jbox}
+
 \katjn{b}
 \begin{align*}
 I_1&=I_3+I_2\ \Rightarrow\ I_3=I_1-I_2 && \why{$I_1$ arrives from $a$; $I_2$, $I_3$ leave}
